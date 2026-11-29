@@ -30,8 +30,8 @@ For migration 006 the record `l7-activation-red` shows **10 failed / 279 passed 
 | `l7-e2e-green` | `npx playwright test` (client) | 6 passed | `680e8aa` |
 | `l7-activation-green` | same API command | 289 passed / 0 failed / 0 skipped | `34f461a` |
 | `l7-activation-e2e` | Playwright | 11 passed | `34f461a` |
-| `s2-integration` (integrated, fresh schema) | same API command | **289 passed / 0 failed / 0 skipped**, 13 files | `b05cbd5` on `5e8c9a7` |
-| `s2-e2e` | Playwright | **11 passed** | `b05cbd5` on `5e8c9a7` |
+| `s2-integration` (integrated, fresh schema) | same API command | **289 passed / 0 failed / 0 skipped**, 13 files | `5e8c9a7` (header of the evidence file) |
+| `s2-e2e` | Playwright | **11 passed** | `b05cbd5` (header of the evidence file; it differs from `5e8c9a7` only by the API evidence files) |
 
 The Sprint 1 tests that touch the rule (TEST-07 queue list, TEST-12 invalid party size) were revised in the contract first (PR #98) and still pass; every other Sprint 1 test is unchanged and passes in each run. No assertion was weakened, deleted or skipped.
 
@@ -53,12 +53,12 @@ The Sprint 1 tests that touch the rule (TEST-07 queue list, TEST-12 invalid part
 
 ## B.5 Post-deploy check (28 Nov 2026, deployed URL)
 
-Done by hand in the browser by the owner with the synthetic demo account `customer29@dineq.test`; status codes were not captured and the screenshots show neither the address bar nor a clock (`docs/evidence/deployed-00008-g6r/`, four images), so the evidence is the screenshots, the owner's report and the pipeline smoke test.
+Done by hand in the browser by the owner with the synthetic demo account `customer29@dineq.test`; one HTTP status code was captured (S6) and the other screenshots show neither the address bar nor a clock (`docs/evidence/deployed-00008-g6r/`, five images), so the evidence is the screenshots, the owner's report and the pipeline smoke test.
 
 | Check | Result |
 | :-- | :-- |
 | New behaviour: the main queue shows a limit of 10 (proves migration 006 on real data) | PASS: the form label reads `Party size (1-10)` (S2, S3) |
-| New behaviour: party size 11 is rejected and the limit is named | PASS in the browser only: the form blocks 11 with "Value must be less than or equal to 10." (S2); the API rule (400 `INVALID_PARTY_SIZE` naming the limit) is shown by TEST-25, not by this check |
+| New behaviour: party size 11 is rejected and the limit is named | PASS: the form blocks 11 (S2) and the API answered a direct POST of 11 with 400 `INVALID_PARTY_SIZE`, "partySize must be an integer from 1 to 10 for this queue", at 2026-11-29 09:22:40 Asia/Bangkok (S6, from the browser console with the session of `customer29`); the rule is also tested with status codes in TEST-25 |
 | New behaviour: party size 10 is accepted | PASS: Ticket #25, party size 10, WAITING (S4) |
 | Sprint 1 path that must stay: login works, join works, a WAITING ticket can be cancelled and a new join gets a new number | PASS: login and join as above; Ticket #24 CANCELLED, then Ticket #25 created and cancelled (S4, S5) (cancel is a Sprint 2 feature) |
 | Sprint 1 Host journey (Call Next, Complete) on the deployed service | NOT RUN (shared service); covered by E2E-1 in the recorded Playwright run on the same code |

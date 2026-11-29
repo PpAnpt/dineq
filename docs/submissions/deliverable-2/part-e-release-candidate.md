@@ -27,7 +27,7 @@
 | What | Result | Evidence |
 | :-- | :-- | :-- |
 | Build, migrations on an empty database, API/DB suite and Playwright in CI on the candidate | success (run 46133838057) and on the merge commit (CI inside run 46151508392) | Actions |
-| API/DB integration suite, real PostgreSQL, fresh `public` schema | **289 passed / 0 failed / 0 skipped**, 13 test files, run on `b05cbd5` (= candidate plus evidence files only) | `docs/evidence/s2-integration.txt/.json` |
+| API/DB integration suite, real PostgreSQL, fresh `public` schema | **289 passed / 0 failed / 0 skipped**, 13 test files, run on `5e8c9a7` (the header of the evidence file; the candidate `52fc897` adds only documents and evidence files to it) | `docs/evidence/s2-integration.txt/.json` |
 | Playwright acceptance journeys, Chromium | **11 passed / 0 failed / 0 skipped** | `docs/evidence/s2-e2e.txt/.json` |
 | Production-image checks (built client, smoke test script, SPA deep links) | passed inside the CI `test` job | CI log |
 
@@ -50,13 +50,13 @@ Not covered: a single long journey that crosses every feature in one browser ses
 
 ## E.5 Post-deploy checks (28 Nov 2026)
 
-Done by the owner by hand in the browser with the synthetic demo account `customer29@dineq.test` (four screenshots in `docs/evidence/deployed-00008-g6r/`, no status codes captured, no address bar or clock visible); the scripted version (`docs/labs/lab-07/post-deploy-check.mjs`, PR #116) has not been run against the deployed service.
+Done by the owner by hand in the browser with the synthetic demo account `customer29@dineq.test` (five screenshots in `docs/evidence/deployed-00008-g6r/`; one HTTP status code captured in S6; S2 to S5 show no address bar or clock); the scripted version (`docs/labs/lab-07/post-deploy-check.mjs`, PR #116) has not been run against the deployed service.
 
 | # | Check | Result |
 | :-- | :-- | :-- |
 | 1 | Login page and readiness | PASS: `/api/ready` and UI root by the pipeline smoke test; login by the owner |
 | 3 | `maxPartySize` shown for the main queue (10 after migration 006) | PASS: the form label reads `Party size (1-10)` (screenshots S2, S3) |
-| 4 | Party size 11 rejected; 10 accepted | PASS with a limit: the browser blocks 11 with "Value must be less than or equal to 10." (S2; the form `max` attribute, so no request reaches the API and the 400 `INVALID_PARTY_SIZE` is not shown); 10 was accepted and created Ticket #25 (S4); 9 not tried |
+| 4 | Party size 11 rejected; 10 accepted | PASS: the form blocks 11 with "Value must be less than or equal to 10." (S2, the form `max` attribute); the API itself answered a direct POST of 11 with **400 `INVALID_PARTY_SIZE`**, message "partySize must be an integer from 1 to 10 for this queue", at 2026-11-29 09:22:40 Asia/Bangkok (S6, sent from the browser console with the session of `customer29`); 10 was accepted and created Ticket #25 (S4); 9 not tried |
 | 5 | Cancel a WAITING ticket, then join again gets a new number | PASS: Ticket #24 was cancelled in the first manual check and the later join got Ticket #25, which was then cancelled (S4, S5); the order and times of the joins are not shown in the images |
 | 2, 6, 7, 8, 9, 10 | Host journey, close and reopen, history filter, persistence across restart, forbidden roles through the API, table list | NOT RUN on the deployed service (shared service; the Host journey and close/reopen could affect other teams' tickets) |
 
@@ -64,10 +64,10 @@ Done by the owner by hand in the browser with the synthetic demo account `custom
 
 - **Configuration (environment variables only, no secrets in Git):** `DATABASE_URL`, `PORT`, `APP_ORIGIN` (must equal the public origin; mutating requests with another `Origin` get 403), `SESSION_TTL_SECONDS`, `NODE_ENV`, `COOKIE_SECURE`, `SEED_DEMO_PASSWORD` (seed only). Test and local-only: `TEST_DATABASE_URL` (name must end in `_test`), `POSTGRES_PASSWORD`, `COMPOSE_PORT`, `COMPOSE_APP_ORIGIN`, `E2E_API_PORT`, `E2E_WEB_PORT`, `VITE_DEV_PORT`, `API_PROXY_TARGET`. Production values live in Cloud Run and Secret Manager.
 - **Docker:** one image built from the repository `Dockerfile` (Node 24, built React client served by Express in production); `docker-compose.yml` runs the app and PostgreSQL locally (steps in `docs/labs/lab-05/deployment.md`).
-- **Migrations:** `node database/migrate.js` applies unrecorded files in name order, each file in a transaction, tracked in a migrations table. Files: `001_init`, `002_per_queue_party_limit`, `003_cancel_and_no_show_status`, `004_no_show_seating`, `005_queue_names`, `006_main_queue_party_limit`.
+- **Migrations:** `node database/migrate.js` applies the files not yet recorded in the `schema_migrations` table in name order, **all inside one transaction** (one `BEGIN`, one `COMMIT`, with an advisory lock so two runners cannot overlap); if any file fails, the whole run is rolled back and the database stays as it was, so a failed migration job leaves no half-applied schema (read from `database/migrate.js`; the repository tests check that a second run applies nothing and that the ledger matches the files, but no test makes a migration fail to prove the rollback, and it was not exercised on the deployed database; the deploy run applied all of 002 to 006 successfully). Files: `001_init`, `002_per_queue_party_limit`, `003_cancel_and_no_show_status`, `004_no_show_seating`, `005_queue_names`, `006_main_queue_party_limit`.
 - **Seed:** `npm run db:seed` (demo accounts, queues, tables) is **not** part of the pipeline and was **not** run on the deployed database for this release; it resets demo password hashes, so it must not be re-run on the shared service.
 - **Deploy:** push to `main` runs the full CI workflow; if it passes, `deploy` signs in with Workload Identity Federation, builds and pushes the image tagged with the full commit SHA, updates and runs the migration job and waits, deploys Cloud Run only after the migration succeeds, then smoke-tests. There is no automatic rollback; recovery is a reviewed forward fix through the same pipeline.
 
 ## E.7 Readiness and plan to 13 December
 
-Readiness review: `docs/labs/lab-07/readiness.md` (checklist, technical debt, limitations). Remaining work with owners and dates is in Part C: F-07b (Anapat, 6 to 8 Dec), F-08 reporting (Siwarak, 6 to 10 Dec), AC-73 performance measurement (Anapat, 10 Dec), AC-74 keyboard audit (Anapat, 11 Dec), AC-75 UX audit (Siwarak, 11 Dec), final regression and closing (12 to 13 Dec). Dates for Anapat's items are proposals until confirmed.
+Readiness review: `docs/labs/lab-07/readiness.md` (checklist, technical debt, limitations). Remaining work with owners and dates is in Part C: F-07b (Anapat, 6 to 8 Dec), F-08 reporting (Siwarak, 6 to 10 Dec), AC-73 performance measurement (Anapat, 10 Dec), AC-74 keyboard audit (Anapat, 11 Dec), AC-75 UX audit (Siwarak, 10 Dec), final regression and closing (12 to 13 Dec). Dates for Anapat's items are proposals until confirmed.

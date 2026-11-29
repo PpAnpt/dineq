@@ -49,9 +49,10 @@ API/DB cases in server/tests/f09-payload.test.js at full commit
 [RED](../../evidence/f09-payload-red.txt), 2 failed / 121 passed / 0 skipped;
 [GREEN](../../evidence/f09-payload-green.txt), 123 passed / 0 failed / 0 skipped.
 The tests are unchanged between RED and GREEN. Review/CI, integration and
-deployment are separate pending checks; AC-73..76 remain PLANNED.
+deployment are separate pending checks; AC-73 was measured locally (v0.3); AC-74..76 remain PLANNED.
 
 | Version | Date | Change |
 | :---- | :---- | :---- |
 | v0.1 | 2026-11-28 | Initial draft; F-09a ระบุจากข้อจำกัดที่บันทึกไว้ใน Sprint 1 |
 | v0.2 | 2026-11-28 | Record real local AC-70..72 RED/GREEN at e75a598; retain planned status for AC-73..76 and no deployment claim |
+| v0.3 | 2026-11-29 | Record the real local measurement of AC-73 at `f3e7c637457dd4f1f78e9bfabda513359fbcb538` ([ac73-latency](../../evidence/ac73-latency.txt) and its JSON): 100 tickets, 20 concurrent requests, 40 warm-up and 500 measured requests per endpoint; `GET /api/queues` p95 6 ms and `GET /api/me/entries` p95 16.26 ms against the limit of 1000 ms; PASS for the local environment (Windows 11, Intel i7-14700HX, 15.7 GB, Node 24.14.0, PostgreSQL 18.1, server and database on the same machine; tool `server/scripts/measure-latency.js`). This is not a measurement of the deployed service. AC-74 has a checklist ([ac74-keyboard-checklist.md](ac74-keyboard-checklist.md)) with no result yet; AC-75 and AC-76 stay PLANNED |

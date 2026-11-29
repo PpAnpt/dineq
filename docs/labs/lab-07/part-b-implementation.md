@@ -61,6 +61,7 @@ Done by hand in the browser by the owner with the synthetic demo account `custom
 | New behaviour: party size 11 is rejected and the limit is named | PASS: the form blocks 11 (S2) and the API answered a direct POST of 11 with 400 `INVALID_PARTY_SIZE`, "partySize must be an integer from 1 to 10 for this queue", at 2026-11-29 09:22:40 Asia/Bangkok (S6, from the browser console with the session of `customer29`); the rule is also tested with status codes in TEST-25 |
 | New behaviour: party size 10 is accepted | PASS: Ticket #25, party size 10, WAITING (S4) |
 | Sprint 1 path that must stay: login works, join works, a WAITING ticket can be cancelled and a new join gets a new number | PASS: login and join as above; Ticket #24 CANCELLED, then Ticket #25 created and cancelled (S4, S5) (cancel is a Sprint 2 feature) |
+| Sprint 1 access path that must stay: a Customer cannot use a Host endpoint | PASS: `GET /api/queues/<main queue id>/entries` as `customer29` answered **403 `FORBIDDEN`**, "This operation is not permitted", at 2026-11-29 14:03:47 Asia/Bangkok (S7, browser console, backend response) |
 | Sprint 1 Host journey (Call Next, Complete) on the deployed service | NOT RUN (shared service); covered by E2E-1 in the recorded Playwright run on the same code |
 | Scripted API check of the same rules | NOT RUN (script `post-deploy-check.mjs`, PR #116, not run against the deployed service) |
 

@@ -8,7 +8,7 @@ API/DB `s2-integration` 289 passed / 0 failed / 0 skipped (source `5e8c9a7`); Pl
 
 ## Not done or not verified
 
-- **Deployed service, only part checked.** After the deploy the owner checked by hand: the main queue limit 10, size 10 accepted, cancel, and one direct API call (size 11 answered 400 `INVALID_PARTY_SIZE`). **Not run on the deployed service:** the Host journey (Call Next, Complete), close and reopen, persistence across a restart, forbidden roles through the API, the scripted post-deploy check (PR #116 is still in review).
+- **Deployed service, only part checked.** After the deploy the owner checked by hand: the main queue limit 10, size 10 accepted, cancel, and four direct API calls from the browser console (size 11 answered 400 `INVALID_PARTY_SIZE`; a Customer on the Host list answered 403; an oversized body answered 413; the history filter answered 200 and, for a reversed range, 400). **Not run on the deployed service:** the Host journey (Call Next, Complete), close and reopen, persistence across a restart, another Customer's ticket (ownership), the date range with matching rows, the scripted post-deploy check (PR #116 is approved but not merged and was not run against it).
 - **No demo rows on production.** The pipeline migrates but never seeds, and the owner decided not to add rows: on the deployed service only the main queue exists and there are no tables, so Seat, Release and the second queue are shown only by local and CI evidence.
 - **Migration 006 is tied to the demo seed queue id** and also raises a deliberately configured 8 to 10 (accepted, written in AC-26b).
 - **A failing migration rolls the whole run back** (one transaction); this is read from `database/migrate.js`, no test forces a failure.

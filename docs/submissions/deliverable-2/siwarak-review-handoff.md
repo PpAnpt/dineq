@@ -1,5 +1,7 @@
 # Documentation review handoff — 28 November 2026
 
+> **RESOLVED — updated 29 November 2026.** This file preserves historical review findings, not an open action list. PR #126 corrected the migration description to one transaction for all pending files; PR #127 corrected the evidence-source mapping, dated release/traceability status, checklist/recovery wording and table cell, and AC-75 target. Both are merged into sprint-2-staging (6df4fdf and 598e5f0). Metrics were also refreshed in the intervening documentation updates. The production API boundary capture was added separately in #125. Do not reproduce the historical findings below as unresolved in the final PDF; use the corrected current sources.
+
 Static review only. No approval/merge/comment posted on these teammate PRs under B0. No production command executed.
 
 ## PR 118 — f8fdf8491825aa2a17699a64e6bd86e77ca46ab8

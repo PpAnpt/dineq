@@ -16,9 +16,13 @@ Student: Siwarak Chatvichai (67070501086, BBINGOAL). This draft supplies only hi
 - Opened release PR #120, requested PpAnpt review and maintained the deployment authorization boundary. PpAnpt merged it; pipeline 46151508392 deployed main f3e7c637457dd4f1f78e9bfabda513359fbcb538 as s21271a0d-00008-g6r with successful migration/smoke.
 - Added local E2E-12..15 covering cancel/rejoin/FIFO, closed-queue draining, cross-queue Host denial and a combined No-show/Seat/Release journey. See [B3/feature contribution and captioned captures](../../submissions/deliverable-2/siwarak-evidence-and-contribution.md). Existing 11 journeys, including Sprint 1 and history filters, remain unchanged.
 
-## What this does not establish
+## Production evidence update and remaining limits
 
-No instructor-announcement screenshot is invented. The main-queue activation still needs its authenticated production API observation in the final evidence. The local seeded second queue/tables are not production demo rows. Full post-deploy journeys, deployed persistence, final UX/keyboard audit, performance measurement, final PDFs and an authorized release tag require their own actual records.
+The instructor announcement is attached in the team's evidence. The main-queue activation now has an authenticated production boundary observation: the owner-supplied [S6 capture](../../evidence/deployed-00008-g6r/S6-api-400-party-size-11.png), documented in [the deployed evidence record](../../evidence/deployed-00008-g6r/README.md) and merged in #125, shows a direct browser-console POST of partySize 11 returning **400 INVALID_PARTY_SIZE** with a limit-10 message at **2026-11-29 09:22:40 Asia/Bangkok**. Earlier captures show the 1–10 label and accepted party size 10. These are supplied production observations, distinct from the automated local runs; no new production request was made by this author.
+
+PpAnpt created and pushed the annotated tag [v2.0-sprint2-rc1](https://github.com/PpAnpt/dineq/tree/v2.0-sprint2-rc1) on 29 November 2026, pointing at f3e7c637457dd4f1f78e9bfabda513359fbcb538 (tag object 5f932dd4f219228feac902cab88b9a6e23a480ec, verified through GitHub). A release tag is therefore no longer a pending record.
+
+The local seeded second queue/tables are not production demo rows. Full post-deploy journeys, deployed persistence, final UX/keyboard audit, performance measurement and final PDFs remain separate records; the observations above do not prove them. Keep the author's s2-e2e (11 tests at b05cbd5) separate from Siwarak's s2-cross-feature-e2e (15 tests at d7f31d4).
 
 ## Reflection draft for the student to review
 

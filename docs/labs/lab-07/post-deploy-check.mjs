@@ -25,6 +25,7 @@ import { pathToFileURL } from 'node:url';
 
 const MAIN_QUEUE = '22222222-2222-4222-8222-222222222222';
 const TIMEOUT_MS = 10000;
+const FORBIDDEN_MESSAGE = 'This operation is not permitted'; // the fixed 403 message of the API (server/src; SDS C.6.2 documents the code FORBIDDEN)
 
 export function parseArgs(argv) {
   const opts = { baseUrl: '', saveBaseline: undefined, compareBaseline: undefined };
@@ -35,6 +36,7 @@ export function parseArgs(argv) {
     else if (arg === '--compare-baseline') opts.compareBaseline = argv[++i];
     else throw new Error('Unknown option (the write options were removed; this tool is read-only)');
   }
+  if (opts.saveBaseline && opts.compareBaseline) throw new Error('--save-baseline and --compare-baseline cannot be used together (a baseline must never be overwritten before it is compared)');
   return opts;
 }
 
@@ -47,6 +49,19 @@ export function safeOrigin(value) {
   if (url.username || url.password || url.search || url.hash) return null;
   if (url.pathname !== '/' || /[?#]/.test(value.replace(/^[a-z]+:\/\/[^/]*/i, '').slice(1))) return null;
   return url.origin;
+}
+
+// The documented 403 is exactly { error: { code: 'FORBIDDEN', message: 'This operation is not permitted' } }: no data field,
+// no extra field, no other code. Anything else may carry private data, so it fails the check (the body is never printed).
+export function isSafeForbidden(response) {
+  const plain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const body = response?.body;
+  if (response?.status !== 403 || !plain(body) || !plain(body.error)) return false;
+  if (Object.keys(body).join() !== 'error') return false;
+  const keys = Object.keys(body.error).sort().join();
+  if (keys !== 'code,message') return false;
+  const { code, message } = body.error;
+  return code === 'FORBIDDEN' && message === FORBIDDEN_MESSAGE;
 }
 
 class Session {
@@ -65,7 +80,7 @@ class Session {
     }
     let json = null;
     try { json = await res.json(); } catch { /* not JSON */ }
-    return { status: res.status, data: json?.data, code: json?.error?.code };
+    return { status: res.status, data: json?.data, code: json?.error?.code, body: json };
   }
   async login(email, password) {
     const r = await this.call('POST', '/api/auth/login', { email, password });
@@ -76,8 +91,9 @@ class Session {
     return r.status === 200 ? r.data : null;
   }
   async logout() {
-    if (!this.cookie) return;
-    try { await this.call('POST', '/api/auth/logout'); } catch { /* reported by the caller's summary */ }
+    if (!this.cookie) return true;
+    // the API answers 204 No Content
+    try { return (await this.call('POST', '/api/auth/logout')).status === 204; } catch { return false; }
   }
 }
 
@@ -99,6 +115,10 @@ export async function run({
     return { results, exitCode: count('FAIL') > 0 ? 1 : 0 };
   };
 
+  if (saveBaseline && compareBaseline) {
+    err('Refused: --save-baseline and --compare-baseline cannot be used together.');
+    return { results, exitCode: 2 };
+  }
   const origin = safeOrigin(baseUrl ?? '');
   if (!origin) {
     err('Refused: --base-url must be a bare https origin (http only for localhost): no credentials, path, query or fragment.');
@@ -202,9 +222,8 @@ export async function run({
     // 9. Forbidden role, read-only form: a Customer must not read the Host list (GET only).
     if (target) {
       const hostList = await safe('Customer on Host list', () => customer.call('GET', `/api/queues/${target.id}/entries`));
-      const body = JSON.stringify(hostList ?? {});
-      check(9, 'Customer reading the Host waiting list gets 403 with no private data', hostList?.status === 403 && !body.includes('@'),
-        `status ${hostList?.status ?? '-'} ${hostList?.code ?? ''}`);
+      check(9, 'Customer reading the Host waiting list gets exactly the documented 403 (no private data)', isSafeForbidden(hostList),
+        `status ${hostList?.status ?? '-'}; the response body is checked in memory and never printed`);
     }
 
     // 10. Host table list (read-only).
@@ -219,8 +238,9 @@ export async function run({
     record('2,4,5,6', 'Checks that write data', 'SKIPPED',
       'not run by this read-only tool: join, party size limit, cancel, Host Call Next and Complete, close and reopen are manual checks (or covered by the recorded local E2E run)');
   } finally {
-    await customer.logout();
-    await host.logout();
+    for (const [label, session] of [['Customer', customer], ['Host', host]]) {
+      if (!(await session.logout())) err(`WARNING: the ${label} Logout did not succeed; the session expires on its own (it is revoked, not deleted).`);
+    }
   }
   return finish();
 }

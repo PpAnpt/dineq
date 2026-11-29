@@ -33,7 +33,7 @@ function fakeServer({ override, roles = { 'cust@example.test': 'CUSTOMER', 'host
       return json(200, { data: { email } }, { 'set-cookie': `dineq_session=${token}; Path=/; HttpOnly` });
     }
     const email = sessions.get((call.headers.Cookie ?? '').replace('dineq_session=', ''));
-    if (call.method === 'POST' && u.pathname === '/api/auth/logout') return json(200, { data: { ok: true } });
+    if (call.method === 'POST' && u.pathname === '/api/auth/logout') return new Response(null, { status: 204 }); // as the real API
     if (u.pathname === '/api/ready') return json(200, { data: { status: 'ready', db: 'connected' } });
     if (u.pathname === '/') return new Response('<html><div id="root"></div></html>', { status: 200 });
     if (u.pathname === '/api/auth/me') return email ? json(200, { data: { id: ids[email], role: roles[email] } }) : json(401, { error: { code: 'UNAUTHENTICATED', message: 'x' } });
@@ -44,8 +44,8 @@ function fakeServer({ override, roles = { 'cust@example.test': 'CUSTOMER', 'host
       if (status === 'BOGUS' || (from && to && from > to)) return json(400, { error: { code: 'VALIDATION_ERROR', message: 'bad' } });
       return json(200, { data: [{ id: 't1', queueId: MAIN, ticketNo: 3, status: 'COMPLETED' }] });
     }
-    if (u.pathname === `/api/queues/${MAIN}/entries`) return roles[email] === 'HOST' ? json(200, { data: [] }) : json(403, { error: { code: 'FORBIDDEN', message: 'x' } });
-    if (u.pathname === `/api/queues/${MAIN}/tables`) return roles[email] === 'HOST' ? json(200, { data: [] }) : json(403, { error: { code: 'FORBIDDEN', message: 'x' } });
+    if (u.pathname === `/api/queues/${MAIN}/entries`) return roles[email] === 'HOST' ? json(200, { data: [] }) : json(403, { error: { code: 'FORBIDDEN', message: 'This operation is not permitted' } });
+    if (u.pathname === `/api/queues/${MAIN}/tables`) return roles[email] === 'HOST' ? json(200, { data: [] }) : json(403, { error: { code: 'FORBIDDEN', message: 'This operation is not permitted' } });
     return json(404, { error: { code: 'NOT_FOUND', message: 'x' } });
   };
   return { fetchImpl, calls };

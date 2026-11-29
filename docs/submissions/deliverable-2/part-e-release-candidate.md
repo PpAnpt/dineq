@@ -27,7 +27,7 @@
 | What | Result | Evidence |
 | :-- | :-- | :-- |
 | Build, migrations on an empty database, API/DB suite and Playwright in CI on the candidate | success (run 46133838057) and on the merge commit (CI inside run 46151508392) | Actions |
-| API/DB integration suite, real PostgreSQL, fresh `public` schema | **289 passed / 0 failed / 0 skipped**, 13 test files, run on `b05cbd5` (= candidate plus evidence files only) | `docs/evidence/s2-integration.txt/.json` |
+| API/DB integration suite, real PostgreSQL, fresh `public` schema | **289 passed / 0 failed / 0 skipped**, 13 test files, run on `5e8c9a7` (the header of the evidence file; the candidate `52fc897` adds only documents and evidence files to it) | `docs/evidence/s2-integration.txt/.json` |
 | Playwright acceptance journeys, Chromium | **11 passed / 0 failed / 0 skipped** | `docs/evidence/s2-e2e.txt/.json` |
 | Production-image checks (built client, smoke test script, SPA deep links) | passed inside the CI `test` job | CI log |
 
@@ -70,4 +70,4 @@ Done by the owner by hand in the browser with the synthetic demo account `custom
 
 ## E.7 Readiness and plan to 13 December
 
-Readiness review: `docs/labs/lab-07/readiness.md` (checklist, technical debt, limitations). Remaining work with owners and dates is in Part C: F-07b (Anapat, 6 to 8 Dec), F-08 reporting (Siwarak, 6 to 10 Dec), AC-73 performance measurement (Anapat, 10 Dec), AC-74 keyboard audit (Anapat, 11 Dec), AC-75 UX audit (Siwarak, 11 Dec), final regression and closing (12 to 13 Dec). Dates for Anapat's items are proposals until confirmed.
+Readiness review: `docs/labs/lab-07/readiness.md` (checklist, technical debt, limitations). Remaining work with owners and dates is in Part C: F-07b (Anapat, 6 to 8 Dec), F-08 reporting (Siwarak, 6 to 10 Dec), AC-73 performance measurement (Anapat, 10 Dec), AC-74 keyboard audit (Anapat, 11 Dec), AC-75 UX audit (Siwarak, 10 Dec), final regression and closing (12 to 13 Dec). Dates for Anapat's items are proposals until confirmed.

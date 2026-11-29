@@ -30,8 +30,8 @@ For migration 006 the record `l7-activation-red` shows **10 failed / 279 passed 
 | `l7-e2e-green` | `npx playwright test` (client) | 6 passed | `680e8aa` |
 | `l7-activation-green` | same API command | 289 passed / 0 failed / 0 skipped | `34f461a` |
 | `l7-activation-e2e` | Playwright | 11 passed | `34f461a` |
-| `s2-integration` (integrated, fresh schema) | same API command | **289 passed / 0 failed / 0 skipped**, 13 files | `b05cbd5` on `5e8c9a7` |
-| `s2-e2e` | Playwright | **11 passed** | `b05cbd5` on `5e8c9a7` |
+| `s2-integration` (integrated, fresh schema) | same API command | **289 passed / 0 failed / 0 skipped**, 13 files | `5e8c9a7` (header of the evidence file) |
+| `s2-e2e` | Playwright | **11 passed** | `b05cbd5` (header of the evidence file; it differs from `5e8c9a7` only by the API evidence files) |
 
 The Sprint 1 tests that touch the rule (TEST-07 queue list, TEST-12 invalid party size) were revised in the contract first (PR #98) and still pass; every other Sprint 1 test is unchanged and passes in each run. No assertion was weakened, deleted or skipped.
 

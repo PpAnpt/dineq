@@ -26,7 +26,7 @@ All runs below are recorded evidence files (`docs/evidence/<label>.txt`, with th
 | F-06 Multiple queues and open/close | 46 to 51 | migration `005`, seed (Bar counter, host3), `PATCH /api/queues/:queueId`, Host control | `f06-red`: 23 failed / 148 passed of 171 (`5d66497`) | `f06-green` 171 passed (`f8cab1e`) | `f06-e2e-green` 7 passed | #108, merge `0044084`, approved |
 | F-05 No-show and table seating | 36 to 45 | migration `004`, tables, release, no-show, seat, Host UI | table slice: `f05-tables-red` 23 failed; seating: `f05-red` 37 failed / 220 passed of 257 (`36b1508`) | `f05-green` / `f05-final` 257 passed / 0 failed / 0 skipped (`1d70493`, `1a3d66d`); review fixes `f05-review-red` 4 failed then `f05-review-green` 185 passed | `f05-ui-green` 10 passed | #107, merge `c874e15` |
 
-Integrated state: CI push run 46128556773 on `df5923c` succeeded after the E2E-11 timing race was fixed (PR #113; two earlier push runs had failed). The integration run is now recorded on the merged branch: `s2-integration` 289 passed / 0 failed / 0 skipped and `s2-e2e` 11 passed (PR #117, evidence commit `b05cbd5` on top of `5e8c9a7`).
+Integrated state: CI push run 46128556773 on `df5923c` succeeded after the E2E-11 timing race was fixed (PR #113; two earlier push runs had failed). The integration run is now recorded on the merged branch: `s2-integration` 289 passed / 0 failed / 0 skipped and `s2-e2e` 11 passed (PR #117; the API run header names `5e8c9a7`, the Playwright run header names `b05cbd5`, which is `5e8c9a7` plus the API evidence files only).
 
 ## B.3 Two Issue to PR chains to show
 

@@ -1,6 +1,6 @@
 # Lab 7 Part D: Readiness Review, Retrospective and Disclosures
 
-> **Status:** v0.4 (2026-11-29, snapshot 00:21 +07) · scope = the maintained Sprint 1 behaviour (F-01, F-02, F-03) including the Lab 7 change L7-CR-01 (per-queue party size limit), now released on `main` `f3e7c63` and deployed as Cloud Run revision `s21271a0d-00008-g6r` (release PR #120, deploy run 46151508392, tag `v2.0-sprint2-rc1`). Facts below come from the recorded evidence, merged PRs, the deploy log and the owner's browser checks named in each row; nothing is marked ready without a source. Items that were not run are marked NOT RUN.
+> **Status:** v0.8 (2026-11-29, snapshot 00:21 +07) · scope = the maintained Sprint 1 behaviour (F-01, F-02, F-03) including the Lab 7 change L7-CR-01 (per-queue party size limit), now released on `main` `f3e7c63` and deployed as Cloud Run revision `s21271a0d-00008-g6r` (release PR #120, deploy run 46151508392, tag `v2.0-sprint2-rc1`). Facts below come from the recorded evidence, merged PRs, the deploy log and the owner's browser checks named in each row; nothing is marked ready without a source. Items that were not run are marked NOT RUN.
 
 ## 1. Readiness checklist
 
@@ -22,16 +22,16 @@ Decision rule: READY means the item is verified for the version named in the row
 
 ## 2. Technical debt
 
-| Item | Effect | Planned handling | Owner |
-| --- | --- | --- | --- |
-| The per-queue limit is enforced by the API under the queue lock and by a 1..10 ceiling in the database, not by a trigger | Direct SQL could store a party size above one queue's own limit (still at most 10) | Disclosed in the impact analysis; add a trigger only if a reviewer requires it | Anapat |
-| Migration `006` ties data to the demo seed queue id and also raises a deliberately set 8 | A deliberate 8 on the main queue cannot be told from the default | Accepted and written in the contract (AC-26b); revisit if queues become configurable | Anapat |
-| No Host API or UI to change a queue's limit | The value is set by seed or SQL only | Out of scope for this change; Sprint 3 candidate | Both |
-| Shared test database accumulates migrations from parallel branches | Two schema-inspection tests (INFRA-03/04) read the `public` schema and gave misleading results in isolated-schema runs until it was noticed | Use `current_schema()` (done in PR #107) and one schema or database per branch and per CI run | Siwarak (PR #107), Anapat |
-| The client build must exist before the production node check | A fresh worktree fails one of 22 checks until `npm run build:client` runs; CI builds first | Document in the README test steps | Anapat |
-| Playwright regenerates tracked Sprint 1 screenshots | Dirty tree after each run, risk of overwriting evidence | Do not commit them; consider moving generated images out of tracked evidence | Both |
-| Migration `003` was corrected in place before it was merged (NULL `from_status` hole) | A database that had applied the first text would differ | Not merged or deployed before the fix; recorded in the F-04 contract v0.4 | Anapat |
-| `lab6-staging` is not merged into `main` | The Lab 6 records and version ledger are not in the release | Decided on 28 Nov (D4): not merged; PR #67 goes to `lab6-staging` only | Anapat |
+| Item | Effect | Priority | Planned handling | Owner |
+| --- | --- | --- | --- | --- |
+| The per-queue limit is enforced by the API under the queue lock and by a 1..10 ceiling in the database, not by a trigger | Direct SQL could store a party size above one queue's own limit (still at most 10) | Medium | Disclosed in the impact analysis; add a trigger only if a reviewer requires it | Anapat |
+| Migration `006` ties data to the demo seed queue id and also raises a deliberately set 8 | A deliberate 8 on the main queue cannot be told from the default | Medium | Accepted and written in the contract (AC-26b); revisit if queues become configurable | Anapat |
+| No Host API or UI to change a queue's limit | The value is set by seed or SQL only | Low | Out of scope for this change; Sprint 3 candidate | Both |
+| Shared test database accumulates migrations from parallel branches | Two schema-inspection tests (INFRA-03/04) read the `public` schema and gave misleading results in isolated-schema runs until it was noticed | High | Use `current_schema()` (done in PR #107) and one schema or database per branch and per CI run | Siwarak (PR #107), Anapat |
+| The client build must exist before the production node check | A fresh worktree fails one of 22 checks until `npm run build:client` runs; CI builds first | Medium | Document in the README test steps | Anapat |
+| Playwright regenerates tracked Sprint 1 screenshots | Dirty tree after each run, risk of overwriting evidence | Low | Do not commit them; consider moving generated images out of tracked evidence | Both |
+| Migration `003` was corrected in place before it was merged (NULL `from_status` hole) | A database that had applied the first text would differ | Low | Not merged or deployed before the fix; recorded in the F-04 contract v0.4 | Anapat |
+| `lab6-staging` is not merged into `main` | The Lab 6 records and version ledger are not in the release | Low | Decided on 28 Nov (D4): not merged; PR #67 goes to `lab6-staging` only | Anapat |
 
 ## 3. Known limitations (for this change)
 
@@ -71,3 +71,4 @@ Claude Code (Claude Sonnet 5.5) was used under Anapat's direction to read the re
 | v0.5 | 2026-11-29 | Attach the announcement evidence; row 8 and limitation 2 updated. Old wording (v0.4): not attached by the owner's decision |
 | v0.6 | 2026-11-29 | Row 3: the 400 for party size 11 on the deployed service is captured (S6). Old wording said it was not captured |
 | v0.7 | 2026-11-29 | Row 2: the owner's API calls on the deployed service (403, 413, 200 and 400) are recorded; the not-run list is narrowed. Old wording listed forbidden roles through the API as not run |
+| v0.8 | 2026-11-29 | Technical debt table: add a Priority column (High, Medium, Low); no other row changed. Old wording had no priority |

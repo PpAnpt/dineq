@@ -37,7 +37,7 @@
 | NFR-01 | Protected API returns 401 or 403 without private data | F-01..F-06 | S1, S2 | AC-05, 06, 11, 13, 19, 20, 22, 23, 24, 30, 38, 48 | all API test files | PASS |
 | NFR-02 | Data readable after a restart | F-02, F-04, F-05, F-06 | S1, S2, Lab 5 | AC-21, 35, 45, 51 | tests with a new app and pool; Lab 5 restart evidence | PASS locally and Lab 5 cloud restart evidence; not repeated on the new release |
 | NFR-03 | Concurrent Joins keep numbers unique | F-02, F-06 | S1, S2 | AC-10, AC-50 | f02-join.test.js, f06-queues.test.js | PASS |
-| NFR-04 | p95 at most 1000 ms for the listing endpoints | F-09 | S3 | AC-73 | none | NOT EXECUTED: no measurement taken |
+| NFR-04 | p95 at most 1000 ms for the listing endpoints | F-09 | S3 | AC-73 | `server/scripts/measure-latency.js`, `docs/evidence/ac73-latency.txt/.json` | PASS for a local measurement at `f3e7c63` (p95 6 ms and 16.26 ms, limit 1000 ms, 100 tickets, 20 concurrent requests, 500 samples each); not measured on the deployed service |
 | NFR-05 | Argon2id, hashed session token, no real secrets in the repository | F-01 | S1 | AC-01..04 | f01-auth.test.js, infra.test.js, secret scans in reviews | PASS for Argon2id and session hashing (tests); secret scans were run by reviewers on individual PR diffs, and the release diff was scanned twice: the teammate's Gitleaks scan of the release diff (PR #120 body: no leaks, about 3.42 MB) and, on 29 Nov 2026, the assistant's pattern scan of `git diff origin/main` (cloud and GitHub token formats, private keys, password/secret/token assignments) plus exact-match searches for the local demo seed password and the local database password in all tracked files and in the PDF sources: 0 hits; the only e-mail addresses in the PDF sources are synthetic `@dineq.test` accounts. This is a scan of this diff and these files, not a guarantee about all Git history, and Gitleaks was not re-run by the assistant |
 | NFR-06 | Clear 400/401/403/404/409/413 errors | F-01..F-04, F-09 | S1..S3 | AC-02, 05, 06, 09, 11, 12, 16, 18, 22, 23, 24, 70..72 | all API tests, f09-payload.test.js | PASS; 413 PASS locally (PR #105); included in the deployed release, not run there |
 | NFR-07 | Join, Call Next, Complete usable by keyboard | F-09 | S3 | AC-74 | partial checks in Playwright | NOT EXECUTED: no full manual audit |
@@ -58,7 +58,8 @@ One row per range of acceptance criteria. "Ran" and "passed" refer to the record
 | AC-58, 59 | F-07b | No | No | n/a | PLANNED |
 | AC-60..64 | F-08 | No | No | n/a | PLANNED |
 | AC-70..72 | F-09a | Yes | Yes | Yes | `f09-payload-green` 123 (`e75a598`) |
-| AC-73..76 | F-09 | No | No | n/a | PLANNED (AC-76 needs the integrated record) |
+| AC-73 | F-09 | Yes (measurement script) | Yes (local, 29 Nov) | Yes (p95 within 1000 ms) | `ac73-latency` at `f3e7c63` |
+| AC-74..76 | F-09 | No | No | n/a | PLANNED (AC-74 has a checklist with no result; AC-76 needs the integrated record) |
 
 ## D.3 Uncovered requirements and coverage gaps
 
@@ -66,7 +67,7 @@ One row per range of acceptance criteria. "Ran" and "passed" refer to the record
 | :-- | :-- | :-- |
 | FR-14 | Reporting summary is contract only | F-08 by 13 December |
 | FR-13 (F-07b) | Host history and ticket events are contract only | by 13 December |
-| NFR-04 | No measurement | AC-73 plan |
+| NFR-04 | Local measurement only; not measured on the deployed service | optional repeat on the deployed service |
 | NFR-07 | No full keyboard audit | AC-74 checklist |
 | FR-15 | UX states audited only for selected screens | AC-75 checklist |
 | Deployment | No Sprint 2 or Lab 7 behaviour is on the deployed service | release PR, deploy, post-deploy checks |

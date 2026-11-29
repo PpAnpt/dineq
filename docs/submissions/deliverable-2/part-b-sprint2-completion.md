@@ -30,10 +30,7 @@ Integrated state: CI push run 46128556773 on `df5923c` succeeded after the E2E-1
 
 ## B.3 Two Issue to PR chains to show
 
-| Chain | Issue | Branches and PRs | Reviews |
-| :-- | :-- | :-- | :-- |
-| Lab 7 | #94 L7-CONTRACT, #95 L7-TDD | docs `l7-change-request` PR #98 (approved) then `test/l7-per-queue-party-limit` PR #103 | contract approved before any test; PR #103 review asked for the under-lock regression, added and re-approved |
-| F-04 | #79 | docs PR #99, then `feature/f-04-cancel` PR #106 | P2 on the contract (AC-33) and P2 on the migration CHECK, both fixed with RED first |
+The two chains with a recorded teammate review on GitHub are shown in the next part with IDs, dates, branches, reviewers and the verbatim review text: **Lab 7** (Issues #94 and #95, PR #98 contract, PR #103 implementation, PR #112 and #114 activation; author Anapat, reviewer Siwarak) and **F-05** (Issues #77 and #81, PR #104 contract, PR #107 implementation; author Siwarak, reviewer Anapat). Both reach `sprint-2-staging` and then `main` through release PR #120. The F-04 chain (Issues #76 and #79, PR #99 and #106) is also in the repository history; its implementation review finding on PR #106 reached the author outside GitHub, so it is not used as a review chain.
 
 ## B.4 Honest gaps
 - Manual keyboard audit of the new dialogs (AC-74) and any deployed-environment check are not done.

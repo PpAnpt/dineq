@@ -27,7 +27,7 @@
 | FR-15 (ส่วน S1) | F-02 / S1 | AC-12 / TEST-12 (400/409 + ไม่ Insert); UI Validation/Loading/Error/Empty ตรวจด้วย E2E/Manual (ยังไม่มี TEST ID) | PASS AC-12 and selected E2E/error states; full UI-state/manual checklist NOT EXECUTED |
 | FR-14 | F-08 / S3 | AC-60..64 / TEST-60..64 (`F-08-reporting.md`) | PLANNED / NOT EXECUTED (contract v0.1 2026-11-28; ไม่ Implement ใน D2) |
 | NFR-06 (413) , FR-15 (ส่วนที่เหลือ) | F-09a / S3 | AC-70..72 / TEST-70..72 (`F-09-hardening.md`; 413 PAYLOAD_TOO_LARGE) | PASS local API/DB at e75a598: 11 F-09a cases; full suite 123 passed / 0 failed / 0 skipped, [recorded GREEN](evidence/f09-payload-green.txt). Review/integration/deployment pending |
-| NFR-04, NFR-07, FR-15 (UX), Final Regression | F-09 / S3 | AC-73..76 / TEST-73..76 (ผลวัด/Checklist/ผลรันจริงเท่านั้น) | PLANNED / NOT EXECUTED (contract v0.1 2026-11-28) |
+| NFR-04, NFR-07, FR-15 (UX), Final Regression | F-09 / S3 | AC-73..76 / TEST-73..76 (ผลวัด/Checklist/ผลรันจริงเท่านั้น) | AC-73: PASS for a local measurement ([ac73-latency](evidence/ac73-latency.txt), commit `f3e7c63`, p95 6 ms and 16.26 ms against 1000 ms; local environment, not the deployed service); AC-74 checklist written, not executed; AC-75, AC-76: PLANNED / NOT EXECUTED (contract v0.1 2026-11-28) |
 
 
 Traceability ของ Sprint 2–3 ระบุเป็น PLANNED ได้ใน D1 โดยต้องเชื่อม Requirement กับฟีเจอร์และ Sprint ครบก่อนเริ่ม Implement; อย่าถือว่ามี Test ที่รันผ่านแล้ว
@@ -42,7 +42,7 @@ Integrated Sprint 2 branch (all PRs of F-04, F-05, F-06, F-07a, F-09a and migrat
 
 Release (dated 29 Nov 2026): release PR #120 was merged into `main` (`f3e7c637457dd4f1f78e9bfabda513359fbcb538`), deploy run 46151508392 succeeded (tests, migration job, Cloud Run revision `s21271a0d-00008-g6r`, pipeline smoke test) and the annotated tag `v2.0-sprint2-rc1` points at that commit. After the release the owner checked by hand the main queue limit 10, size 10 accepted and cancel, and sent a direct API POST of size 11 (400 `INVALID_PARTY_SIZE`); see `docs/evidence/deployed-00008-g6r/`. This is deployment evidence for those rows only.
 
-PASS applies to the specified recorded cases, not all future work. Still NOT EXECUTED: the manual two-profile walkthrough, the full loading/empty/keyboard audit, the Sprint 3 items AC-58..64 and AC-73..76, and the deployed checks of the Host journey, close and reopen, restart persistence and forbidden roles through the API (the deployed database was not seeded, so Seat, Release and the second queue are not available there). See [known limitations](known-limitations.md).
+PASS applies to the specified recorded cases, not all future work. Still NOT EXECUTED: the manual two-profile walkthrough, the full loading/empty/keyboard audit, the Sprint 3 items AC-58..64 and AC-74..76 (AC-73 was measured locally on 29 Nov, see the F-09 row), and the deployed checks of the Host journey, close and reopen, restart persistence and forbidden roles through the API (the deployed database was not seeded, so Seat, Release and the second queue are not available there). See [known limitations](known-limitations.md).
 
 ## Revision History
 
@@ -72,3 +72,4 @@ PASS applies to the specified recorded cases, not all future work. Still NOT EXE
 | v0.16 | 2026-11-28 | Lab 7: AC-26b / TEST-26b changes from PLANNED to PASS for the local runs at `34f461a` (l7-activation-red/green/e2e); deployment pending |
 | v0.17 | 2026-11-28 | Add the integrated Sprint 2 evidence (`s2-integration` 289/0/0, `s2-e2e` 11) to the results note; no row changes status, per-row feature-branch wording is kept as recorded; deployment still pending |
 | v0.18 | 2026-11-29 | Split the actual source commits of `s2-integration` (`5e8c9a7`) and `s2-e2e` (`b05cbd5`); the old text attributed both to `b05cbd5`. Replace the unqualified 'Not deployed' and 'Sprint 2/3 checks NOT EXECUTED' with a dated release entry and a narrowed list of what is still not executed |
+| v0.19 | 2026-11-29 | F-09 row: AC-73 changes from PLANNED to PASS for the recorded local measurement `ac73-latency` at `f3e7c63`; AC-74 checklist added without a result; AC-75 and AC-76 unchanged |

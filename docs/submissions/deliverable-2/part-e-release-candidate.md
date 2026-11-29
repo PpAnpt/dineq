@@ -50,13 +50,13 @@ Not covered: a single long journey that crosses every feature in one browser ses
 
 ## E.5 Post-deploy checks (28 Nov 2026)
 
-Done by the owner by hand in the browser with the synthetic demo account `customer29@dineq.test` (four screenshots in `docs/evidence/deployed-00008-g6r/`, no status codes captured, no address bar or clock visible); the scripted version (`docs/labs/lab-07/post-deploy-check.mjs`, PR #116) has not been run against the deployed service.
+Done by the owner by hand in the browser with the synthetic demo account `customer29@dineq.test` (five screenshots in `docs/evidence/deployed-00008-g6r/`; one HTTP status code captured in S6; S2 to S5 show no address bar or clock); the scripted version (`docs/labs/lab-07/post-deploy-check.mjs`, PR #116) has not been run against the deployed service.
 
 | # | Check | Result |
 | :-- | :-- | :-- |
 | 1 | Login page and readiness | PASS: `/api/ready` and UI root by the pipeline smoke test; login by the owner |
 | 3 | `maxPartySize` shown for the main queue (10 after migration 006) | PASS: the form label reads `Party size (1-10)` (screenshots S2, S3) |
-| 4 | Party size 11 rejected; 10 accepted | PASS with a limit: the browser blocks 11 with "Value must be less than or equal to 10." (S2; the form `max` attribute, so no request reaches the API and the 400 `INVALID_PARTY_SIZE` is not shown); 10 was accepted and created Ticket #25 (S4); 9 not tried |
+| 4 | Party size 11 rejected; 10 accepted | PASS: the form blocks 11 with "Value must be less than or equal to 10." (S2, the form `max` attribute); the API itself answered a direct POST of 11 with **400 `INVALID_PARTY_SIZE`**, message "partySize must be an integer from 1 to 10 for this queue", at 2026-11-29 09:22:40 Asia/Bangkok (S6, sent from the browser console with the session of `customer29`); 10 was accepted and created Ticket #25 (S4); 9 not tried |
 | 5 | Cancel a WAITING ticket, then join again gets a new number | PASS: Ticket #24 was cancelled in the first manual check and the later join got Ticket #25, which was then cancelled (S4, S5); the order and times of the joins are not shown in the images |
 | 2, 6, 7, 8, 9, 10 | Host journey, close and reopen, history filter, persistence across restart, forbidden roles through the API, table list | NOT RUN on the deployed service (shared service; the Host journey and close/reopen could affect other teams' tickets) |
 

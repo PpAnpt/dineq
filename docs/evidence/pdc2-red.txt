@@ -1,0 +1,150 @@
+Command: node "node_modules/vitest/vitest.mjs" run --reporter=default --reporter=json --outputFile="../docs/evidence/pdc2-red.json"
+Working directory: server
+Commit: 18a79d125e6312af3f8f6d3fbc55c322b5264a49
+Date: 2026-11-29T02:34:55.201Z
+Node: v24.14.0
+
+
+ RUN  v4.1.12 C:/Users/Anapat/Downloads/dineq-skeleton/wt-pd/server
+
+ ❯ tests/post-deploy-check.test.js (27 tests | 9 failed) 124ms
+     ✓ TEST-PDC-01: a URL with embedded credentials is rejected before any request and is never printed 12ms
+     ✓ TEST-PDC-02: a base URL with a path is rejected before any request 1ms
+     ✓ TEST-PDC-02: a base URL with a query string is rejected before any request 1ms
+     ✓ TEST-PDC-02: a base URL with a fragment is rejected before any request 1ms
+     ✓ TEST-PDC-02: a base URL with plain http on a public host is rejected before any request 1ms
+     ✓ TEST-PDC-03: a full run sends no mutating request except Login and Logout (no Join, Cancel, Call Next, Complete, PATCH) 29ms
+     ✓ TEST-PDC-04: a happy run passes the read-only checks and says which checks were not run 6ms
+     ✓ TEST-PDC-05: a Customer slot that holds a Host account aborts after the role check and sends nothing else 3ms
+     ✓ TEST-PDC-06: the Host slot must be a Host and a different account from the Customer 5ms
+     ✓ TEST-PDC-07: redirects are not followed and the credentials are not sent to another host 2ms
+     ✓ TEST-PDC-08: every request has a timeout signal 3ms
+     ✓ TEST-PDC-09: an unreadable history is a failure, not an empty history, and no baseline is written 2ms
+     ✓ TEST-PDC-10: an error that carries a secret is printed without it 3ms
+     ✓ TEST-PDC-11: passwords and session cookies never appear in the output 3ms
+     ✓ TEST-PDC-12: baseline compare passes when identical and fails when a ticket is missing or changed 9ms
+     ✓ TEST-PDC-13: the tool refuses the removed write options instead of silently ignoring them 2ms
+     × TEST-PDC-14: --save-baseline and --compare-baseline are mutually exclusive, so a baseline can never be overwritten before it is compared 5ms
+     ✓ TEST-PDC-15: a comparison never writes, and a changed pre-existing baseline is reported as a failure 3ms
+     × TEST-PDC-16: check 9 fails on a 403 with an e-mail address in error.message and never prints the response body 4ms
+     × TEST-PDC-16: check 9 fails on a 403 with a name in error.message and never prints the response body 2ms
+     × TEST-PDC-16: check 9 fails on a 403 with a top-level data field and never prints the response body 4ms
+     × TEST-PDC-16: check 9 fails on a 403 with an extra field inside error and never prints the response body 8ms
+     × TEST-PDC-16: check 9 fails on a 403 with a non-string message and never prints the response body 3ms
+     × TEST-PDC-16: check 9 fails on a 403 with another error code and never prints the response body 2ms
+     × TEST-PDC-16: check 9 fails on a 403 with a body that is not the error envelope and never prints the response body 3ms
+     ✓ TEST-PDC-17: the documented safe 403 passes check 9 3ms
+     × TEST-PDC-18: a failed Logout is reported as a warning without leaking the cookie 3ms
+ ✓ tests/f02-join.test.js (45 tests) 7528ms
+     ✓ TEST-10 / AC-10: 30 customers join at once with distinct ticket numbers 1..30  1062ms
+     ✓ TEST-11 / AC-11: Assigned Host may read the ticket, Unassigned Host gets 403  394ms
+     ✓ TEST-12 / AC-12: an out-of-range partySize on a CLOSED queue is still reported as 400 before 409 QUEUE_CLOSED  324ms
+ ✓ tests/f06-queues.test.js (16 tests) 6281ms
+     ✓ TEST-48 / AC-48: Customer 403, unassigned or other-queue Host 403, anonymous 401, foreign Origin 403; nothing changes  403ms
+     ✓ TEST-49 / AC-49: Join is 409 without using a number; Waiting List, Call Next and Complete still work; reopening continues the numbering  325ms
+     ✓ TEST-50 / AC-50: 20 Joins racing a close are each 201 (before the close) or 409 QUEUE_CLOSED (after); numbers stay contiguous and no ticket appears after the close  2114ms
+     ✓ TEST-50 / AC-50: 15 Customers joining both queues at once get unique contiguous numbers per queue  1803ms
+ ✓ tests/f05-seating.test.js (37 tests) 7065ms
+   ✓ TEST-36 / AC-36: No-show records one event, keeps original fields, owner reads and rejoins without FIFO skip  305ms
+   ✓ TEST-38 / AC-38: seat Session, Role, UUID, resource and assignment precede body  323ms
+   ✓ TEST-44 / AC-44: concurrent Seat at table4/table4 has one terminal event and occupied table  316ms
+   ✓ TEST-45 / AC-45: No-show and seated history survive new app/pool with full migration chain  569ms
+ ✓ tests/f04-cancel.test.js (18 tests) 4310ms
+     ✓ TEST-30 / AC-30: anonymous 401, Host 403 (even with a bad UUID), another Customer 403, foreign Origin 403; the ticket stays WAITING  301ms
+     ✓ TEST-34 / AC-34: cancel racing Call Next on ticket 1 gives exactly one consistent outcome (10 rounds)  2077ms
+ ✓ tests/l7-party-limit.test.js (26 tests) 4083ms
+     ✓ TEST-25 / AC-25: a queue with limit 4 accepts [ 1, 4 ] and rejects 5 naming the limit  458ms
+     ✓ TEST-25 / AC-25: a queue with limit 8 accepts [ 1, 8 ] and rejects 9 naming the limit  346ms
+     ✓ TEST-25 / AC-25: a queue with limit 10 accepts [ 9, 10 ] and rejects 11 naming the limit  317ms
+ ✓ tests/f05-tables.test.js (31 tests) 3325ms
+     ✓ TEST-45 / AC-45: DB rejects duplicate label, invalid occupancy/state and cross-queue references  371ms
+ ✓ tests/f01-auth.test.js (40 tests) 3540ms
+     ✓ TEST-01 / AC-01: 'CUSTOMER' logs in without a Cookie; identity, Argon2id and hashed session come from the server  356ms
+ ✓ tests/f03-host.test.js (21 tests) 2814ms
+ ✓ tests/f07a-history.test.js (22 tests) 3268ms
+     ✓ TEST-55 / AC-55: a Customer never sees another Customer ticket under any filter; Host 403 before the filters; anonymous 401  355ms
+ ✓ tests/l7-activation.test.js (10 tests) 996ms
+ ✓ tests/f09-payload.test.js (11 tests) 1204ms
+     ✓ TEST-70 / AC-70: public oversized login returns safe 413 without a cookie or DB mutation  319ms
+ ✓ tests/infra.test.js (11 tests) 712ms
+ ✓ tests/controlled-fifo.test.js (1 test) 513ms
+   ✓ TEST-15-CE / AC-15: sequential joins call the oldest ticket and leave every later ticket WAITING  512ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-14: --save-baseline and --compare-baseline are mutually exclusive, so a baseline can never be overwritten before it is compared
+AssertionError: expected [Function] to throw an error
+ ❯ tests/post-deploy-check.test.js:188:112
+    186|     const { parseArgs } = await import(toolUrl.href);
+    187|     expect(typeof parseArgs).toBe('function');
+    188|     expect(() => parseArgs(['--base-url', BASE, '--save-baseline', 'b.…
+       |                                                                                                                ^
+    189|     expect(() => parseArgs(['--base-url', BASE, '--save-baseline', 'a.…
+    190|     const old = JSON.stringify({ tickets: [{ id: 't1', status: 'WAITIN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with an e-mail address in error.message and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with a name in error.message and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with a top-level data field and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with an extra field inside error and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with a non-string message and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with another error code and never prints the response body
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-16: check 9 fails on a 403 with a body that is not the error envelope and never prints the response body
+AssertionError: expected 'PASS' to be 'FAIL' // Object.is equality
+
+Expected: "FAIL"
+Received: "PASS"
+
+ ❯ tests/post-deploy-check.test.js:216:34
+    214|     const server = fakeServer({ override: (c) => (c.path === `/api/que…
+    215|     const { result, output } = await runTool({ server });
+    216|     expect(outcome(result, '9')).toBe('FAIL');
+       |                                  ^
+    217|     expect(result.exitCode).not.toBe(0);
+    218|     expect(output).not.toMatch(/Hidden Person|hidden-person|Somchai/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/post-deploy-check.test.js > Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings) > TEST-PDC-18: a failed Logout is reported as a warning without leaking the cookie
+AssertionError: expected 'Target: https://app.example.test   mo…' to match /warning/i
+
+- Expected:
+/warning/i
+
++ Received:
+"Target: https://app.example.test   mode: READ-ONLY (Login/Logout are the only writes)   2026-11-29 09:34:55 (Asia/Bangkok)
+
+PASS    1   UI root served and /api/ready is ready - /api/ready 200; GET / 200; the release label text is rendered by the client and must be read on screen
+PASS    A   Customer account role - GET /api/auth/me reports CUSTOMER
+PASS    B   Host account role - GET /api/auth/me reports HOST, different user from the Customer
+PASS    1b  GET /api/queues without a session is 401 - status 401
+PASS    3   GET /api/queues has maxPartySize on every queue - status 200; Main queue=10/OPEN
+PASS    3b  Main queue limit is 10 (migration 006) - maxPartySize 10
+PASS    7   History filter: valid filter 200, reversed range 400, bad status 400 - all 200, filtered 200 (1 rows), reversed 400, bad status 400
+SKIPPED 8   Persistence across revision or restart - needs --save-baseline before and --compare-baseline after the change
+PASS    9   Customer reading the Host waiting list gets 403 with no private data - status 403 FORBIDDEN
+PASS    10  Host table list answers (F-05 deployed) - status 200; 0 tables
+SKIPPED 2,4,5,6 Checks that write data - not run by this read-only tool: join, party size limit, cancel, Host Call Next and Complete, close and reopen are manual checks (or covered by the recorded local E2E run)
+
+Summary: 9 PASS, 0 FAIL, 2 SKIPPED   (2026-11-29 09:34:55 (Asia/Bangkok))"
+
+ ❯ tests/post-deploy-check.test.js:231:20
+    229|     const { output } = await runTool({ server });
+    230|     expect(output).toMatch(/logout/i);
+    231|     expect(output).toMatch(/warning/i);
+       |                    ^
+    232|     expect(output).not.toContain(COOKIE_VALUE);
+    233|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  9 failed | 307 passed (316)
+   Start at  09:34:55
+   Duration  49.92s (transform 324ms, setup 0ms, import 2.42s, tests 45.76s, environment 1ms)
+
+JSON report written to C:/Users/Anapat/Downloads/dineq-skeleton/wt-pd/docs/evidence/pdc2-red.json
+
+Exit code: 1

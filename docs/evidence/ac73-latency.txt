@@ -1,0 +1,13 @@
+Label: ac73-latency
+Measured at: 2026-11-29 10:04:00 (Asia/Bangkok)
+Acceptance: AC-73 / TEST-73: p95 <= 1000 ms at 100 tickets and 20 concurrent requests, after warm-up
+Commit: f3e7c637457dd4f1f78e9bfabda513359fbcb538
+Environment: Windows_NT 10.0.26300 x64; Intel(R) Core(TM) i7-14700HX x28; 15.73 GB; Node v24.14.0; PostgreSQL 18.1
+Note: local: the server and PostgreSQL run on the same machine; this is not a measurement of the deployed service
+Tool: server/scripts/measure-latency.js (Node fetch, 1 session cookie, no external load tool)
+Setup: 100 tickets for the measured Customer; 20 concurrent requests; 40 warm-up requests per endpoint; 500 measured requests per endpoint
+
+/api/queues: samples 500, rows 2, min 1.54 ms, mean 3.71 ms, p50 3.57 ms, p95 6 ms, p99 6.92 ms, max 6.97 ms -> p95 <= 1000 ms: PASS
+/api/me/entries: samples 500, rows 100, min 2.1 ms, mean 9.47 ms, p50 9.45 ms, p95 16.26 ms, p99 17.24 ms, max 18.54 ms -> p95 <= 1000 ms: PASS
+
+Verdict: PASS

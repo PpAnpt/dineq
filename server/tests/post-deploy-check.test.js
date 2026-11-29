@@ -180,3 +180,55 @@ describe('Lab 7 post-deploy-check tool: read-only safety (PR #116 review)', () =
     expect(() => parseArgs(['--base-url', BASE, '--allow-close', MAIN])).toThrow();
   });
 });
+
+describe('Lab 7 post-deploy-check tool: verification correctness (PR #116 re-review, two P2 findings)', () => {
+  test('TEST-PDC-14: --save-baseline and --compare-baseline are mutually exclusive, so a baseline can never be overwritten before it is compared', async () => {
+    const { parseArgs } = await import(toolUrl.href);
+    expect(typeof parseArgs).toBe('function');
+    expect(() => parseArgs(['--base-url', BASE, '--save-baseline', 'b.json', '--compare-baseline', 'b.json'])).toThrow();
+    expect(() => parseArgs(['--base-url', BASE, '--save-baseline', 'a.json', '--compare-baseline', 'b.json'])).toThrow();
+    const old = JSON.stringify({ tickets: [{ id: 't1', status: 'WAITING', ticketNo: 3 }] });
+    const server = fakeServer();
+    const { result, written, calls } = await runTool({ server, files: { 'b.json': old, __save: 'b.json', __compare: 'b.json' } });
+    expect(result.exitCode).not.toBe(0);
+    expect(written['b.json']).toBeUndefined();
+    expect(calls).toHaveLength(0);
+  });
+
+  test('TEST-PDC-15: a comparison never writes, and a changed pre-existing baseline is reported as a failure', async () => {
+    const old = JSON.stringify({ tickets: [{ id: 't1', status: 'WAITING', ticketNo: 3 }] });
+    const { result, written } = await runTool({ files: { 'b.json': old, __compare: 'b.json' } });
+    expect(outcome(result, '8')).toBe('FAIL');
+    expect(Object.keys(written)).toHaveLength(0);
+  });
+
+  test.each([
+    ['an e-mail address in error.message', { error: { code: 'FORBIDDEN', message: 'owner hidden-person@example.invalid' } }],
+    ['a name in error.message', { error: { code: 'FORBIDDEN', message: 'queue owned by Hidden Person Somchai' } }],
+    ['a top-level data field', { error: { code: 'FORBIDDEN', message: 'This operation is not permitted' }, data: { owner: 'Hidden Person' } }],
+    ['an extra field inside error', { error: { code: 'FORBIDDEN', message: 'This operation is not permitted', detail: 'Hidden Person' } }],
+    ['a non-string message', { error: { code: 'FORBIDDEN', message: { owner: 'Hidden Person' } } }],
+    ['another error code', { error: { code: 'NOT_FOUND', message: 'This operation is not permitted' } }],
+    ['a body that is not the error envelope', { owner: 'Hidden Person' }],
+  ])('TEST-PDC-16: check 9 fails on a 403 with %s and never prints the response body', async (_label, body) => {
+    const server = fakeServer({ override: (c) => (c.path === `/api/queues/${MAIN}/entries` && c.method === 'GET' && !c.headers.Cookie?.includes('host@') ? json(403, body) : undefined) });
+    const { result, output } = await runTool({ server });
+    expect(outcome(result, '9')).toBe('FAIL');
+    expect(result.exitCode).not.toBe(0);
+    expect(output).not.toMatch(/Hidden Person|hidden-person|Somchai/);
+  });
+
+  test('TEST-PDC-17: the documented safe 403 passes check 9', async () => {
+    const server = fakeServer({ override: (c) => (c.path === `/api/queues/${MAIN}/entries` && !c.headers.Cookie?.includes('host@') ? json(403, { error: { code: 'FORBIDDEN', message: 'This operation is not permitted' } }) : undefined) });
+    const { result } = await runTool({ server });
+    expect(outcome(result, '9')).toBe('PASS');
+  });
+
+  test('TEST-PDC-18: a failed Logout is reported as a warning without leaking the cookie', async () => {
+    const server = fakeServer({ override: (c) => (c.method === 'POST' && c.path === '/api/auth/logout' ? json(500, { error: { code: 'INTERNAL_ERROR', message: 'x' } }) : undefined) });
+    const { output } = await runTool({ server });
+    expect(output).toMatch(/logout/i);
+    expect(output).toMatch(/warning/i);
+    expect(output).not.toContain(COOKIE_VALUE);
+  });
+});

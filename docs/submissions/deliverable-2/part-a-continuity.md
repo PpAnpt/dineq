@@ -33,3 +33,15 @@ Evidence (all local, recorded):
 | REG-07 | CI on `sprint-2-staging` failed twice (E2E-11 timing race in a F-05 test) | quality gate | Reproduced with a delayed request, fixed by waiting for the Host result (PR #113) | Fixed; CI green on `df5923c` | `f3e7c63` / `00008-g6r` | CI run 46128556773 success |
 
 Notes: REG-02 to REG-04 are source-qualified Lab 6 records; the PDF must embed the excerpts. No finding is counted as resolved without a recorded run and a commit.
+
+## A.4 Baseline revisions and why each one is used
+
+| Revision | What it is | Why it is used in this work |
+| :-- | :-- | :-- |
+| `eaa555d` (tag `v1.0-sprint1`) | The accepted Sprint 1 baseline (F-01, F-02, F-03; AC-01 to AC-24) | The reference for "Sprint 1 behaviour must not regress"; the Sprint 1 tests are re-run on every later revision |
+| `17c8b90` / revision `00005-rdp` | The original release that HairRoot independently Accepted | The release the independent acceptance record is about; kept so the acceptance is not claimed for a later build |
+| `1ffb8b0` / revision `00007-pnb` | `main` before the Lab 7 change (Sprint 1 plus the Lab 6 FIFO fix); also Accepted by HairRoot | The "before" side of the Lab 7 comparison: the contract, test and code diffs are measured from this commit |
+| `fa13210` | Merge of PR #98, the reviewed contract revision (BR-09 per-queue limit) | The first commit after the contract change and before any test or code, so the order contract, then tests, then code can be shown |
+| `f3e7c63` / revision `00008-g6r` | The release candidate (tag `v2.0-sprint2-rc1`), deployed by run 46151508392 | The "after" side: what is deployed and what the recorded Sprint 2 and Lab 7 runs describe |
+
+Rule used: a result is attributed only to the revision named in its evidence file header; no acceptance or test result is carried over to another revision without a new record.

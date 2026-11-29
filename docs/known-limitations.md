@@ -1,4 +1,27 @@
-# Known limitations — Sprint 1 release candidate
+# Known limitations: Sprint 2 and Lab 7 release candidate
+
+Updated 2026-11-29 (Asia/Bangkok). Release candidate: tag `v2.0-sprint2-rc1` = `f3e7c637457dd4f1f78e9bfabda513359fbcb538` on `main`, deployed as Cloud Run revision `s21271a0d-00008-g6r`. The list below is the current one; the Sprint 1 record that follows it is kept as written and marked historical.
+
+## Recorded results (local runs and CI, not the deployed service)
+
+API/DB `s2-integration` 289 passed / 0 failed / 0 skipped (source `5e8c9a7`); Playwright `s2-e2e` 11 passed (source `b05cbd5`) and `s2-cross-feature-e2e` 15 passed (source `d7f31d4`); CI green on the release commit; AC-73 measured locally (`ac73-latency`: p95 6 ms and 16.26 ms against 1000 ms). See `docs/traceability.md` for the per-AC status.
+
+## Not done or not verified
+
+- **Deployed service, only part checked.** After the deploy the owner checked by hand: the main queue limit 10, size 10 accepted, cancel, and one direct API call (size 11 answered 400 `INVALID_PARTY_SIZE`). **Not run on the deployed service:** the Host journey (Call Next, Complete), close and reopen, persistence across a restart, forbidden roles through the API, the scripted post-deploy check (PR #116 is still in review).
+- **No demo rows on production.** The pipeline migrates but never seeds, and the owner decided not to add rows: on the deployed service only the main queue exists and there are no tables, so Seat, Release and the second queue are shown only by local and CI evidence.
+- **Migration 006 is tied to the demo seed queue id** and also raises a deliberately configured 8 to 10 (accepted, written in AC-26b).
+- **A failing migration rolls the whole run back** (one transaction); this is read from `database/migrate.js`, no test forces a failure.
+- **No automatic rollback and no down-migration.** Whether the previous application revision would behave correctly with new party sizes, statuses and table-linked records is not established.
+- **Sprint 3 not complete:** F-07b, F-08, AC-74 (manual keyboard checklist written, no result), AC-75 and AC-76 are planned. No cross-browser run; AC-73 was not measured on the deployed service.
+- **Evidence limits:** the screenshots of the deployed service show no address bar or clock (the console capture S6 prints its own time); the instructor announcement screenshot shows only a relative date. The earlier regenerated Sprint 1 screenshots are not committed.
+- **Behaviour limits:** explicit Refresh instead of live updates; a CLOSED queue cannot be joined; no self-registration, password recovery or account administration; demo accounts share one seeded password; the shared test database can accumulate migrations from parallel branches unless a schema or database per branch is used.
+
+## Historical record: Sprint 1 release candidate (7 November 2026)
+
+The text from here to the end is the Sprint 1 record and is **superseded** by the list above where they differ (for example the 413 defect below was corrected by F-09a, and cancel, no-show, tables and several queues are now implemented).
+
+### Sprint 1 record (historical)
 
 Updated 2026-11-07 (Asia/Bangkok). This is a verified staging candidate; acceptance
 on `main` and the release tag are pending human review/merge. Evidence is indexed
@@ -71,3 +94,10 @@ by the release-prep task.
 ## Sprint 2 F-05 table candidate (local branch only)
 
 Superseded by the [complete local F-05 candidate](evidence/f05-verification.md): No-show, Seat, tables, Release and their UI now have recorded verification, with 003/004/005 integrated. Peer review, staging merge, final F-07a cross-feature checks, non-destructive production demo-data provisioning and deployed-version checks remain separate gates. Table administration is seed/SQL only; full manual accessibility/performance audits are not claimed.
+
+## Revision History
+
+| Version | Date | Change |
+| --- | --- | --- |
+| v0.1 | 2026-11-07 | Sprint 1 release candidate limitations (kept below as historical) |
+| v0.2 | 2026-11-29 | Replace the current list with the Sprint 2 and Lab 7 release candidate limitations; the Sprint 1 record is kept and marked historical. Old wording said the Sprint 1 candidate was the current one |

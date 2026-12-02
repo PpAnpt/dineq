@@ -1,6 +1,6 @@
 # F-07 Queue History and Filters - Sprint 3 Contract
 
-> **Status:** Proposed Final contract v0.5 (2026-12-02). F-07a retains its recorded baseline implementation; F-07b AC-58/59 remain PLANNED pending review/tests/implementation.
+> **Status:** Final contract v0.5 (reviewed in PR #140), results v0.6 (2026-12-02). F-07a retains its recorded baseline implementation; F-07b AC-58/59 PASS locally on the feature branch (section 6), review/integration/deployment pending.
 
 เป้าหมาย: ผู้ใช้ดูประวัติของคิวที่ตนมีสิทธิ์เท่านั้น และกรองตามสถานะและช่วงเวลาได้ แบ่งเป็นสองส่วนตาม Checkpoint: **F-07a (วางแผน Implement ใน Deliverable 2)** คือตัวกรองประวัติตั๋วของ Customer และ **F-07b (PLANNED)** คือประวัติของ Host และประวัติการเปลี่ยนสถานะของตั๋ว
 
@@ -84,6 +84,17 @@ Review fix (PR #109, P2, microsecond order of from and to): [f07a-fix-red](../..
 
 Not covered: F-07b (AC-58/59) stays PLANNED; no manual keyboard audit beyond the Enter-on-button step in E2E-9 (AC-74 stays PLANNED); no deployed-environment check. The one failing CI node check ('production image serves the built SPA') needs `client/dist`, i.e. `npm run build:client` first; it failed only when it ran before the first build in a fresh worktree and passes once the client is built (CI builds first). The suite was also re-run in a freshly recreated public schema (188 passed) because INFRA-03/04 read `table_schema = 'public'`, so earlier isolated-schema runs had inspected the shared public schema for those two tests.
 
+## 6. Execution Results: F-07b (2026-12-02)
+
+Recorded on branch `feature/f-07b-host-history` from `sprint-3-staging` `e30b3bc` (local Windows, PostgreSQL TEST database; not yet reviewed, merged or deployed). API RED: [f07b-red](../../evidence/f07b-red.txt), 39 failed / 292 passed / 0 skipped of 331 at `8440e14` (every F-07b failure is the missing endpoint; the 3 F-07b cases already passing are the anonymous-401 and no-write guards enforced globally). API GREEN: [f07b-green](../../evidence/f07b-green.txt), 331 passed / 0 failed / 0 skipped at `9405481`. Browser RED: [f07b-e2e-red](../../evidence/f07b-e2e-red.txt), 2 failed / 15 passed at `cef8b3d`. Browser GREEN: [f07b-e2e-green](../../evidence/f07b-e2e-green.txt), 17 passed at `ba6ac24`. No existing assertion changed.
+
+| AC / Test | Actual file | Result |
+| --- | --- | --- |
+| AC-58 / TEST-58 | `server/tests/f07b-history.test.js` (29 cases); `client/e2e/final-history.spec.js` (E2E-16) | PASS (local, `9405481` API / `ba6ac24` browser) |
+| AC-59 / TEST-59 | `server/tests/f07b-history.test.js` (13 cases); `client/e2e/final-history.spec.js` (E2E-17) | PASS (local, `9405481` API / `ba6ac24` browser) |
+
+Not covered: no peer review, staging integration or deployed-environment check yet; no manual keyboard/screen-reader audit beyond the Enter/aria-expanded steps in E2E-16/17 (AC-74 remains with FINAL-04). The browser error state of the event disclosure uses a routed 403 response; the real backend 403 is covered by the API tests and by E2E-16 for an unassigned Host.
+
 ## Revision History
 
 | Version | Date | Change |
@@ -93,3 +104,4 @@ Not covered: F-07b (AC-58/59) stays PLANNED; no manual keyboard audit beyond the
 | v0.3 | 2026-11-28 | Correct the explanation of the failing CI node check (needs the built client) and note the clean-schema re-run of the suite |
 | v0.4 | 2026-11-28 | Record the review-fix runs (f07a-fix-red/green/e2e-green) at `d45a2be`: from/to ordered at nanosecond precision; AC-54 text unchanged |
 | v0.5 | 2026-12-02 | FINAL-01: propose implementation-ready F-07b response/filter/check-order/UI/STS detail; preserve all F-07a behavior/results and keep AC-58/59 PLANNED pending review, tests and implementation |
+| v0.6 | 2026-12-02 | Add F-07b execution results (f07b-red/green, f07b-e2e-red/green at `8440e14`/`9405481`/`cef8b3d`/`ba6ac24`); contract text unchanged |

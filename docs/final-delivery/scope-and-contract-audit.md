@@ -78,7 +78,7 @@ The final matrix in FINAL-08 must add the exact test file/case, measured value w
 ## 4. Contract readiness decisions proposed for review
 
 - F-07 v0.5 clarifies the existing F-07b endpoints, exact eight-key Ticket shape, shared filter precision, read permission order and Host/owner UI entry points. AC-58/59 remain PLANNED; F-07a implementation/results stay unchanged.
-- F-08 v0.2 clarifies query echoes, exact totals, half-open created_at range, role/resource/query order, empty/invalid states and source-level tests. AC-60..64 remain PLANNED.
+- F-08 v0.3 clarifies query echoes, exact totals, half-open created_at range, role/resource/query order, empty/invalid states and source-level tests. AC-60..64 remain PLANNED.
 - SDS C.10 links these proposed read APIs and permission rules. No schema change, route handler, new role or business transition is implemented in FINAL-01.
 - UI refresh changes presentation within the same API/business contracts. A new data field, flow or business rule must be proposed/reviewed separately before code; avoid a framework rewrite before submission.
 - Existing pending PR #116 is approved but currently conflicts with Sprint 2 logs; do not run it merely because it was approved, or silently cherry-pick it. Its owner may reconcile and merge it in its reviewed target, then a later integration PR can import it if required. PR #67 is a Lab 6 ledger, not a Final feature dependency.

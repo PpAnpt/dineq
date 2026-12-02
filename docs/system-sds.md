@@ -241,7 +241,7 @@ AC-36..45 / TEST-36..45 have 68 passing local cases within the recorded 257-test
 
 ## C.10 Final remaining read APIs — proposed contracts (2026-12-02)
 
-These are contract clarifications for FINAL-01, not implemented endpoints or verification results. F-07a and the earlier Sprint 1/2 rules/results stay unchanged. Normative details and STS are in [F-07 v0.5](sprints/sprint-3/F-07-history.md) and [F-08 v0.2](sprints/sprint-3/F-08-reporting.md).
+These are contract clarifications for FINAL-01, not implemented endpoints or verification results. F-07a and the earlier Sprint 1/2 rules/results stay unchanged. Normative details and STS are in [F-07 v0.5](sprints/sprint-3/F-07-history.md) and [F-08 v0.3](sprints/sprint-3/F-08-reporting.md).
 
 | API | Permission and order | Success / behavior | Status |
 | --- | --- | --- | --- |

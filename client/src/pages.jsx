@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { ErrorMessage, ResourceState, Ticket, useResource } from './components.jsx';
+import { ErrorMessage, EventHistory, ResourceState, Ticket, useResource } from './components.jsx';
 
 export function LoginPage({ signedIn, initialError }) {
   const [error, setError] = useState(initialError);
@@ -168,19 +168,10 @@ function historyQuery(filter) {
   return text ? `?${text}` : '';
 }
 
-export function MyQueuePage() {
+// F-07a filter form, shared by F-07b Host history. Clear resets both the draft and the applied filter.
+function HistoryFilter({ label, onApply }) {
   const [draft, setDraft] = useState(NO_FILTER);
-  const [applied, setApplied] = useState(NO_FILTER);
-  const filtered = Object.values(applied).some(Boolean);
-  const resource = useResource(`/me/entries${historyQuery(applied)}`);
-  // F-06: tickets can belong to different queues, so each ticket shows its queue's name.
-  const queues = useResource('/queues');
-  const queueName = id => queues.data?.find(queue => queue.id === id)?.name;
-  return <>
-    <h1>My queue</h1>
-    <p>Refresh to see the latest ticket status.</p>
-    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-my-queue">Refresh</button>
-    <form onSubmit={event => { event.preventDefault(); setApplied(draft); }} aria-label="Filter my tickets"
+  return <form onSubmit={event => { event.preventDefault(); onApply(draft); }} aria-label={label}
       data-testid="history-filter">
       <label htmlFor="filter-status">Status</label>
       <select id="filter-status" value={draft.status} onChange={event => setDraft({ ...draft, status: event.target.value })}>
@@ -195,8 +186,22 @@ export function MyQueuePage() {
         onChange={event => setDraft({ ...draft, to: event.target.value })} />
       <button type="submit" data-testid="apply-filter">Apply filter</button>
       <button type="button" data-testid="clear-filter"
-        onClick={() => { setDraft(NO_FILTER); setApplied(NO_FILTER); }}>Clear filter</button>
-    </form>
+        onClick={() => { setDraft(NO_FILTER); onApply(NO_FILTER); }}>Clear filter</button>
+    </form>;
+}
+
+export function MyQueuePage() {
+  const [applied, setApplied] = useState(NO_FILTER);
+  const filtered = Object.values(applied).some(Boolean);
+  const resource = useResource(`/me/entries${historyQuery(applied)}`);
+  // F-06: tickets can belong to different queues, so each ticket shows its queue's name.
+  const queues = useResource('/queues');
+  const queueName = id => queues.data?.find(queue => queue.id === id)?.name;
+  return <>
+    <h1>My queue</h1>
+    <p>Refresh to see the latest ticket status.</p>
+    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-my-queue">Refresh</button>
+    <HistoryFilter label="Filter my tickets" onApply={setApplied} />
     <ResourceState resource={resource}
       emptyMessage={filtered ? 'No tickets match the filter.' : 'You have no tickets yet. Join a restaurant queue to get started.'} />
     <div className="cards" data-testid="my-tickets">
@@ -207,6 +212,29 @@ export function MyQueuePage() {
         {ticket.status === 'NO_SHOW' && <p data-testid="ticket-no-show">
           The Host recorded a no-show. <a href="/queues">Join a queue again</a> to get a new number.</p>}
         {queueName(ticket.queueId) && <p>Queue: <span data-testid="ticket-queue-name">{queueName(ticket.queueId)}</span></p>}
+        <EventHistory entryId={ticket.id} />
+      </Ticket>)}
+    </div>
+  </>;
+}
+
+// F-07b AC-58: the assigned Host's history of every ticket in the queue. The backend decides
+// access (403 for an unassigned Host is shown as an error); no Customer identity is displayed.
+export function HostHistoryPage({ queueId }) {
+  const [applied, setApplied] = useState(NO_FILTER);
+  const filtered = Object.values(applied).some(Boolean);
+  const resource = useResource(`/queues/${encodeURIComponent(queueId)}/history${historyQuery(applied)}`);
+  return <>
+    <h1>Queue history</h1>
+    <p><a href={`/host/queues/${encodeURIComponent(queueId)}`} data-testid="back-to-host-queue">Back to Host queue</a></p>
+    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-history">Refresh</button>
+    <HistoryFilter label="Filter this queue's tickets" onApply={setApplied} />
+    <ResourceState resource={resource}
+      emptyMessage={filtered ? 'No tickets match the filter.' : 'This queue has no tickets yet.'} />
+    <div className="cards" data-testid="history-list">
+      {resource.data?.map(ticket => <Ticket key={ticket.id} ticket={ticket}>
+        <p>Joined: <time dateTime={ticket.createdAt}>{new Date(ticket.createdAt).toLocaleString()}</time></p>
+        <EventHistory entryId={ticket.id} />
       </Ticket>)}
     </div>
   </>;
@@ -347,6 +375,7 @@ export function HostPage({ queueId }) {
         disabled={pending || resource.loading} data-testid="refresh-host-queue">Refresh</button>
       <button onClick={() => act(`/queues/${encodeURIComponent(queueId)}/call-next`)}
         disabled={unavailable} data-testid="call-next">Call Next</button>
+      <a href={`/host/queues/${encodeURIComponent(queueId)}/history`} data-testid="open-history">Queue history</a>
     </div>
     <ErrorMessage error={error} />
     {pending && <p role="status">Saving…</p>}

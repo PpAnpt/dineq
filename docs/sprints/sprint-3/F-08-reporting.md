@@ -1,6 +1,6 @@
 # F-08 Queue Reporting Summary - Sprint 3 Contract
 
-> **Status:** Draft v0.1 (2026-11-28) · CPE334 Theme 9 · DineQ · **PLANNED (ไม่ Implement ใน Deliverable 2)** · เชื่อมโยง FR-14, BR-08, NFR-01, NFR-04, NFR-06
+> **Status:** Proposed Final contract v0.2 (2026-12-02). F-08 AC-60..64 remain PLANNED; this feature was not implemented for Deliverable 2.
 
 เป้าหมาย: Host ที่ Assigned ดูสรุปจำนวนตั๋วของคิวตนเองตามสถานะ (รอ เสร็จ ยกเลิก No-show) ในช่วงเวลาที่เลือก
 
@@ -26,6 +26,15 @@ UI: หน้า `/host/queues/:queueId/summary` มีตัวเลขหก�
 
 ## 3. Definition of Done
 
+### Final implementation clarification (v0.2, PLANNED; review before tests)
+
+- The response has exactly `queueId`, `from`, `to`, `totals` inside `data`. Omitted `from/to` echo as null; supplied valid values echo the original ISO strings, preserving offsets/fractions. Validate only the defined `from/to` filters using F-07a's strict instant rules and sub-millisecond ordering. Repeated/empty/invalid instants, missing timezone or `from > to` produce 400 VALIDATION_ERROR; equality is a valid empty range. Unknown query parameters are ignored, as in the shared filter policy; a `status` filter is not part of this endpoint.
+- `totals` has exactly integer `joined`, `waiting`, `called`, `completed`, `cancelled`, `noShow`. Count queue_entries of this queue by `created_at >= from` and `< to`, not by event count or terminal timestamps. `joined` is the sum of the five status counts. A valid queue with no matching rows returns six zeros, never a missing-resource error.
+- Checks run Session -> HOST role -> queue UUID -> existence (404) -> active HOST assignment (403) -> query validation -> aggregate. CLOSED queues are readable by their assigned Host. Return no Customer/event actor identity or ticket rows. This endpoint and UI are read-only and need no new migration.
+- `/host/queues/:queueId/summary` is reached from the assigned Host queue page. It displays all six totals, optional local datetime controls converted to zoned ISO strings, apply/clear buttons, loading/zero-data/error states and visible keyboard focus. Show the API's code/message on rejection; the backend remains authoritative.
+- TEST-60/61 use known fixtures spanning all legal statuses, another queue and boundary instants, and compare every integer total with the DB; preserve microsecond boundaries in SQL and validate fractional from/to ordering without millisecond truncation. TEST-62 covers both truly empty and filtered-empty results. TEST-63 covers anonymous/wrong-role/foreign-queue/invalid UUID/absent resource/invalid query combinations in the documented precedence, with no writes/private data. TEST-64 covers report navigation, apply/clear, totals matching the API, zero/loading/error and keyboard use. All remain **PLANNED** until recorded execution.
+- No existing assertion is planned to change. New report/navigation fixtures, if needed, must have their impact declared before editing the tests. After this clarification is reviewed/merged: write tests first, record intended RED, implement, record GREEN and run regression with unchanged meaningful assertions.
+
 Contract Review แล้ว; เทสเขียนก่อน Implement; GREEN พร้อมบันทึกผลรัน; วัด NFR-04 ร่วมกับ F-09 (AC-73); ยังไม่ Implement ใน Deliverable 2
 
 ## Revision History
@@ -33,3 +42,4 @@ Contract Review แล้ว; เทสเขียนก่อน Implement; GR
 | Version | Date | Change |
 | :---- | :---- | :---- |
 | v0.1 | 2026-11-28 | Initial draft (PLANNED) |
+| v0.2 | 2026-12-02 | FINAL-01: propose exact query echoes/counts/check order/UI/STS for the existing report scope; AC-60..64 stay PLANNED and no runtime behavior is implemented |

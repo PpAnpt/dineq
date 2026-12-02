@@ -5,7 +5,7 @@ const forbidden = () => httpError(403, 'FORBIDDEN', 'This operation is not permi
 
 // Host must be an active HOST assigned to the queue. The caller identity always
 // comes from the Session (user.id); nothing here reads a client-supplied id.
-async function assertAssigned(db, queueId, userId) {
+export async function assertAssigned(db, queueId, userId) {
   const { rowCount } = await db.query(
     `SELECT 1 FROM queue_operator_assignments a JOIN users u ON u.id = a.host_user_id
       WHERE a.queue_id = $1 AND a.host_user_id = $2 AND u.role = 'HOST' AND u.is_active`,

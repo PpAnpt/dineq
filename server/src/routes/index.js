@@ -11,6 +11,8 @@ import { createSeatingService } from '../services/seating.js';
 import { createSeatingRoutes } from './seating.js';
 import { createHistoryService } from '../services/history.js';
 import { createHistoryRoutes } from './history.js';
+import { createSummaryService } from '../services/summary.js';
+import { createSummaryRoutes } from './summary.js';
 
 export function createRoutes({ pool, config }) {
   const router = Router();
@@ -29,6 +31,7 @@ export function createRoutes({ pool, config }) {
     ['post', '/entries/:entryId/seat'],
     ['patch', '/queues/:queueId'],
     ['get', '/queues/:queueId/history'],
+    ['get', '/queues/:queueId/summary'],
   ];
   for (const [method, path] of hostOnlyRoutes) router[method](path, requireRole('HOST'));
   // F-02 Customer-only endpoints (Host gets 403 before UUID/body checks).
@@ -55,5 +58,6 @@ export function createRoutes({ pool, config }) {
   router.use(createSeatingRoutes({ seatingService: createSeatingService({ pool }) }));
   // F-07b: Host queue history (HOST-only guard above) and ticket events (owner or assigned Host).
   router.use(createHistoryRoutes({ historyService: createHistoryService({ pool }) }));
+  router.use(createSummaryRoutes({ summaryService: createSummaryService({ pool }) }));
   return router;
 }

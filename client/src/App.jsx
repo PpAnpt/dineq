@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { ErrorMessage } from './components.jsx';
-import { LoginPage, QueuesPage, MyQueuePage, HostPage, HostHistoryPage } from './pages.jsx';
+import { LoginPage, QueuesPage, MyQueuePage, HostPage, HostHistoryPage, HostSummaryPage } from './pages.jsx';
 
-// Five fixed screens need no routing dependency. Links use normal browser
+// Fixed screens need no routing dependency. Links use normal browser
 // navigation; Vite's SPA fallback supports direct URLs, reload and Back/Forward.
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -36,6 +36,7 @@ export default function App() {
   const hostMatch = path.match(/^\/host\/queues\/([^/]+)$/);
   // F-07b: the backend still checks the Host's assignment; this only picks the screen.
   const historyMatch = path.match(/^\/host\/queues\/([^/]+)\/history$/);
+  const summaryMatch = path.match(/^\/host\/queues\/([^/]+)\/summary$/);
   let page;
   if (loading) page = <p role="status" data-testid="loading">Checking session…</p>;
   else if (path === '/login' || (!user && error?.status === 401)) {
@@ -47,7 +48,8 @@ export default function App() {
   else if (path === '/my-queue' && user.role === 'CUSTOMER') page = <MyQueuePage />;
   else if (hostMatch && user.role === 'HOST') page = <HostPage queueId={hostMatch[1]} />;
   else if (historyMatch && user.role === 'HOST') page = <HostHistoryPage queueId={historyMatch[1]} />;
-  else if (path === '/my-queue' || hostMatch || historyMatch) {
+  else if (summaryMatch && user.role === 'HOST') page = <HostSummaryPage queueId={summaryMatch[1]} />;
+  else if (path === '/my-queue' || hostMatch || historyMatch || summaryMatch) {
     page = <><h1>Access denied</h1><ErrorMessage error={{ status: 403, code: 'FORBIDDEN',
       message: 'This page is not available for your role.' }} /></>;
   } else page = <><h1>Page not found</h1><a href="/queues">Go to queues</a></>;

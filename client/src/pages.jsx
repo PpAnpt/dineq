@@ -240,6 +240,46 @@ export function HostHistoryPage({ queueId }) {
   </>;
 }
 
+const NO_SUMMARY_FILTER = Object.freeze({ from: '', to: '' });
+const SUMMARY_LABELS = { joined: 'Joined', waiting: 'Waiting', called: 'Called',
+  completed: 'Completed', cancelled: 'Cancelled', noShow: 'No-show' };
+
+// F-08: the period selects tickets by join time; totals describe their current statuses.
+export function HostSummaryPage({ queueId }) {
+  const [draft, setDraft] = useState(NO_SUMMARY_FILTER);
+  const [applied, setApplied] = useState(NO_SUMMARY_FILTER);
+  const resource = useResource(`/queues/${encodeURIComponent(queueId)}/summary${historyQuery(applied)}`);
+  return <>
+    <h1>Queue summary</h1>
+    <p><a href={`/host/queues/${encodeURIComponent(queueId)}`} data-testid="back-to-host-queue">Back to Host queue</a></p>
+    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-summary">Refresh</button>
+    <form aria-label="Summary period" onSubmit={event => { event.preventDefault(); setApplied(draft); }}>
+      <label htmlFor="summary-from">From</label>
+      <input id="summary-from" type="datetime-local" value={draft.from}
+        onChange={event => setDraft({ ...draft, from: event.target.value })} />
+      <label htmlFor="summary-to">To</label>
+      <input id="summary-to" type="datetime-local" value={draft.to}
+        onChange={event => setDraft({ ...draft, to: event.target.value })} />
+      <button type="submit" data-testid="apply-summary-filter">Apply period</button>
+      <button type="button" data-testid="clear-summary-filter"
+        onClick={() => { setDraft(NO_SUMMARY_FILTER); setApplied(NO_SUMMARY_FILTER); }}>Clear period</button>
+    </form>
+    {resource.loading && <p role="status" data-testid="summary-loading">Loading queue summary…</p>}
+    <ErrorMessage error={resource.error} />
+    {!resource.loading && !resource.error && resource.data && <section aria-labelledby="summary-period-title"
+      data-testid="summary-totals">
+      <h2 id="summary-period-title">Tickets joined in this period</h2>
+      <p>Current status of those tickets. The period uses join time, not completion or cancellation time.</p>
+      {resource.data.totals.joined === 0 && <p role="status" data-testid="summary-empty">No tickets joined in this period.</p>}
+      <dl className="cards">
+        {Object.entries(SUMMARY_LABELS).map(([key, label]) => <div className="queue" key={key}>
+          <dt>{label}</dt><dd data-testid={`summary-${key}`}>{resource.data.totals[key]}</dd>
+        </div>)}
+      </dl>
+    </section>}
+  </>;
+}
+
 // F-06: the assigned Host opens or closes the queue. Closing asks for a confirmation because new
 // tickets are refused; waiting tickets can still be called. Reopening is immediate.
 function QueueStatus({ queueId }) {
@@ -376,6 +416,7 @@ export function HostPage({ queueId }) {
       <button onClick={() => act(`/queues/${encodeURIComponent(queueId)}/call-next`)}
         disabled={unavailable} data-testid="call-next">Call Next</button>
       <a href={`/host/queues/${encodeURIComponent(queueId)}/history`} data-testid="open-history">Queue history</a>
+      <a href={`/host/queues/${encodeURIComponent(queueId)}/summary`} data-testid="open-summary">Queue summary</a>
     </div>
     <ErrorMessage error={error} />
     {pending && <p role="status">Saving…</p>}

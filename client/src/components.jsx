@@ -33,6 +33,42 @@ export function ResourceState({ resource, emptyMessage }) {
   return null;
 }
 
+// F-07b AC-59: keyboard-operable disclosure of one ticket's status events. Every opening asks the
+// server again; the server decides whether the caller is the owner or an assigned Host.
+export function EventHistory({ entryId }) {
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState({ data: null, loading: false, error: null });
+  useEffect(() => {
+    if (!open) return undefined;
+    const controller = new AbortController();
+    setState({ data: null, loading: true, error: null });
+    api(`/entries/${encodeURIComponent(entryId)}/events`, { signal: controller.signal }).then(data => {
+      if (!controller.signal.aborted) setState({ data, loading: false, error: null });
+    }).catch(error => {
+      if (!controller.signal.aborted) setState({ data: null, loading: false, error });
+    });
+    return () => controller.abort();
+  }, [open, entryId]);
+  const panelId = `events-${entryId}`;
+  return <div className="events">
+    <button type="button" aria-expanded={open} aria-controls={panelId} data-testid="show-events"
+      onClick={() => setOpen(value => !value)}>
+      {open ? 'Hide ticket history' : 'Show ticket history'}
+    </button>
+    {open && <div id={panelId}>
+      {state.loading && <p role="status" data-testid="events-loading">Loading ticket history…</p>}
+      <ErrorMessage error={state.error} />
+      {state.data?.length === 0 && <p data-testid="events-empty">No events recorded for this ticket.</p>}
+      {state.data?.length > 0 && <ol data-testid="event-list">
+        {state.data.map((event, index) => <li key={index} data-testid="event">
+          <strong data-testid="event-type">{event.eventType}</strong>: {event.fromStatus ?? 'new'} → {event.toStatus}{' '}
+          <time dateTime={event.occurredAt}>{new Date(event.occurredAt).toLocaleString()}</time>
+        </li>)}
+      </ol>}
+    </div>}
+  </div>;
+}
+
 export function Ticket({ ticket, children }) {
   return <article className="ticket" data-testid="ticket" data-ticket-id={ticket.id}>
     <h3>Ticket #{ticket.ticketNo}</h3>

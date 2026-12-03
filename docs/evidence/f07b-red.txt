@@ -1,0 +1,546 @@
+Command: node "node_modules/vitest/vitest.mjs" run --reporter=default --reporter=json --outputFile="../docs/evidence/f07b-red.json"
+Working directory: server
+Commit: 8440e14d8b751af2f806cca33f5f655f8d986342
+Date: 2026-12-02T13:50:37.676Z
+Node: v24.14.0
+
+
+ RUN  v4.1.12 C:/Users/Anapat/Downloads/dineq-skeleton/dineq/server
+
+ ❯ tests/f07b-history.test.js (42 tests | 39 failed) 5358ms
+     × TEST-58 / AC-58: every status of this queue only, newest first, exact Ticket keys and no personal data 213ms
+     × TEST-58 / AC-58: each status filter returns only that status of the queue 99ms
+     × TEST-58 / AC-58: from is inclusive, to is exclusive, offsets are the same instant, status and range combine with AND 93ms
+     × TEST-58 / AC-58: deterministic order created_at DESC, ticket_no DESC, id 88ms
+     × TEST-58 / AC-58: an empty queue and a filter that matches nothing return data [] 74ms
+     × TEST-58 / AC-58: a CLOSED queue stays readable by its assigned Host 99ms
+     × TEST-58 / AC-58: the history read is read-only 94ms
+     × TEST-58 / AC-58: unknown status is 400 VALIDATION_ERROR with no ticket data and no DB change 90ms
+     × TEST-58 / AC-58: empty status is 400 VALIDATION_ERROR with no ticket data and no DB change 86ms
+     × TEST-58 / AC-58: repeated status is 400 VALIDATION_ERROR with no ticket data and no DB change 94ms
+     × TEST-58 / AC-58: lower-case status is 400 VALIDATION_ERROR with no ticket data and no DB change 95ms
+     × TEST-58 / AC-58: from not a date is 400 VALIDATION_ERROR with no ticket data and no DB change 93ms
+     × TEST-58 / AC-58: from without timezone is 400 VALIDATION_ERROR with no ticket data and no DB change 90ms
+     × TEST-58 / AC-58: date only is 400 VALIDATION_ERROR with no ticket data and no DB change 92ms
+     × TEST-58 / AC-58: to not a date is 400 VALIDATION_ERROR with no ticket data and no DB change 91ms
+     × TEST-58 / AC-58: impossible calendar date is 400 VALIDATION_ERROR with no ticket data and no DB change 91ms
+     × TEST-58 / AC-58: repeated from is 400 VALIDATION_ERROR with no ticket data and no DB change 88ms
+     × TEST-58 / AC-58: empty to is 400 VALIDATION_ERROR with no ticket data and no DB change 91ms
+     × TEST-58 / AC-58: from after to is 400 VALIDATION_ERROR with no ticket data and no DB change 89ms
+     × TEST-58 / AC-58: from after to within the same millisecond is 400 VALIDATION_ERROR with no ticket data and no DB change 93ms
+     × TEST-58 / AC-58: from after to within the same microsecond is 400 VALIDATION_ERROR with no ticket data and no DB change 94ms
+     × TEST-58 / AC-58: from not after to (microseconds in order) is accepted 92ms
+     × TEST-58 / AC-58: from not after to (identical fractions) is accepted 94ms
+     × TEST-58 / AC-58: from not after to (fraction written with a different number of digits) is accepted 100ms
+     ✓ TEST-58 / AC-58: anonymous is 401 even with a malformed id or filter 46ms
+     × TEST-58 / AC-58: a Customer is 403 FORBIDDEN before the id, the resource and the filters 96ms
+     × TEST-58 / AC-58: malformed queue id is 400 and an absent queue is 404, before filter validation 76ms
+     × TEST-58 / AC-58: an unassigned Host and a Host of another queue are 403 FORBIDDEN, even with valid or invalid filters 90ms
+     × TEST-58 / AC-58: the Host of the bar queue reads only the bar queue 88ms
+     × TEST-59 / AC-59: JOINED -> CALLED -> COMPLETED is identical for the owner and the assigned Host, with no actor identity 226ms
+     × TEST-59 / AC-59: Customer cancel gives JOINED -> CANCELLED 234ms
+     × TEST-59 / AC-59: Host no-show gives JOINED -> CALLED -> NO_SHOW 252ms
+     × TEST-59 / AC-59: seating gives JOINED -> CALLED -> COMPLETED and exposes no table data 228ms
+     × TEST-59 / AC-59: a ticket that only joined has the single JOINED event with null fromStatus 78ms
+     × TEST-59 / AC-59: the assigned Host of the bar queue reads events of a bar-queue ticket 239ms
+     × TEST-59 / AC-59: events are ordered by occurred_at ASC then id ASC on timestamp ties 140ms
+     × TEST-59 / AC-59: a ticket without events returns data [] 231ms
+     × TEST-59 / AC-59: reading events is read-only 135ms
+     ✓ TEST-59 / AC-59: anonymous is 401 even with a malformed id 143ms
+     × TEST-59 / AC-59: another Customer, an unassigned Host and a Host of another queue are 403 with no event data 239ms
+     × TEST-59 / AC-59: malformed id is 400 and an absent ticket is 404 for Customer and Host alike 101ms
+     ✓ TEST-59 / AC-59: rejected requests change nothing  391ms
+ ✓ tests/f06-queues.test.js (16 tests) 4457ms
+     ✓ TEST-50 / AC-50: 20 Joins racing a close are each 201 (before the close) or 409 QUEUE_CLOSED (after); numbers stay contiguous and no ticket appears after the close  1290ms
+     ✓ TEST-50 / AC-50: 15 Customers joining both queues at once get unique contiguous numbers per queue  1488ms
+ ✓ tests/f02-join.test.js (45 tests) 6514ms
+     ✓ TEST-10 / AC-10: 30 customers join at once with distinct ticket numbers 1..30  1051ms
+     ✓ TEST-11 / AC-11: Assigned Host may read the ticket, Unassigned Host gets 403  399ms
+ ✓ tests/f05-seating.test.js (37 tests) 5355ms
+   ✓ TEST-36 / AC-36: No-show records one event, keeps original fields, owner reads and rejoins without FIFO skip  343ms
+   ✓ TEST-45 / AC-45: No-show and seated history survive new app/pool with full migration chain  436ms
+ ✓ tests/f04-cancel.test.js (18 tests) 3663ms
+     ✓ TEST-34 / AC-34: cancel racing Call Next on ticket 1 gives exactly one consistent outcome (10 rounds)  1628ms
+ ✓ tests/l7-party-limit.test.js (26 tests) 2993ms
+     ✓ TEST-25 / AC-25: a queue with limit 4 accepts [ 1, 4 ] and rejects 5 naming the limit  343ms
+ ✓ tests/f05-tables.test.js (31 tests) 2822ms
+     ✓ TEST-45 / AC-45: DB rejects duplicate label, invalid occupancy/state and cross-queue references  323ms
+ ✓ tests/f07a-history.test.js (22 tests) 1985ms
+ ✓ tests/f01-auth.test.js (40 tests) 2201ms
+ ✓ tests/f03-host.test.js (21 tests) 1943ms
+ ✓ tests/f09-payload.test.js (11 tests) 756ms
+ ✓ tests/l7-activation.test.js (10 tests) 728ms
+ ✓ tests/controlled-fifo.test.js (1 test) 368ms
+   ✓ TEST-15-CE / AC-15: sequential joins call the oldest ticket and leave every later ticket WAITING  367ms
+ ✓ tests/infra.test.js (11 tests) 393ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: every status of this queue only, newest first, exact Ticket keys and no personal data
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:76:29
+     74|     const t = await mainQueueTickets();
+     75|     const response = await history(await login(HOST1));
+     76|     expect(response.status).toBe(200);
+       |                             ^
+     77|     expect(ids(response)).toEqual([t.noShow, t.cancelled, t.completed,…
+     78|     expect(response.body.data.map(x => x.status)).toEqual(['NO_SHOW', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: each status filter returns only that status of the queue
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ids tests/f07b-history.test.js:35:46
+     33|   withCookie(request(app).get(`/api/queues/${queueId}/history${query}`…
+     34| const events = (cookie, entryId) => withCookie(request(app).get(`/api/…
+     35| const ids = (response) => response.body.data.map(t => t.id);
+       |                                              ^
+     36|
+     37| function expectError(response, status, code) {
+ ❯ tests/f07b-history.test.js:91:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: from is inclusive, to is exclusive, offsets are the same instant, status and range combine with AND
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ids tests/f07b-history.test.js:35:46
+     33|   withCookie(request(app).get(`/api/queues/${queueId}/history${query}`…
+     34| const events = (cookie, entryId) => withCookie(request(app).get(`/api/…
+     35| const ids = (response) => response.body.data.map(t => t.id);
+       |                                              ^
+     36|
+     37| function expectError(response, status, code) {
+ ❯ tests/f07b-history.test.js:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: deterministic order created_at DESC, ticket_no DESC, id
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ ids tests/f07b-history.test.js:35:46
+     33|   withCookie(request(app).get(`/api/queues/${queueId}/history${query}`…
+     34| const events = (cookie, entryId) => withCookie(request(app).get(`/api/…
+     35| const ids = (response) => response.body.data.map(t => t.id);
+       |                                              ^
+     36|
+     37| function expectError(response, status, code) {
+ ❯ tests/f07b-history.test.js:126:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: an empty queue and a filter that matches nothing return data []
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:134:26
+    132|     const cookie = await login(HOST1);
+    133|     const empty = await history(cookie);
+    134|     expect(empty.status).toBe(200);
+       |                          ^
+    135|     expect(empty.body).toEqual({ data: [] });
+    136|     await mainQueueTickets();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: a CLOSED queue stays readable by its assigned Host
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:146:29
+    144|     await pool.query("UPDATE service_queues SET status = 'CLOSED' WHER…
+    145|     const response = await history(await login(HOST1));
+    146|     expect(response.status).toBe(200);
+       |                             ^
+    147|     expect(ids(response)).toEqual([t.noShow, t.cancelled, t.completed,…
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: assigned Host reads the history of the queue > TEST-58 / AC-58: the history read is read-only
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:154:78
+    152|     const cookie = await login(HOST1);
+    153|     const before = await dbState(pool);
+    154|     expect((await history(cookie, seedIds.queue, '?status=WAITING')).s…
+       |                                                                              ^
+    155|     expect(await dbState(pool)).toBe(before);
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: unknown status is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: empty status is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: repeated status is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: lower-case status is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from not a date is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from without timezone is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: date only is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: to not a date is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: impossible calendar date is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: repeated from is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: empty to is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from after to is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from after to within the same millisecond is 400 VALIDATION_ERROR with no ticket data and no DB change
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from after to within the same microsecond is 400 VALIDATION_ERROR with no ticket data and no DB change
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:180:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from not after to (microseconds in order) is accepted
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from not after to (identical fractions) is accepted
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: invalid filters use the F-07a rules > TEST-58 / AC-58: from not after to (fraction written with a different number of digits) is accepted
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:192:29
+    190|     await mainQueueTickets();
+    191|     const response = await history(await login(HOST1), seedIds.queue, …
+    192|     expect(response.status).toBe(200);
+       |                             ^
+    193|     expect(response.body).toEqual({ data: [] });
+    194|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: authentication, role, resource and assignment precede the query > TEST-58 / AC-58: a Customer is 403 FORBIDDEN before the id, the resource and the filters
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:211:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: authentication, role, resource and assignment precede the query > TEST-58 / AC-58: malformed queue id is 400 and an absent queue is 404, before filter validation
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:218:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: authentication, role, resource and assignment precede the query > TEST-58 / AC-58: an unassigned Host and a Host of another queue are 403 FORBIDDEN, even with valid or invalid filters
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:229:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-58: authentication, role, resource and assignment precede the query > TEST-58 / AC-58: the Host of the bar queue reads only the bar queue
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:241:29
+    239|     const t = await mainQueueTickets();
+    240|     const response = await history(await login(HOST3), seedIds.barQueu…
+    241|     expect(response.status).toBe(200);
+       |                             ^
+    242|     expect(ids(response)).toEqual([t.otherQueue]);
+    243|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: JOINED -> CALLED -> COMPLETED is identical for the owner and the assigned Host, with no actor identity
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:282:29
+    280|
+    281|     const forOwner = await events(owner, entryId);
+    282|     expect(forOwner.status).toBe(200);
+       |                             ^
+    283|     expect(transitions(forOwner.body.data)).toEqual([
+    284|       ['JOINED', null, 'WAITING'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: Customer cancel gives JOINED -> CANCELLED
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:308:31
+    306|     for (const cookie of [owner, await login(HOST1)]) {
+    307|       const response = await events(cookie, entryId);
+    308|       expect(response.status).toBe(200);
+       |                               ^
+    309|       expect(transitions(response.body.data)).toEqual([['JOINED', null…
+    310|       expectEventShape(response.body.data);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: Host no-show gives JOINED -> CALLED -> NO_SHOW
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:322:31
+    320|     for (const cookie of [owner, host]) {
+    321|       const response = await events(cookie, entryId);
+    322|       expect(response.status).toBe(200);
+       |                               ^
+    323|       expect(transitions(response.body.data)).toEqual([
+    324|         ['JOINED', null, 'WAITING'], ['CALLED', 'WAITING', 'CALLED'], …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: seating gives JOINED -> CALLED -> COMPLETED and exposes no table data
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:335:29
+    333|     await hostPost(host, `/api/entries/${entryId}/seat`, { tableId: se…
+    334|     const response = await events(host, entryId);
+    335|     expect(response.status).toBe(200);
+       |                             ^
+    336|     expect(transitions(response.body.data)).toEqual([
+    337|       ['JOINED', null, 'WAITING'], ['CALLED', 'WAITING', 'CALLED'], ['…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: a ticket that only joined has the single JOINED event with null fromStatus
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:345:29
+    343|     const entryId = await joinViaApi(owner);
+    344|     const response = await events(owner, entryId);
+    345|     expect(response.status).toBe(200);
+       |                             ^
+    346|     expect(response.body.data).toEqual([
+    347|       { eventType: 'JOINED', fromStatus: null, toStatus: 'WAITING', oc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: the assigned Host of the bar queue reads events of a bar-queue ticket
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:354:29
+    352|     const entryId = await joinViaApi(owner, seedIds.barQueue);
+    353|     const response = await events(await login(HOST3), entryId);
+    354|     expect(response.status).toBe(200);
+       |                             ^
+    355|     expect(transitions(response.body.data)).toEqual([['JOINED', null, …
+    356|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: events are ordered by occurred_at ASC then id ASC on timestamp ties
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:367:25
+    365|     const cookie = await login(customerEmail(1));
+    366|     const tied = await events(cookie, entry.id);
+    367|     expect(tied.status).toBe(200);
+       |                         ^
+    368|     expect(tied.body.data.map(e => e.eventType)).toEqual(byId);
+    369|     // The time still decides first: move the last id earliest.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: a ticket without events returns data []
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:381:31
+    379|     for (const cookie of [await login(customerEmail(1)), await login(H…
+    380|       const response = await events(cookie, entry.id);
+    381|       expect(response.status).toBe(200);
+       |                               ^
+    382|       expect(response.body).toEqual({ data: [] });
+    383|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: owner and assigned Host read the actual transition sequence > TEST-59 / AC-59: reading events is read-only
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07b-history.test.js:390:51
+    388|     const entryId = await joinViaApi(owner);
+    389|     const before = await dbState(pool);
+    390|     expect((await events(owner, entryId)).status).toBe(200);
+       |                                                   ^
+    391|     expect((await events(await login(HOST1), entryId)).status).toBe(20…
+    392|     expect(await dbState(pool)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: forbidden identities, malformed and missing tickets > TEST-59 / AC-59: another Customer, an unassigned Host and a Host of another queue are 403 with no event data
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:407:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/39]⎯
+
+ FAIL  tests/f07b-history.test.js > F-07b AC-59: forbidden identities, malformed and missing tickets > TEST-59 / AC-59: malformed id is 400 and an absent ticket is 404 for Customer and Host alike
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ expectError tests/f07b-history.test.js:38:27
+     36|
+     37| function expectError(response, status, code) {
+     38|   expect(response.status).toBe(status);
+       |                           ^
+     39|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     40| }
+ ❯ tests/f07b-history.test.js:415:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/39]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  39 failed | 292 passed (331)
+   Start at  20:50:37
+   Duration  43.07s (transform 216ms, setup 0ms, import 2.08s, tests 39.54s, environment 1ms)
+
+JSON report written to C:/Users/Anapat/Downloads/dineq-skeleton/dineq/docs/evidence/f07b-red.json
+
+Exit code: 1

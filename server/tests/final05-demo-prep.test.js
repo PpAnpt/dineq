@@ -205,7 +205,7 @@ describe('TEST-DEMO-07: rollback', () => {
       FOR EACH ROW EXECUTE FUNCTION demo_prep_fail()`);
     try {
       const before = await everything();
-      await expect(apply()).rejects.toThrow();
+      await expect(apply()).rejects.toThrow(/simulated failure/);
       expect(await everything()).toEqual(before);
       expect(await rows("SELECT 1 FROM users WHERE email = 'host3@dineq.test'")).toHaveLength(0);
     } finally {

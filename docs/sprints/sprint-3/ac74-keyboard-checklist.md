@@ -1,6 +1,6 @@
 # AC-74 / TEST-74 (NFR-07): manual keyboard checklist
 
-> **Status:** v0.5 (2026-12-03) · F-09 hardening · **EXECUTED manually and locally; K-02..K-13 PASS in the first run, K-01 FAILED three times and PASSED on retest 4 after two fixes (see the run log)**. The browser name/version was never reported, so the environment table is incomplete; do not quote AC-74 as PASS until it is filled in and the PR #145 review is done. It is a manual test: label it manual wherever it is quoted.
+> **Status:** v0.6 (2026-12-03) · F-09 hardening · **EXECUTED manually and locally; K-02..K-13 PASS in the first run, K-01 FAILED three times and PASSED on retest 4 after two fixes (see the run log)**. The browser name/version was never reported, so the environment table is incomplete; do not quote AC-74 as PASS until it is filled in and the PR #145 review is done. It is a manual test: label it manual wherever it is quoted.
 
 ## How to run it (about 30 minutes, local, synthetic data)
 
@@ -53,6 +53,7 @@ Use the local application with the demo seed, not the shared deployed service: t
 | 2026-12-03 | Second K-01 fix on `fix/ac74-login-focus`: `client/src/focus.css` gives the focused heading a 3 px outline independent of `:focus-visible`. Automated E2E-21 (RED `ac74-outline-red`: 2 failed / 22 passed; GREEN `ac74-outline-green`: 24 passed) is not the manual retest. **K-01 manual retest on the new build: PENDING.** Browser name/version still not recorded. |
 | 2026-12-03 | K-01 manual retest 3 reported by the tester: **FAIL**, same as retest 2 (focus on `<h1>`, outline `none`, `box-shadow` none, `:focus-visible` not matching). The assistant checked the local server afterwards: it served `assets/index-Co9nqSWp.css`, which contains `h1[tabindex="-1"]:focus{outline:3px solid #9b4b00}`. Because the reported computed outline contradicts that rule, **the build the tester loaded is unverified** (possible cause: a page or cache from before the restart). The result is recorded as reported; it is not treated as a verdict on the second fix until the asset hash in the tester's page is confirmed. |
 | 2026-12-03 | K-01 manual retest 4 on the merged build (local production build served at `localhost:3200`, same `fix/ac74-login-focus` code as PR #145 after merging `sprint-3-staging`): **PASS**, reported by the tester as given. The tester did not report the CSS asset name or the browser name/version, so the environment row stays incomplete. With this entry every row K-01..K-13 has at least one recorded manual PASS (K-02..K-13 from the first run, K-01 from this retest); the original K-01 FAIL results above are kept. |
+| 2026-12-03 | **Correction to the entries for retests 2, 3 and 4.** Entries above that name BBINGOAL as the tester of retest 2 were an assumption by the assistant, not something the reports stated. BBINGOAL has since said he did **not** run the new manual test, so the tester of retests 2, 3 and 4 is **unconfirmed**. The results are kept as reported by the PpAnpt chat session, but who performed them, in which browser and version, and on which source/build is **PENDING CONFIRMATION**. The reviewer's Chromium run on PR #145 is an automated check, not this manual test, and is not copied into the tester or environment fields. AC-74 is not claimed PASS. |
 
 ## Out of scope for AC-74
 
@@ -67,3 +68,4 @@ The No-show, Seat and Release dialogs of F-05 have their own keyboard handling (
 | v0.3 | 2026-12-03 | Record the failed K-01 retest and the second fix; retest pending |
 | v0.4 | 2026-12-03 | Record retest 3 (FAIL, build identity unverified); retest pending |
 | v0.5 | 2026-12-03 | Record K-01 retest 4 (PASS); browser name/version still missing |
+| v0.6 | 2026-12-03 | Correct the tester attribution of retests 2-4 (unconfirmed); no result changed |

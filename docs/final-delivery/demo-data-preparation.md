@@ -1,6 +1,6 @@
 # DineQ Final — insert-only demo data preparation (FINAL-05 / #136)
 
-Status: **v0.2 (2026-12-03), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Section 10 records the local results.
+Status: **v0.3 (2026-12-03), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
 
 ## 1. Decision being proposed
 
@@ -90,9 +90,33 @@ Commands: `node database/seed/demo-prep.js` (dry-run, default), `--apply`, `--ve
 - A manual rehearsal on the TEST database ran dry-run, `--apply` twice and `--verify`; the second apply inserted nothing and all five verification checks printed PASS. `--verify` has no automated CLI test (the underlying `verifyDemoPrep` is covered by TEST-DEMO-02).
 - This is a local rehearsal on synthetic data. It is **not** a production run, and no production read or write was made.
 
+## 11. Setup and deployment-readiness check (clean clone, local)
+
+Done 2026-12-03 on a **fresh clone** of this branch at `4423829` (before the edits of this section), a throwaway PostgreSQL 18 cluster on a spare port (since removed) and README steps in order. No production, cloud or shared database was touched.
+
+| Step | Result |
+| :-- | :-- |
+| `npm ci` | passed |
+| `.env` from `.env.example` with local values; `npm run db:migrate` and `npm run db:migrate -- --test` | all six migrations applied to both databases |
+| `npm run db:seed` | passed |
+| `npm test` | 16 files, **380 passed**, 0 failed |
+| `npm run build:client`, `NODE_ENV=production` start | `/api/health` ok, `/api/ready` db connected; `/`, `/login`, `/queues`, `/host/queues/x/history` and `/summary` served the SPA (200); login as host1 worked |
+| Demo preparation on the seeded database with the extra rows removed | dry-run listed 5 inserts; `--apply` inserted 5; second `--apply` inserted 0; `--verify` 5 PASS; `--apply` without `DEMO_HOST_PASSWORD` stopped with C6 and wrote nothing |
+| `docker compose config --quiet` with placeholder secrets | valid (no output, no error) |
+| `docker compose up --build`, image build, migrate job in a container | **NOT VERIFIED**: the Docker engine was not running on this machine (`dockerDesktopLinuxEngine` pipe missing). The Dockerfile copies `database/` (including the new scripts) and production dependencies include `argon2`, `dotenv` and `pg`, but this is a reading, not a run |
+
+Findings:
+
+1. `npm run db:seed` printed "1 restaurant and 1 queue" although it creates two queues, host3 and two tables. Output text only; corrected in `database/seed/seed.js` (no test asserts it).
+2. `.env.example` had no variable for the demo preparation password. Added `DEMO_HOST_PASSWORD` (placeholder only).
+3. The README described the seed but not the insert-only alternative or the private account handoff. Added.
+4. README test counts (289 API / 15 browser) are the Sprint 2 candidate numbers. Labelled as such instead of rewriting history; later counts are in `docs/evidence`.
+5. The Docker/Cloud Run image path is still unverified here and must be checked in the release rehearsal (FINAL-07) where Docker is available.
+
 ## Revision History
 
 | Version | Date | Change |
 | :---- | :---- | :---- |
 | v0.1 | 2026-12-03 | Draft the insert-only procedure, conflict-stop conditions, verification and test design for FINAL-05; no production action |
 | v0.2 | 2026-12-03 | Record the implementation and local RED/GREEN results; production run still unauthorized |
+| v0.3 | 2026-12-03 | Record the clean-clone setup check, findings and what could not be verified (Docker) |

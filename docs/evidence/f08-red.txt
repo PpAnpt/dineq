@@ -1,0 +1,320 @@
+Command: node "node_modules/vitest/vitest.mjs" run --reporter=default --reporter=json --outputFile="../docs/evidence/f08-red.json"
+Working directory: server
+Commit: d5dea4ced9b37cefd11385cc3c8e0b424e00c3d1
+Date: 2026-12-03T00:34:02.351Z
+Node: v24.14.0
+
+
+ RUN  v4.1.12 B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/worktrees/final-03/server
+
+ ✓ tests/f07b-history.test.js (42 tests) 7698ms
+     ✓ TEST-58 / AC-58: every status of this queue only, newest first, exact Ticket keys and no personal data  410ms
+     ✓ TEST-59 / AC-59: another Customer, an unassigned Host and a Host of another queue are 403 with no event data  352ms
+     ✓ TEST-59 / AC-59: rejected requests change nothing  343ms
+ ✓ tests/f06-queues.test.js (16 tests) 7088ms
+     ✓ TEST-48 / AC-48: Customer 403, unassigned or other-queue Host 403, anonymous 401, foreign Origin 403; nothing changes  458ms
+     ✓ TEST-48 / AC-48: malformed UUID 400, absent queue 404 before the assignment check, bad bodies 400, bad body of an unassigned Host is still 403  507ms
+     ✓ TEST-49 / AC-49: Join is 409 without using a number; Waiting List, Call Next and Complete still work; reopening continues the numbering  445ms
+     ✓ TEST-50 / AC-50: 20 Joins racing a close are each 201 (before the close) or 409 QUEUE_CLOSED (after); numbers stay contiguous and no ticket appears after the close  2165ms
+     ✓ TEST-50 / AC-50: 15 Customers joining both queues at once get unique contiguous numbers per queue  1459ms
+ ✓ tests/f04-cancel.test.js (18 tests) 4992ms
+     ✓ TEST-28 / AC-28: the owner cancels, reads it back, and body fields cannot change authority or the ticket  338ms
+     ✓ TEST-30 / AC-30: anonymous 401, Host 403 (even with a bad UUID), another Customer 403, foreign Origin 403; the ticket stays WAITING  378ms
+     ✓ TEST-34 / AC-34: cancel racing Call Next on ticket 1 gives exactly one consistent outcome (10 rounds)  2217ms
+ ✓ tests/f02-join.test.js (45 tests) 8211ms
+     ✓ TEST-09 / AC-09: ten simultaneous joins by the same Customer yield one 201 and nine 409 DUPLICATE_ACTIVE  347ms
+     ✓ TEST-10 / AC-10: 30 customers join at once with distinct ticket numbers 1..30  1831ms
+ ✓ tests/f05-seating.test.js (37 tests) 6286ms
+   ✓ TEST-36 / AC-36: No-show records one event, keeps original fields, owner reads and rejoins without FIFO skip  352ms
+   ✓ TEST-45 / AC-45: No-show and seated history survive new app/pool with full migration chain  310ms
+ ✓ tests/f05-tables.test.js (31 tests) 4146ms
+     ✓ TEST-45 / AC-45: DB rejects duplicate label, invalid occupancy/state and cross-queue references  464ms
+ ✓ tests/l7-party-limit.test.js (26 tests) 4725ms
+     ✓ TEST-25 / AC-25: a queue with limit 4 accepts [ 1, 4 ] and rejects 5 naming the limit  528ms
+     ✓ TEST-25 / AC-25: a queue with limit 8 accepts [ 1, 8 ] and rejects 9 naming the limit  339ms
+     ✓ TEST-25 / AC-25: a queue with limit 10 accepts [ 9, 10 ] and rejects 11 naming the limit  368ms
+     ✓ TEST-25 / AC-25: limit lowered 4 -> 2 while the Join waits: partySize 4 is rejected naming 2, nothing written  325ms
+ ✓ tests/f01-auth.test.js (40 tests) 4220ms
+ ✓ tests/infra.test.js (11 tests) 447ms
+ ✓ tests/f03-host.test.js (21 tests) 3532ms
+     ✓ TEST-14 / AC-14: assigned Host lists WAITING/CALLED in FIFO order without private data  301ms
+ ✓ tests/f07a-history.test.js (22 tests) 3387ms
+     ✓ TEST-55 / AC-55: a Customer never sees another Customer ticket under any filter; Host 403 before the filters; anonymous 401  307ms
+ ❯ tests/f08-summary.test.js (29 tests | 29 failed) 4751ms
+     × TEST-60 / AC-60: six exact integer totals match all five DB statuses, not event count or another queue 299ms
+     × TEST-61 / AC-61: from inclusive, to exclusive, one-sided bounds, offsets and original query echoes 155ms
+     × TEST-61 / AC-61: microsecond SQL boundaries keep fractions; terminal timestamps outside the range do not exclude joined tickets 152ms
+     × TEST-61 / AC-61: unknown query status=WAITING is ignored with 200 and identical totals 166ms
+     × TEST-61 / AC-61: unknown query status=DONE is ignored with 200 and identical totals 163ms
+     × TEST-61 / AC-61: unknown query status= is ignored with 200 and identical totals 148ms
+     × TEST-61 / AC-61: unknown query status=WAITING&status=CALLED is ignored with 200 and identical totals 146ms
+     × TEST-61 / AC-61: unknown query foo=1 is ignored with 200 and identical totals 173ms
+     × TEST-62 / AC-62: empty and filtered-empty queues have six zeros; CLOSED remains readable 135ms
+     × TEST-63 / AC-63: invalid range from= returns 400 with no data/write 167ms
+     × TEST-63 / AC-63: invalid range to= returns 400 with no data/write 173ms
+     × TEST-63 / AC-63: invalid range from=yesterday returns 400 with no data/write 169ms
+     × TEST-63 / AC-63: invalid range to=tomorrow returns 400 with no data/write 162ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02 returns 400 with no data/write 176ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00 returns 400 with no data/write 168ms
+     × TEST-63 / AC-63: invalid range from=2026-02-30T10:00:00Z returns 400 with no data/write 161ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02T25:00:00Z returns 400 with no data/write 170ms
+     × TEST-63 / AC-63: invalid range to=2026-11-02T10:00:00%2B25:00 returns 400 with no data/write 159ms
+     × TEST-63 / AC-63: invalid range from=2026-11-03T00:00:00Z&to=2026-11-02T00:00:00Z returns 400 with no data/write 159ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00.000900Z&to=2026-11-02T10:00:00.000100Z returns 400 with no data/write 151ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00.0000009Z&to=2026-11-02T10:00:00.0000001Z returns 400 with no data/write 162ms
+     × TEST-63 / AC-63: invalid range from=2026-11-02T00:00:00Z&from=2026-11-03T00:00:00Z returns 400 with no data/write 187ms
+     × TEST-63 / AC-63: invalid range to=2026-11-02T00:00:00Z&to=2026-11-03T00:00:00Z returns 400 with no data/write 175ms
+     × TEST-63 / AC-63: invalid range status=DONE&from=bad returns 400 with no data/write 173ms
+     × TEST-63 / AC-63: Session and Host role precede malformed UUID, missing resource and query validation 131ms
+     × TEST-63 / AC-63: UUID then queue existence precede assignment and invalid filters 112ms
+     × TEST-63 / AC-63: unassigned/cross-queue Hosts get 403 before filters; assigned bar Host sees only its totals 145ms
+     × TEST-63 / AC-63: revoked assignment is rejected and an inactive Host session is unauthenticated 132ms
+     × TEST-60 / AC-60: successful summary reads do not change entries, events, counters or dining tables 176ms
+ ✓ tests/l7-activation.test.js (10 tests) 1545ms
+ ✓ tests/f09-payload.test.js (11 tests) 1349ms
+ ✓ tests/controlled-fifo.test.js (1 test) 590ms
+   ✓ TEST-15-CE / AC-15: sequential joins call the oldest ticket and leave every later ticket WAITING  587ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-60 / AC-60: six exact integer totals match all five DB statuses, not event count or another queue
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:52:29
+     50|     await allStatuses();
+     51|     const response = await summary(await login('host1@dineq.test'));
+     52|     expect(response.status).toBe(200);
+       |                             ^
+     53|     expect(response.body).toEqual({ data: { queueId: seedIds.queue, fr…
+     54|       totals: { joined: 8, waiting: 2, called: 1, completed: 3, cancel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: from inclusive, to exclusive, one-sided bounds, offsets and original query echoes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:75:24
+     73|       if (to) query.set('to', to);
+     74|       const r = await summary(cookie, seedIds.queue, `?${query}`);
+     75|       expect(r.status).toBe(200);
+       |                        ^
+     76|       expect(r.body).toEqual({ data: { queueId: seedIds.queue, from, t…
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: microsecond SQL boundaries keep fractions; terminal timestamps outside the range do not exclude joined tickets
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:87:22
+     85|     const to = '2026-11-02T10:00:00.000900Z';
+     86|     const r = await summary(await login('host1@dineq.test'), seedIds.q…
+     87|     expect(r.status).toBe(200);
+       |                      ^
+     88|     expect(r.body.data).toEqual({ queueId: seedIds.queue, from, to, to…
+     89|     expect(r.body.data.totals).toEqual(await dbTotals(from, to));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: unknown query status=WAITING is ignored with 200 and identical totals
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: unknown query status=DONE is ignored with 200 and identical totals
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: unknown query status= is ignored with 200 and identical totals
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: unknown query status=WAITING&status=CALLED is ignored with 200 and identical totals
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-61 / AC-61: unknown query foo=1 is ignored with 200 and identical totals
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:98:26
+     96|     const bounds = 'from=2026-11-02T00:00:00Z&to=2026-11-03T00:00:00Z';
+     97|     const plain = await summary(cookie, seedIds.queue, `?${bounds}`);
+     98|     expect(plain.status).toBe(200);
+       |                          ^
+     99|     const extra = await summary(cookie, seedIds.queue, `?${bounds}&${q…
+    100|     expect(extra.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 totals and half-open created_at range > TEST-62 / AC-62: empty and filtered-empty queues have six zeros; CLOSED remains readable
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:107:26
+    105|     const cookie = await login('host1@dineq.test');
+    106|     const empty = await summary(cookie);
+    107|     expect(empty.status).toBe(200);
+       |                          ^
+    108|     expect(empty.body).toEqual({ data: { queueId: seedIds.queue, from:…
+    109|     await allStatuses();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from= returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range to= returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=yesterday returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range to=tomorrow returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02 returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00 returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-02-30T10:00:00Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02T25:00:00Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range to=2026-11-02T10:00:00%2B25:00 returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-03T00:00:00Z&to=2026-11-02T00:00:00Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00.000900Z&to=2026-11-02T10:00:00.000100Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02T10:00:00.0000009Z&to=2026-11-02T10:00:00.0000001Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range from=2026-11-02T00:00:00Z&from=2026-11-03T00:00:00Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range to=2026-11-02T00:00:00Z&to=2026-11-03T00:00:00Z returns 400 with no data/write
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: invalid range status=DONE&from=bad returns 400 with no data/write
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ error tests/f08-summary.test.js:20:27
+     18| };
+     19| function error(response, status, code) {
+     20|   expect(response.status).toBe(status);
+       |                           ^
+     21|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     22| }
+ ❯ tests/f08-summary.test.js:133:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: Session and Host role precede malformed UUID, missing resource and query validation
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ error tests/f08-summary.test.js:20:27
+     18| };
+     19| function error(response, status, code) {
+     20|   expect(response.status).toBe(status);
+       |                           ^
+     21|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     22| }
+ ❯ tests/f08-summary.test.js:143:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: UUID then queue existence precede assignment and invalid filters
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ error tests/f08-summary.test.js:20:27
+     18| };
+     19| function error(response, status, code) {
+     20|   expect(response.status).toBe(status);
+       |                           ^
+     21|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     22| }
+ ❯ tests/f08-summary.test.js:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: unassigned/cross-queue Hosts get 403 before filters; assigned bar Host sees only its totals
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ error tests/f08-summary.test.js:20:27
+     18| };
+     19| function error(response, status, code) {
+     20|   expect(response.status).toBe(status);
+       |                           ^
+     21|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     22| }
+ ❯ tests/f08-summary.test.js:160:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-63 / AC-63: revoked assignment is rejected and an inactive Host session is unauthenticated
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ error tests/f08-summary.test.js:20:27
+     18| };
+     19| function error(response, status, code) {
+     20|   expect(response.status).toBe(status);
+       |                           ^
+     21|   expect(response.body).toEqual({ error: { code, message: expect.any(S…
+     22| }
+ ❯ tests/f08-summary.test.js:172:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  tests/f08-summary.test.js > F-08 validation and permission precedence > TEST-60 / AC-60: successful summary reads do not change entries, events, counters or dining tables
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f08-summary.test.js:182:44
+    180|     const before = await dbState(pool);
+    181|     const tables = (await pool.query('SELECT * FROM dining_tables ORDE…
+    182|     expect((await summary(cookie)).status).toBe(200);
+       |                                            ^
+    183|     expect(await dbState(pool)).toBe(before);
+    184|     expect((await pool.query('SELECT * FROM dining_tables ORDER BY id'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  29 failed | 331 passed (360)
+   Start at  07:34:03
+   Duration  74.62s (transform 436ms, setup 0ms, import 8.06s, tests 62.97s, environment 2ms)
+
+JSON report written to B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/worktrees/final-03/docs/evidence/f08-red.json
+
+Exit code: 1

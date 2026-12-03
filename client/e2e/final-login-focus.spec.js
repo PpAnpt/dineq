@@ -38,6 +38,8 @@ for (const [role, email, heading] of [
 
 test('E2E-20 / AC-74 K-01: a plain page load without signing in leaves focus alone', async ({ page }) => {
   await keyboardSignIn(page, 'customer01@dineq.test');
+  // The one-time hint is consumed on the landing page; wait for that before loading another page.
+  await expect.poll(async () => (await focused(page)).tag).toBe('H1');
   await page.goto('/my-queue');
   await expect(page.locator('h1').first()).toHaveText('My queue');
   expect((await focused(page)).tag).toBe('BODY');

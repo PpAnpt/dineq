@@ -1,6 +1,6 @@
 # DineQ Final — insert-only demo data preparation (FINAL-05 / #136)
 
-Status: **v0.1 DRAFT (2026-12-03), not yet reviewed.** Nothing in this document has been run against production. This is a procedure and test design for review before any code is written.
+Status: **v0.2 (2026-12-03), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Section 10 records the local results.
 
 ## 1. Decision being proposed
 
@@ -78,8 +78,21 @@ Supplemental safety tests, not new acceptance criteria. Names: `TEST-DEMO-xx`.
 
 Verify `README.md`, `.env.example`, `docker-compose.yml`, the Dockerfile and the migration steps against a clean clone and record the real result; describe the private test-account handoff without any password. Differences found are recorded as findings, not silently fixed in unrelated files.
 
+## 10. Local results (TEST database only)
+
+Commands: `node database/seed/demo-prep.js` (dry-run, default), `--apply`, `--verify`. Inputs: `DATABASE_URL`, and `DEMO_HOST_PASSWORD` only when host3 must be created.
+
+| Run | Source | Result |
+| :-- | :-- | :-- |
+| [final05-demo-prep-red](../evidence/final05-demo-prep-red.txt) | `56da86f` | 19 failed / 361 passed of 380; failures are the RED stub. One of the 20 new cases (TEST-DEMO-07) passed in RED only because the stub throws; it was tightened afterwards to require the injected error, which is stricter |
+| [final05-demo-prep-green](../evidence/final05-demo-prep-green.txt) | see the evidence header | 380 passed / 0 failed / 0 skipped (16 files) |
+
+- A manual rehearsal on the TEST database ran dry-run, `--apply` twice and `--verify`; the second apply inserted nothing and all five verification checks printed PASS. `--verify` has no automated CLI test (the underlying `verifyDemoPrep` is covered by TEST-DEMO-02).
+- This is a local rehearsal on synthetic data. It is **not** a production run, and no production read or write was made.
+
 ## Revision History
 
 | Version | Date | Change |
 | :---- | :---- | :---- |
 | v0.1 | 2026-12-03 | Draft the insert-only procedure, conflict-stop conditions, verification and test design for FINAL-05; no production action |
+| v0.2 | 2026-12-03 | Record the implementation and local RED/GREEN results; production run still unauthorized |

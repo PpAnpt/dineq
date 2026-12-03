@@ -20,7 +20,8 @@ export function createApp({ pool, config = loadConfig() }) {
       if (req.path === '/api' || req.path.startsWith('/api/')) return next();
       return serveClient(req, res, next);
     });
-    app.get(['/','/login','/queues','/my-queue','/host/queues/:queueId'], (_req, res) => {
+    app.get(['/','/login','/queues','/my-queue','/host/queues/:queueId',
+      '/host/queues/:queueId/history', '/host/queues/:queueId/summary'], (_req, res) => {
       res.sendFile('index.html', { root: clientDist });
     });
   }

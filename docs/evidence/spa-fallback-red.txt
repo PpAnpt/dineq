@@ -1,0 +1,35 @@
+# RED run: node --test server/checks/production.test.js (after npm run build:client)
+# source c3c3d3f, 2026-12-03T04:14:00Z, Windows, Node v24.14.0
+# 1 failed (history/summary deep link returns 404), 3 passed
+✔ production image serves the built SPA and deep links (41.9542ms)
+✔ SPA fallback cannot hide unknown API routes or missing assets (6.2691ms)
+✖ production image serves the SPA for Host history and summary deep links (3.1879ms)
+✔ SPA fallback stays limited to known screens (6.3584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.6657
+
+✖ failing tests:
+
+test at server\checks\production.test.js:31:1
+✖ production image serves the SPA for Host history and summary deep links (3.1879ms)
+  AssertionError [ERR_ASSERTION]: /host/queues/example/history
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Anapat/Downloads/dineq-skeleton/dineq-wt-spa/server/checks/production.test.js:34:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

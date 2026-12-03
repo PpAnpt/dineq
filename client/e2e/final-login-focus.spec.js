@@ -44,3 +44,23 @@ test('E2E-20 / AC-74 K-01: a plain page load without signing in leaves focus alo
   await expect(page.locator('h1').first()).toHaveText('My queue');
   expect((await focused(page)).tag).toBe('BODY');
 });
+
+// Manual retest (2026-12-03): the heading held focus but showed no ring because the browser did not
+// treat the programmatic focus as :focus-visible. The ring must not depend on that heuristic.
+for (const [role, email] of [['Customer', 'customer01@dineq.test'], ['Host', 'host1@dineq.test']]) {
+  test(`E2E-21 / AC-74 K-01: ${role} heading focus shows an outline even when :focus-visible does not match`, async ({ page }) => {
+    await keyboardSignIn(page, email);
+    await expect.poll(async () => (await focused(page)).tag).toBe('H1');
+    // Drop focus, then a mouse click focuses the heading without matching :focus-visible.
+    await page.evaluate(() => document.activeElement.blur());
+    await page.locator('main h1').first().click();
+    const style = await page.evaluate(() => {
+      const el = document.activeElement; const cs = getComputedStyle(el);
+      return { tag: el.tagName, visible: el.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) };
+    });
+    expect(style.tag).toBe('H1');
+    expect(style.visible).toBe(false);
+    expect(style.style).not.toBe('none');
+    expect(style.width).toBeGreaterThanOrEqual(2);
+  });
+}

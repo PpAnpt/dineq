@@ -1,6 +1,6 @@
 # AC-74 / TEST-74 (NFR-07): manual keyboard checklist
 
-> **Status:** Draft v0.1 (2026-11-29) · F-09 hardening · **NOT EXECUTED**. This file is the checklist that the contract (`F-09-hardening.md`, AC-74) asks for. Every result cell is empty until a person runs it; nothing here claims a result. It is a manual test: label it manual wherever it is quoted.
+> **Status:** v0.2 (2026-12-03) · F-09 hardening · **EXECUTED once, manually, locally: 12 PASS, 1 FAIL (K-01)**. K-01 was fixed afterwards (see the run log) and still needs a manual retest by a person; AC-74 is not claimed PASS until then. It is a manual test: label it manual wherever it is quoted.
 
 ## How to run it (about 30 minutes, local, synthetic data)
 
@@ -13,35 +13,42 @@ Use the local application with the demo seed, not the shared deployed service: t
 
 | Item | Value |
 | :-- | :-- |
-| Tester and role | |
-| Date and time (Asia/Bangkok) | |
-| Browser and version | |
-| Operating system | |
-| Commit or revision tested | |
+| Tester and role | PpAnpt (Anapat), Customer and Host rows |
+| Date and time (Asia/Bangkok) | 2026-12-03 |
+| Browser and version | NOT RECORDED by the tester (fill in before AC-74 is quoted) |
+| Operating system | Windows 11 |
+| Commit or revision tested | feature/final-04-ui app code (PR #143, built at 4dc720d; later commits only change capture files), production build on a local seeded TEST database |
 | Screen reader used | none (not part of AC-74) |
 
 ## Customer rows
 
 | # | Flow | Keyboard steps | Expected | Result | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| K-01 | Sign in | Tab to the e-mail field, type, Tab, type the password, press Enter | Signed in without the mouse; the next page shows the focus ring on the first control or the page heading | | |
-| K-02 | Focus is visible | Press Tab through the whole Queues page | Every focused control shows a visible focus indicator; the order follows the visual order | | |
-| K-03 | Join | Tab to the party size field, type a size within the limit, press Enter | A ticket is created; the page moves to My queue and the new ticket is announced in the text | | |
-| K-04 | Join rejection | Type a size above the limit and press Enter | The form does not submit and the browser or page message names the limit; focus stays on the field | | |
-| K-05 | My queue filter | Tab to Status, choose a value with the Arrow keys, Tab to Apply filter, press Enter; then Clear filter | The list changes to the chosen status, then returns to all tickets; focus is visible on each control | | |
-| K-06 | Cancel with the dialog | Tab to Cancel queue, press Enter; in the dialog check where focus is; press Escape | The confirmation dialog opens with focus inside it (on Keep my place); Escape closes it and focus returns to Cancel queue; the ticket is still WAITING | | |
-| K-07 | Cancel confirmed | Open the dialog again, Tab to Yes, cancel my queue, press Enter | The ticket becomes CANCELLED and the result is shown in the text | | |
-| K-08 | Sign out | Tab to Logout, press Enter | Back to the sign-in page | | |
+| K-01 | Sign in | Tab to the e-mail field, type, Tab, type the password, press Enter | Signed in without the mouse; the next page shows the focus ring on the first control or the page heading | FAIL | Signed in by keyboard, but focus stayed on body: no focus ring on the first control or the page heading |
+| K-02 | Focus is visible | Press Tab through the whole Queues page | Every focused control shows a visible focus indicator; the order follows the visual order | PASS |  |
+| K-03 | Join | Tab to the party size field, type a size within the limit, press Enter | A ticket is created; the page moves to My queue and the new ticket is announced in the text | PASS |  |
+| K-04 | Join rejection | Type a size above the limit and press Enter | The form does not submit and the browser or page message names the limit; focus stays on the field | PASS |  |
+| K-05 | My queue filter | Tab to Status, choose a value with the Arrow keys, Tab to Apply filter, press Enter; then Clear filter | The list changes to the chosen status, then returns to all tickets; focus is visible on each control | PASS |  |
+| K-06 | Cancel with the dialog | Tab to Cancel queue, press Enter; in the dialog check where focus is; press Escape | The confirmation dialog opens with focus inside it (on Keep my place); Escape closes it and focus returns to Cancel queue; the ticket is still WAITING | PASS |  |
+| K-07 | Cancel confirmed | Open the dialog again, Tab to Yes, cancel my queue, press Enter | The ticket becomes CANCELLED and the result is shown in the text | PASS |  |
+| K-08 | Sign out | Tab to Logout, press Enter | Back to the sign-in page | PASS |  |
 
 ## Host rows (Customer 02 joins first so there is something to call)
 
 | # | Flow | Keyboard steps | Expected | Result | Note |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| K-09 | Host sign in and list | Sign in as the Host with the keyboard; Tab through the waiting list | The waiting list is reachable; focus is visible on every button | | |
-| K-10 | Call Next | Tab to Call Next, press Enter | The oldest WAITING ticket becomes CALLED and the result is shown in the text | | |
-| K-11 | Complete | Tab to Complete for that ticket, press Enter | The ticket becomes COMPLETED | | |
-| K-12 | Close queue with the dialog | Tab to Close queue, press Enter; press Escape; open it again and confirm with Enter | Escape closes the dialog and focus returns to the trigger; confirming closes the queue and shows CLOSED | | |
-| K-13 | Reopen | Tab to Open queue, press Enter | The queue shows OPEN | | |
+| K-09 | Host sign in and list | Sign in as the Host with the keyboard; Tab through the waiting list | The waiting list is reachable; focus is visible on every button | PASS |  |
+| K-10 | Call Next | Tab to Call Next, press Enter | The oldest WAITING ticket becomes CALLED and the result is shown in the text | PASS |  |
+| K-11 | Complete | Tab to Complete for that ticket, press Enter | The ticket becomes COMPLETED | PASS |  |
+| K-12 | Close queue with the dialog | Tab to Close queue, press Enter; press Escape; open it again and confirm with Enter | Escape closes the dialog and focus returns to the trigger; confirming closes the queue and shows CLOSED | PASS |  |
+| K-13 | Reopen | Tab to Open queue, press Enter | The queue shows OPEN | PASS |  |
+
+## Run log (append only)
+
+| Date | Entry |
+| :-- | :-- |
+| 2026-12-03 | First manual run by the tester: K-02..K-13 PASS, K-01 FAIL (focus stayed on `body` after sign-in). Results reported by the tester to the assistant, who recorded them as given. |
+| 2026-12-03 | K-01 fix implemented on `fix/ac74-login-focus` (focus moves to the page `h1` after sign-in) with automated E2E-20 (RED `ac74-focus-red`, GREEN `ac74-focus-green`). The automated test is not the manual retest. **K-01 manual retest: PENDING.** |
 
 ## Out of scope for AC-74
 
@@ -52,3 +59,4 @@ The No-show, Seat and Release dialogs of F-05 have their own keyboard handling (
 | Version | Date | Change |
 | :---- | :---- | :---- |
 | v0.1 | 2026-11-29 | Create the checklist; no result recorded; AC-74 stays PLANNED until a person fills it in |
+| v0.2 | 2026-12-03 | Record the first manual run (12 PASS, 1 FAIL) and the K-01 fix; retest pending |

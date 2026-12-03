@@ -173,17 +173,17 @@ function HistoryFilter({ label, onApply }) {
   const [draft, setDraft] = useState(NO_FILTER);
   return <form className="filter" onSubmit={event => { event.preventDefault(); onApply(draft); }} aria-label={label}
       data-testid="history-filter">
-      <label htmlFor="filter-status">Status</label>
+      <div className="field"><label htmlFor="filter-status">Status</label>
       <select id="filter-status" value={draft.status} onChange={event => setDraft({ ...draft, status: event.target.value })}>
         <option value="">All</option>
         {TICKET_STATUSES.map(status => <option key={status} value={status}>{status}</option>)}
-      </select>
-      <label htmlFor="filter-from">From</label>
+      </select></div>
+      <div className="field"><label htmlFor="filter-from">From</label>
       <input id="filter-from" type="datetime-local" value={draft.from}
-        onChange={event => setDraft({ ...draft, from: event.target.value })} />
-      <label htmlFor="filter-to">To</label>
+        onChange={event => setDraft({ ...draft, from: event.target.value })} /></div>
+      <div className="field"><label htmlFor="filter-to">To</label>
       <input id="filter-to" type="datetime-local" value={draft.to}
-        onChange={event => setDraft({ ...draft, to: event.target.value })} />
+        onChange={event => setDraft({ ...draft, to: event.target.value })} /></div>
       <button type="submit" data-testid="apply-filter">Apply filter</button>
       <button type="button" data-testid="clear-filter"
         onClick={() => { setDraft(NO_FILTER); onApply(NO_FILTER); }}>Clear filter</button>
@@ -254,12 +254,12 @@ export function HostSummaryPage({ queueId }) {
     <p><a href={`/host/queues/${encodeURIComponent(queueId)}`} data-testid="back-to-host-queue">Back to Host queue</a></p>
     <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-summary">Refresh</button>
     <form className="filter" aria-label="Summary period" onSubmit={event => { event.preventDefault(); setApplied(draft); }}>
-      <label htmlFor="summary-from">From</label>
+      <div className="field"><label htmlFor="summary-from">From</label>
       <input id="summary-from" type="datetime-local" value={draft.from}
-        onChange={event => setDraft({ ...draft, from: event.target.value })} />
-      <label htmlFor="summary-to">To</label>
+        onChange={event => setDraft({ ...draft, from: event.target.value })} /></div>
+      <div className="field"><label htmlFor="summary-to">To</label>
       <input id="summary-to" type="datetime-local" value={draft.to}
-        onChange={event => setDraft({ ...draft, to: event.target.value })} />
+        onChange={event => setDraft({ ...draft, to: event.target.value })} /></div>
       <button type="submit" data-testid="apply-summary-filter">Apply period</button>
       <button type="button" data-testid="clear-summary-filter"
         onClick={() => { setDraft(NO_SUMMARY_FILTER); setApplied(NO_SUMMARY_FILTER); }}>Clear period</button>

@@ -38,7 +38,8 @@ legend { margin-bottom: .7rem; font-weight: 600; }
 .state:empty { display: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .toolbar { margin: var(--space) 0; }
-.filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0 var(--space); align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); margin: var(--space) 0; }
+.filter { display: flex; flex-wrap: wrap; gap: 0 var(--space); align-items: flex-end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); margin: var(--space) 0; }
+.filter .field { flex: 1 1 12rem; }
 .filter button { margin-bottom: var(--space); }
 .dialog { margin: .75rem 0; padding: var(--space); background: #fffaf0; border: 2px solid var(--focus); border-radius: var(--radius); }
 .dialog button { margin: .25rem .5rem .25rem 0; }

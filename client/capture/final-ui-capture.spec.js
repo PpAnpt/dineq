@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { resetAndSeed, closeTestPool } from '../../server/tests/helpers/index.js';
 import { seedIds } from '../../database/seed/seedData.js';
 
 // Captures each final screen in its UX states at 360 px and 1280 px into docs/evidence/final-ui/.
 // It reads synthetic seed data from the TEST database only. Loading/error states are produced with
 // routed requests, like E2E-17/19; real 403/404 behaviour is covered by the API tests.
-const out = new URL('../../docs/evidence/final-ui/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const out = fileURLToPath(new URL('../../docs/evidence/final-ui/', import.meta.url));
 mkdirSync(out, { recursive: true });
 const password = process.env.SEED_DEMO_PASSWORD;
 const sizes = { mobile: { width: 360, height: 740 }, desktop: { width: 1280, height: 800 } };
@@ -23,7 +25,11 @@ async function signIn(browser, email, size) {
   await page.waitForURL(url => url.pathname !== '/login');
   return page;
 }
-const shot = (page, name, size) => page.screenshot({ path: `${out}${name}-${size}.png`, fullPage: true });
+const shot = (page, name, size) => page.screenshot({ path: join(out, `${name}-${size}.png`), fullPage: true });
+async function tablesReady(page) {
+  await expect(page.getByTestId('tables-loading')).toHaveCount(0);
+  await expect(page.getByTestId('service-table').first()).toBeVisible();
+}
 async function noOverflow(page) {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(wide, 'no horizontal page scroll').toBe(false);
@@ -87,9 +93,11 @@ for (const [size, viewport] of Object.entries(sizes)) {
     const host = await signIn(browser, 'host1@dineq.test', viewport);
     await host.goto(`/host/queues/${seedIds.queue}`);
     await expect(host.getByTestId('waiting-list')).toBeVisible();
+    await tablesReady(host);
     await shot(host, 'host-queue-waiting', size); await noOverflow(host);
     await host.getByTestId('call-next').click();
     await expect(host.getByTestId('host-notice')).toContainText('CALLED');
+    await tablesReady(host);
     await shot(host, 'host-queue-called-success', size); await noOverflow(host);
     await host.getByTestId('no-show-ticket').click();
     await shot(host, 'host-queue-dialog', size);
@@ -142,6 +150,7 @@ for (const [size, viewport] of Object.entries(sizes)) {
     const host = await signIn(browser, 'host1@dineq.test', viewport);
     await host.goto(`/host/queues/${seedIds.queue}`);
     await expect(host.getByTestId('empty-state')).toBeVisible();
+    await tablesReady(host);
     await shot(host, 'host-queue-empty', size); await noOverflow(host);
     const hErr = await host.context().newPage();
     await gate(hErr, '**/api/queues/*/entries', 500, fail);

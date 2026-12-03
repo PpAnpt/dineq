@@ -116,3 +116,57 @@ for (const [size, viewport] of Object.entries(sizes)) {
     await shot(hostLoad, 'summary-loading', size);
   });
 }
+
+// Cells left open by the first capture set: Queues, Host queue and Host history states.
+const fail = JSON.stringify({ error: { code: 'INTERNAL', message: 'Simulated failure for capture' } });
+for (const [size, viewport] of Object.entries(sizes)) {
+  test(`capture remaining states ${size}`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const customer = await signIn(browser, 'customer02@dineq.test', viewport);
+    const empty = await customer.context().newPage();
+    await empty.route('**/api/queues', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"data":[]}' }));
+    await empty.goto('/queues');
+    await expect(empty.getByTestId('empty-state')).toBeVisible();
+    await shot(empty, 'queues-empty', size);
+    const err = await customer.context().newPage();
+    await gate(err, '**/api/queues', 500, fail);
+    await err.goto('/queues');
+    await expect(err.getByTestId('error-message')).toBeVisible();
+    await shot(err, 'queues-error', size);
+    const load = await customer.context().newPage();
+    await gate(load, '**/api/queues', 0);
+    await load.goto('/queues');
+    await expect(load.getByTestId('loading')).toBeVisible();
+    await shot(load, 'queues-loading', size);
+
+    const host = await signIn(browser, 'host1@dineq.test', viewport);
+    await host.goto(`/host/queues/${seedIds.queue}`);
+    await expect(host.getByTestId('empty-state')).toBeVisible();
+    await shot(host, 'host-queue-empty', size); await noOverflow(host);
+    const hErr = await host.context().newPage();
+    await gate(hErr, '**/api/queues/*/entries', 500, fail);
+    await hErr.goto(`/host/queues/${seedIds.queue}`);
+    await expect(hErr.getByTestId('error-message').first()).toBeVisible();
+    await shot(hErr, 'host-queue-error', size);
+    const hLoad = await host.context().newPage();
+    await gate(hLoad, '**/api/queues/*/entries', 0);
+    await hLoad.goto(`/host/queues/${seedIds.queue}`);
+    await expect(hLoad.getByTestId('loading').first()).toBeVisible();
+    await shot(hLoad, 'host-queue-loading', size);
+
+    const hisErr = await host.context().newPage();
+    await gate(hisErr, '**/api/queues/*/history*', 500, fail);
+    await hisErr.goto(`/host/queues/${seedIds.queue}/history`);
+    await expect(hisErr.getByTestId('error-message')).toBeVisible();
+    await shot(hisErr, 'history-error', size);
+    const hisLoad = await host.context().newPage();
+    await gate(hisLoad, '**/api/queues/*/history*', 0);
+    await hisLoad.goto(`/host/queues/${seedIds.queue}/history`);
+    await expect(hisLoad.getByTestId('loading')).toBeVisible();
+    await shot(hisLoad, 'history-loading', size);
+    const hisEmpty = await host.context().newPage();
+    await hisEmpty.goto(`/host/queues/${seedIds.queue}/history`);
+    await expect(hisEmpty.getByTestId('empty-state')).toBeVisible();
+    await shot(hisEmpty, 'history-empty-queue', size);
+  });
+}

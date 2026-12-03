@@ -26,3 +26,20 @@ test('SPA fallback cannot hide unknown API routes or missing assets', async () =
   const asset = await request(app).get('/assets/missing.js');
   assert.equal(asset.status, 404);
 });
+// Final Delivery regression: the Host history (F-07b) and summary (F-08) pages are opened with
+// normal browser navigation, so the production server must return the SPA for those deep links.
+test('production image serves the SPA for Host history and summary deep links', async () => {
+  for (const path of ['/host/queues/example/history', '/host/queues/example/summary']) {
+    const r = await request(app).get(path);
+    assert.equal(r.status, 200, path);
+    assert.match(r.headers['content-type'], /text\/html/);
+    assert.match(r.text, /id="root"/);
+  }
+});
+test('SPA fallback stays limited to known screens', async () => {
+  for (const path of ['/host/queues/example/unknown', '/host/queues/example/history/extra', '/host/queues']) {
+    const r = await request(app).get(path);
+    assert.equal(r.status, 404, path);
+    assert.match(r.headers['content-type'], /json/);
+  }
+});

@@ -8,6 +8,10 @@ at `2d87368346ff18b5aabf06e5346c1142740c63a2` before the P2 implementation.
 P3 builds on the merged P2 infrastructure in [PR #2](https://github.com/PpAnpt/dineq/pull/2)
 at `8f4dc4e23bd06adecdca65beb40067d3137e5120`.
 
+## Final integration candidate (3 December 2026)
+
+New work targets `sprint-3-staging`; the deployed release below remains unchanged. F-07b Host/event history was merged in #141. FINAL-03 adds `GET /api/queues/:queueId/summary?from&to` and `/host/queues/:queueId/summary`, reached from the assigned Host queue page. Summary totals count tickets joined in the selected period and show their current statuses; unknown `status` queries are ignored. This is read-only and requires no migration or new environment variables. See [F-08 contract and actual local results](docs/sprints/sprint-3/F-08-reporting.md) and the [Final plan](docs/final-delivery/implementation-plan.md). Review/integration/deployment of FINAL-03 and final release acceptance are still pending.
+
 ## Current release: Sprint 2 and Lab 7 (29 November 2026)
 
 This section describes the product as released and deployed. The sections after it keep the original Sprint 1 setup notes; where they differ, this section wins.

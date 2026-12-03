@@ -1,6 +1,6 @@
 # F-08 Queue Reporting Summary - Sprint 3 Contract
 
-> **Status:** Proposed Final contract v0.3 (2026-12-02). F-08 AC-60..64 remain PLANNED; this feature was not implemented for Deliverable 2.
+> **Status:** F-08 v0.4 (2026-12-03): implemented and locally verified on the FINAL-03 branch; peer review, integration and deployment pending. Contract behavior remains v0.3.
 
 เป้าหมาย: Host ที่ Assigned ดูสรุปจำนวนตั๋วของคิวตนเองตามสถานะ (รอ เสร็จ ยกเลิก No-show) ในช่วงเวลาที่เลือก
 
@@ -14,7 +14,7 @@
 
 UI: หน้า `/host/queues/:queueId/summary` มีตัวเลขหกช่อง, ตัวเลือกช่วงเวลา, Loading, Empty (ศูนย์), Error; ใช้ Keyboard ได้
 
-## 2. Acceptance Criteria (PLANNED)
+## 2. Acceptance Criteria (local results in section 4)
 
 | AC / Test ID | เงื่อนไข | Expected Result | Level |
 | :---- | :---- | :---- | :---- |
@@ -37,6 +37,25 @@ UI: หน้า `/host/queues/:queueId/summary` มีตัวเลขหก�
 
 Contract Review แล้ว; เทสเขียนก่อน Implement; GREEN พร้อมบันทึกผลรัน; วัด NFR-04 ร่วมกับ F-09 (AC-73); ยังไม่ Implement ใน Deliverable 2
 
+## 4. Execution results (2026-12-03)
+
+Implemented from the reviewed v0.3 contract merged in #140, on branch `codex/final-03-reporting` from `sprint-3-staging` `a1f78b137384631125caee0f88e16675f8fd27b3`. No contract behavior, existing test assertion or migration changed. The implementation exports the existing parseInstant helper without changing it, uses a from/to-only parser and the shared active-Host assignment check, and adds a separate summary route/service plus Host screen.
+
+- API RED at `d5dea4c`: [f08-red](../../evidence/f08-red.txt), 29 failed / 331 passed / 0 skipped of 360. Every failure was a missing summary route (404), not an import or fixture error.
+- Browser RED at `9c9d2f1`: [f08-e2e-red](../../evidence/f08-e2e-red.txt), 2 failed / 17 passed / 0 skipped. The new journeys fail on the absent summary link/page; existing journeys pass.
+- API GREEN at `6fba86b26c70a4e97e73c1cccc6cd4d77292d00a`: [f08-green](../../evidence/f08-green.txt), 360 passed / 0 failed / 0 skipped (15 files).
+- Browser GREEN at the same source: [f08-e2e-green](../../evidence/f08-e2e-green.txt), 19 passed / 0 failed / 0 skipped. Includes E2E-9/16/17 regression.
+
+| AC / test | Actual test | Result |
+| --- | --- | --- |
+| AC-60 / TEST-60 | server/tests/f08-summary.test.js (2 cases) | Local PASS at the GREEN source above |
+| AC-61 / TEST-61 | server/tests/f08-summary.test.js (7 cases) | Local PASS: SQL microseconds, half-open range, original ISO echoes, ignored status |
+| AC-62 / TEST-62 | server/tests/f08-summary.test.js (1 case) | Local PASS: empty/filtered-empty zeros, CLOSED readable |
+| AC-63 / TEST-63 | server/tests/f08-summary.test.js (19 cases) | Local PASS: validation/auth/assignment precedence, privacy, no writes |
+| AC-64 / TEST-64 | client/e2e/final-summary.spec.js (E2E-18/19) | Local PASS: real API totals/date controls, keyboard, zero/loading/error and real access rejection |
+
+Environment: Windows, Node v24.14.0, a separate local PostgreSQL 18 cluster/database `dineq_final03_test`, browser API/web ports 33134/53134. Build passed; the existing production/workflow/evidence-helper checks passed 22/22. The E2E loading/error UI states use route control; actual backend authorization is tested directly and via unassigned Host navigation. No production requests or deploy, no manual full keyboard/screen-reader or performance audit; review/integration/final release checks remain pending. Raw reporter whitespace is retained; overwritten historical screenshots were restored.
+
 ## Revision History
 
 | Version | Date | Change |
@@ -44,3 +63,4 @@ Contract Review แล้ว; เทสเขียนก่อน Implement; GR
 | v0.1 | 2026-11-28 | Initial draft (PLANNED) |
 | v0.2 | 2026-12-02 | FINAL-01: propose exact query echoes/counts/check order/UI/STS for the existing report scope; AC-60..64 stay PLANNED and no runtime behavior is implemented |
 | v0.3 | 2026-12-02 | Address PR #140 review: explicitly ignore unknown status (200 for otherwise valid authorized requests), pin TEST-61/63 coverage and require created-at/current-status UI wording; all AC remain PLANNED |
+| v0.4 | 2026-12-03 | Record FINAL-03 F-08 API/browser RED/GREEN and source-qualified local AC-60..64 results; v0.3 behavior unchanged; review/integration/deploy and Final QA pending |

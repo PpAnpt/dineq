@@ -177,5 +177,10 @@ for (const [size, viewport] of Object.entries(sizes)) {
     await hisEmpty.goto(`/host/queues/${seedIds.queue}/history`);
     await expect(hisEmpty.getByTestId('empty-state')).toBeVisible();
     await shot(hisEmpty, 'history-empty-queue', size);
+    const sumEmpty = await host.context().newPage();
+    await sumEmpty.goto(`/host/queues/${seedIds.queue}/summary`);
+    await expect(sumEmpty.getByTestId('summary-empty')).toBeVisible();
+    await expect(sumEmpty.getByTestId('summary-joined')).toHaveText('0');
+    await shot(sumEmpty, 'summary-empty', size); await noOverflow(sumEmpty);
   });
 }

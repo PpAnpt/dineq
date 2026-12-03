@@ -1,0 +1,22 @@
+{
+  "source": "73e2fce134cb83ee4836a865809bf5b6e968b87d",
+  "browser": "Chromium 158.0.8127.18",
+  "time": "2026-12-03T06:15:16.351Z",
+  "setup": "Credentials prefilled by automation; sign-in submitted by user keyboard action",
+  "visualConfirmation": "PASS: user confirmed a brown focus outline around the Restaurant queues heading",
+  "observed": {
+    "url": "http://localhost:33148/queues",
+    "heading": "Restaurant queues",
+    "tag": "H1",
+    "outlineStyle": "solid",
+    "outlineWidth": "2.4px",
+    "outlineColor": "rgb(155, 75, 0)",
+    "focusVisible": true,
+    "cssAssets": [
+      "http://localhost:33148/assets/index-BTeM_OW4.css"
+    ]
+  },
+  "tester": "Siwarak Chatvichai (BBINGOAL)",
+  "scope": "Customer K-01 landing-focus observation only; setup-assisted credentials; not a complete manual AC-74 run",
+  "localTime": "2026-12-03 13:15:16.351 Asia/Bangkok"
+}

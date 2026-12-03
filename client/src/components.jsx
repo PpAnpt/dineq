@@ -27,9 +27,9 @@ export function useResource(path) {
 }
 
 export function ResourceState({ resource, emptyMessage }) {
-  if (resource.loading) return <p role="status" data-testid="loading">Loading…</p>;
+  if (resource.loading) return <p className="state" role="status" data-testid="loading">Loading…</p>;
   if (resource.error) return <ErrorMessage error={resource.error} />;
-  if (resource.data.length === 0) return <p data-testid="empty-state">{emptyMessage}</p>;
+  if (resource.data.length === 0) return <p className="state state-empty" data-testid="empty-state">{emptyMessage}</p>;
   return null;
 }
 
@@ -56,9 +56,9 @@ export function EventHistory({ entryId }) {
       {open ? 'Hide ticket history' : 'Show ticket history'}
     </button>
     {open && <div id={panelId}>
-      {state.loading && <p role="status" data-testid="events-loading">Loading ticket history…</p>}
+      {state.loading && <p className="state" role="status" data-testid="events-loading">Loading ticket history…</p>}
       <ErrorMessage error={state.error} />
-      {state.data?.length === 0 && <p data-testid="events-empty">No events recorded for this ticket.</p>}
+      {state.data?.length === 0 && <p className="state state-empty" data-testid="events-empty">No events recorded for this ticket.</p>}
       {state.data?.length > 0 && <ol data-testid="event-list">
         {state.data.map((event, index) => <li key={index} data-testid="event">
           <strong data-testid="event-type">{event.eventType}</strong>: {event.fromStatus ?? 'new'} → {event.toStatus}{' '}
@@ -73,7 +73,7 @@ export function Ticket({ ticket, children }) {
   return <article className="ticket" data-testid="ticket" data-ticket-id={ticket.id}>
     <h3>Ticket #{ticket.ticketNo}</h3>
     <p>Party size: <span data-testid="ticket-party-size">{ticket.partySize}</span></p>
-    <p>Status: <strong data-testid="ticket-status">{ticket.status}</strong></p>
+    <p>Status: <strong className={`badge badge-${ticket.status}`} data-testid="ticket-status">{ticket.status}</strong></p>
     {children}
   </article>;
 }

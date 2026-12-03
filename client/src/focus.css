@@ -1,0 +1,2 @@
+/* AC-74 / K-01: a heading the app focuses after sign-in always shows a ring, whatever the browser decides for :focus-visible. */
+h1[tabindex="-1"]:focus { outline: 3px solid #9b4b00; outline-offset: 4px; }

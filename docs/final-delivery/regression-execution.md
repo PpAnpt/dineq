@@ -20,9 +20,11 @@ npm ci
 npm run db:migrate
 npm run db:migrate -- --test
 npm run db:seed
-npm run test:record -- final06-preflight-api-20261204
+$env:APP_ORIGIN = 'http://localhost:5173' # existing API test fixture origin
+$env:NODE_ENV = 'test'
+npm run test:record -- final06-preflight-api-corrected-20261204
 npm run build:client
-npm run test:review --workspace=client
+node --test server/checks/production.test.js server/checks/deploy-workflow.test.js client/tests/live-evidence-lib.test.js
 # Production build, same existing browser cases, no Vite server:
 npm exec --workspace=client -- playwright test --config=playwright.production.config.js
 ```
@@ -31,4 +33,18 @@ For production browser output use the JSON reporter plus full console log and ex
 
 ## Results and remaining gates
 
-Actual run results will be added after completion. Preserve unsuccessful attempts and environment corrections. Do not set final-verification-matrix PASS from this preliminary run. Refresh regression after #135/#136 or subsequent feature changes; actual release/deploy, persistence, independent UAT/decision, final clean reproduction and cloud measurements (if required) remain separate gates.
+| Run / source | Actual outcome | Evidence |
+| --- | --- | --- |
+| Initial API, 940486f | 359 passed / 1 failed / 0 skipped; INFRA-11 received 403 because caller set APP_ORIGIN to 35477 while this test sends 5173 | [Initial output](../evidence/final06-preflight-api-20261204.txt), JSON sibling |
+| Corrected API environment, 789df7b | 360 passed / 0 failed / 0 skipped, 15 files; APP_ORIGIN=5173, NODE_ENV=test; tests unchanged | [Corrected output](../evidence/final06-preflight-api-corrected-20261204.txt), JSON sibling |
+| Express production browser, 789df7b | 24 passed / 0 failed / 0 skipped, retries=0; unchanged journeys, production build with real isolated TEST DB; response-controlled loading/error substeps remain simulated | [Full output](../evidence/final06-preflight-production-20261204.txt), JSON sibling; [new captures](../evidence/final06-preflight-production-screenshots/) |
+| Node production/deploy/helper checks, 789df7b | 24 passed / 0 failed / 0 skipped | [Output](../evidence/final06-preflight-node-20261204.txt) |
+| Legacy UI-fixture checks, 789df7b | Initial 0/3 with ERR_CONNECTION_REFUSED because no localhost:5173 server; after starting Express production UI at that origin: 3 passed / 0 failed / 0 skipped. API is mocked, not backend permission proof | [Corrected output and initial disclosure](../evidence/final06-preflight-ui-fixtures-20261204.txt) |
+| AC-73 local production, 1236abf | 100 owned tickets, 20 concurrent, 40 warm-up and 500 samples/endpoint; queues p95 14.16 ms, own entries p95 32.68 ms; both <=1000 ms | [Measurement](../evidence/final06-preflight-ac73-20261204.txt), JSON sibling |
+| Build/install/migration/seed | Lockfile install and client build passed; migrations 001..006 applied on both newly created local databases; dev seed ran. The stale seed output says one queue although it creates two, already addressed on teammate #136 branch | Local preflight; not a clean-clone/Docker or production run |
+
+Sources 940486f, 789df7b and 1236abf have identical application/test-case code: the latter changes add only regression config/docs and the CI step. Headers identify the actual source for each run. New browser captures are copied to a new directory; overwritten historical capture paths were restored. No previous result/image was replaced.
+
+CI now runs these same existing journeys twice in sequence: default Vite and production Express after building. No assertions, test cases, retry policy or business behavior changed. Preliminary evidence is not final regression on the eventual assembled/released source. Preserve unsuccessful attempts and environment corrections. Do not set final-verification-matrix PASS from this preliminary run. Refresh regression after #135/#136 or subsequent feature changes; actual release/deploy, persistence, independent UAT/decision, final clean reproduction and cloud measurements (if required) remain separate gates.
+
+The fixture-only UI checks require a running built UI on localhost:5173 (their fixed origin); they do not start it. Start a separately scoped server before `npm run test:review --workspace=client`. These three checks are distinct from the 24 Node checks used by CI.

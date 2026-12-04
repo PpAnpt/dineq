@@ -1,6 +1,6 @@
 # Final UAT and release coordination — FINAL-07 / #138
 
-Status: preparation v0.2, 4 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. **No partner contacted, slot booked, production operation, final release or acceptance is claimed.** Initial report drafting under #139 continues separately while waiting for final evidence.
+Status: preparation v0.3, 4 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. **No partner contacted, slot booked, production operation, final release or acceptance is claimed.** Initial report drafting under #139 continues separately while waiting for final evidence.
 
 ## Partner and timing
 
@@ -9,9 +9,9 @@ Status: preparation v0.2, 4 December 2026. Owner: Siwarak Chatvichai / BBINGOAL.
 | Independent partner | PENDING user confirmation. HairRoot / TH-060_P1 is the historical Lab 6 partner, not an automatically confirmed Final partner |
 | Named testers and each person's role | PENDING; do not copy past participation into a new run |
 | Contact channel / receipt | PENDING. Historical channel: Discord รอดไหมปี3; no message sent by preparing these documents |
-| Proposed first session | 10–11 Dec 2026, exact date/time Asia/Bangkok PENDING joint agreement |
-| Retest reserve | By 12 Dec 2026, exact time PENDING; reserve room for fixes/regression/redeploy |
-| Submission | 13 Dec 2026, 23:59 Asia/Bangkok; document/video readiness targeted 12 Dec |
+| Proposed first session | 5–6 Dec 2026, exact date/time Asia/Bangkok PENDING joint agreement |
+| Retest reserve | By 7 Dec 2026, exact time PENDING; reserve room for fixes/regression/redeploy |
+| Submission | 13 Dec 2026, 23:59 Asia/Bangkok; student target: accepted recording candidate by 7 Dec; record together on 8 Dec; PDF/access checks remain required |
 | Candidate URL / full SHA / revision / image | PENDING actual reviewed and authorized deployment |
 | Credentials | Private handoff only; receipt status PENDING. Never put passwords/cookies in Git, screenshots or chat |
 
@@ -48,9 +48,12 @@ Only the independent team gives the explicit final decision: Accepted / Accepted
 ## Current work split and integration order
 
 - PpAnpt owns active #135 and #136; BBINGOAL does not duplicate their UI/demo implementation.
-- #145 was merged into `sprint-3-staging` at `9f82fd14af183f83f93ca6ab237b972fa757c5b8`. This preparation branch has merged that base with both AI-log histories retained; it is not a main release or deployment.
-- #146 also merges that staging base, preserves both AI-log additions and requires fresh CI/review before owner integration. It is a report outline, not the final report or permission to deploy. If #146 lands before this PR, merge its new staging base here too before final integration.
+- #145, #146 and #147 are merged into `sprint-3-staging`; latest observed integration is `940486f517217921db20d9463c3c7f1b5b24123b`. Their merged preparation/outline is not a main release, deployment or completed UAT.
 - BBINGOAL prepares #138 coordination/cases and keeps #139 draft evidence qualifications. #137 and final execution wait for their real gates; none of these issues is Done from this preparation.
+
+## Accelerated student target
+
+The student requested completion before recording on **8 Dec 2026**. Follow the [accelerated readiness plan](../readiness-before-dec8.md): first independent session 5–6 Dec, fixes/retest/decision by 7 Dec. These are proposed working dates, not partner availability or an altered course deadline. Preserve every release/data/independence gate above. If a gate or partner slot is unavailable, report the actual blocker and adjust the recording plan; do not backdate acceptance or treat internal rehearsal as independent UAT.
 
 ## Revision history
 
@@ -58,3 +61,4 @@ Only the independent team gives the explicit final decision: Accepted / Accepted
 | --- | --- | --- |
 | v0.1 | 2026-12-04 | Initial scheduling/release/data/acceptance gates; no actual contact, booking, production operation or UAT result |
 | v0.2 | 2026-12-04 | PR #147 review: require actual reviewed/authorized demo preparation before cases 11/12 or BLOCKED, make quiet-window closure/restoration explicit, and record #145 staging integration; no execution or partner confirmation invented |
+| v0.3 | 2026-12-04 | Student moved recording to 8 Dec: propose UAT 5–6 Dec and fixes/retest by 7 Dec; record actual #146/#147 integration, keep contact/slot/execution unconfirmed |

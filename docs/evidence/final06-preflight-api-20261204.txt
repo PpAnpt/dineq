@@ -1,0 +1,102 @@
+Command: node "node_modules/vitest/vitest.mjs" run --reporter=default --reporter=json --outputFile="../docs/evidence/final06-preflight-api-20261204.json"
+Working directory: server
+Commit: 940486f517217921db20d9463c3c7f1b5b24123b
+Date: 2026-12-04T12:02:58.298Z
+Node: v24.14.0
+
+
+ RUN  v4.1.12 B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/worktrees/final-regression/server
+
+ ✓ tests/f07b-history.test.js (42 tests) 9602ms
+     ✓ TEST-58 / AC-58: every status of this queue only, newest first, exact Ticket keys and no personal data  340ms
+     ✓ TEST-58 / AC-58: an unassigned Host and a Host of another queue are 403 FORBIDDEN, even with valid or invalid filters  426ms
+     ✓ TEST-59 / AC-59: another Customer, an unassigned Host and a Host of another queue are 403 with no event data  429ms
+     ✓ TEST-59 / AC-59: rejected requests change nothing  398ms
+ ✓ tests/f06-queues.test.js (16 tests) 6830ms
+     ✓ TEST-46 / AC-46: Customer lists both queues ordered by restaurant, queue name, id with exact keys  438ms
+     ✓ TEST-48 / AC-48: Customer 403, unassigned or other-queue Host 403, anonymous 401, foreign Origin 403; nothing changes  427ms
+     ✓ TEST-48 / AC-48: malformed UUID 400, absent queue 404 before the assignment check, bad bodies 400, bad body of an unassigned Host is still 403  376ms
+     ✓ TEST-49 / AC-49: Join is 409 without using a number; Waiting List, Call Next and Complete still work; reopening continues the numbering  384ms
+     ✓ TEST-50 / AC-50: 20 Joins racing a close are each 201 (before the close) or 409 QUEUE_CLOSED (after); numbers stay contiguous and no ticket appears after the close  1973ms
+     ✓ TEST-50 / AC-50: 15 Customers joining both queues at once get unique contiguous numbers per queue  1429ms
+ ✓ tests/f04-cancel.test.js (18 tests) 6208ms
+     ✓ TEST-28 / AC-28: the owner cancels, reads it back, and body fields cannot change authority or the ticket  376ms
+     ✓ TEST-30 / AC-30: anonymous 401, Host 403 (even with a bad UUID), another Customer 403, foreign Origin 403; the ticket stays WAITING  477ms
+     ✓ TEST-34 / AC-34: cancel racing Call Next on ticket 1 gives exactly one consistent outcome (10 rounds)  2768ms
+     ✓ TEST-35 / AC-35: a cancelled ticket and its event survive a new app instance with a new DB pool  310ms
+ ✓ tests/f02-join.test.js (45 tests) 10664ms
+     ✓ TEST-07 / AC-07: 'Customer' gets the C.6.1 shape with per-queue isAssigned  306ms
+     ✓ TEST-09 / AC-09: ten simultaneous joins by the same Customer yield one 201 and nine 409 DUPLICATE_ACTIVE  345ms
+     ✓ TEST-10 / AC-10: 30 customers join at once with distinct ticket numbers 1..30  2409ms
+     ✓ TEST-11 / AC-11: Assigned Host may read the ticket, Unassigned Host gets 403  360ms
+     ✓ TEST-12 / AC-12: an out-of-range partySize on a CLOSED queue is still reported as 400 before 409 QUEUE_CLOSED  301ms
+ ✓ tests/f05-seating.test.js (37 tests) 7544ms
+   ✓ TEST-36 / AC-36: No-show records one event, keeps original fields, owner reads and rejoins without FIFO skip  436ms
+   ✓ TEST-38 / AC-38: no-show Session, Role, UUID, resource and assignment precede body  326ms
+   ✓ TEST-38 / AC-38: seat Session, Role, UUID, resource and assignment precede body  366ms
+   ✓ TEST-45 / AC-45: No-show and seated history survive new app/pool with full migration chain  365ms
+ ✓ tests/f05-tables.test.js (31 tests) 4942ms
+     ✓ TEST-45 / AC-45: DB rejects duplicate label, invalid occupancy/state and cross-queue references  538ms
+ ✓ tests/l7-party-limit.test.js (26 tests) 5588ms
+     ✓ TEST-25 / AC-25: a queue with limit 4 accepts [ 1, 4 ] and rejects 5 naming the limit  558ms
+     ✓ TEST-25 / AC-25: a queue with limit 8 accepts [ 1, 8 ] and rejects 9 naming the limit  503ms
+     ✓ TEST-25 / AC-25: a queue with limit 10 accepts [ 9, 10 ] and rejects 11 naming the limit  432ms
+     ✓ TEST-25 / AC-25: changing the limit takes effect on the next Join  313ms
+     ✓ TEST-25 / AC-25: limit lowered 4 -> 2 while the Join waits: partySize 4 is rejected naming 2, nothing written  315ms
+ ✓ tests/f01-auth.test.js (40 tests) 5128ms
+     ✓ TEST-02 / AC-02: wrong password and unknown email return the same 401 without a session or DB changes  329ms
+ ❯ tests/infra.test.js (11 tests | 1 failed) 717ms
+     ✓ INFRA-01: health endpoint returns the public success envelope 25ms
+     ✓ INFRA-02: missing config fails fast and test reset rejects unsafe database URLs 2ms
+     ✓ INFRA-03: migration creates all tables, UUID IDs, timestamptz fields and foreign keys 38ms
+     ✓ INFRA-04: PostgreSQL exposes both partial unique indexes and required CHECK constraints 15ms
+     ✓ INFRA-05: rerunning migrations and seed preserves identities, rows and ticket counter 23ms
+     ✓ INFRA-06: seed contains 30 hashed customers and correctly scoped Hosts 79ms
+     ✓ INFRA-07: DB rejects invalid party sizes, statuses, counters and foreign keys 250ms
+     ✓ INFRA-08: unique indexes and timestamp/event constraints reject inconsistent rows 47ms
+     ✓ INFRA-09: /api/ready is public and reports the database as connected 6ms
+     ✓ INFRA-10: /api/ready returns 503 without leaking the database error when the DB is down 8ms
+     × INFRA-11: /api/ready only answers GET/HEAD; POST without a session stays 401 15ms
+ ✓ tests/f03-host.test.js (21 tests) 3994ms
+     ✓ TEST-14 / AC-14: assigned Host lists WAITING/CALLED in FIFO order without private data  338ms
+ ✓ tests/f08-summary.test.js (29 tests) 6164ms
+     ✓ TEST-60 / AC-60: six exact integer totals match all five DB statuses, not event count or another queue  421ms
+     ✓ TEST-63 / AC-63: unassigned/cross-queue Hosts get 403 before filters; assigned bar Host sees only its totals  450ms
+ ✓ tests/f07a-history.test.js (22 tests) 4089ms
+     ✓ TEST-52 / AC-52: status=CANCELLED and status=COMPLETED return only that status of the caller; no parameter returns all  365ms
+     ✓ TEST-55 / AC-55: a Customer never sees another Customer ticket under any filter; Host 403 before the filters; anonymous 401  348ms
+ ✓ tests/l7-activation.test.js (10 tests) 1800ms
+ ✓ tests/f09-payload.test.js (11 tests) 1625ms
+ ✓ tests/controlled-fifo.test.js (1 test) 593ms
+   ✓ TEST-15-CE / AC-15: sequential joins call the oldest ticket and leave every later ticket WAITING  591ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/infra.test.js > Lab 5 readiness endpoint (infrastructure, not a Sprint 1 AC) > INFRA-11: /api/ready only answers GET/HEAD; POST without a session stays 401
+AssertionError: expected 403 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 403
+
+ ❯ tests/infra.test.js:211:29
+    209|   test('INFRA-11: /api/ready only answers GET/HEAD; POST without a ses…
+    210|     const response = await request(app).post('/api/ready').set('Origin…
+    211|     expect(response.status).toBe(401);
+       |                             ^
+    212|     expect(response.body.error.code).toBe('UNAUTHENTICATED');
+    213|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 359 passed (360)
+   Start at  19:02:58
+   Duration  85.62s (transform 405ms, setup 0ms, import 6.34s, tests 75.49s, environment 2ms)
+
+JSON report written to B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/worktrees/final-regression/docs/evidence/final06-preflight-api-20261204.json
+
+Exit code: 1

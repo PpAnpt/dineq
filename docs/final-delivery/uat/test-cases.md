@@ -1,6 +1,6 @@
 # DineQ Final UAT — proposed execution cases
 
-Version 0.1, 4 December 2026. Part of #138. **All cases and substeps are NOT EXECUTED.** Partner, actual version, account receipt and session times are unconfirmed. This packet is for review/preparation, not permission to run the current shared service.
+Version 0.2, 4 December 2026. Part of #138. **All cases and substeps are NOT EXECUTED.** Partner, actual version, account receipt and session times are unconfirmed. This packet is for review/preparation, not permission to run the current shared service.
 
 ## Source and scope changes
 
@@ -50,8 +50,8 @@ UI steps use the deployed product. Explicit API steps are supporting requests by
 ### DQ-UAT-04 — per-queue party boundaries and CLOSED rejection
 
 - Read each queue's actual maxPartySize. Confirm lower/upper valid values (1 and limit), then supporting API rejects 0, limit+1 and non-integers with 400 INVALID_PARTY_SIZE. UI and API ranges agree; no ticket is created on rejection.
-- In the agreed window H1 closes Q_MAIN using the product control and records the action/time. A valid new Join is 409 QUEUE_CLOSED, while existing owned WAITING/CALLED tickets remain serviceable. Invalid party size is still validated under the documented rule order; do not use invalid input to expect QUEUE_CLOSED.
-- Restore the agreed original OPEN state through the product before further joins and verify no rejected request consumed a ticket number. No direct SQL, reseed or status change is performed by publishing this case.
+- **Only in the jointly agreed quiet window**, H1 closes the recorded Q_MAIN using the product control and records the operator, original OPEN state and action/time. A valid new Join is 409 QUEUE_CLOSED, while existing owned WAITING/CALLED tickets remain serviceable. Invalid party size is still validated under the documented rule order; do not use invalid input to expect QUEUE_CLOSED.
+- **Reopen Q_MAIN through the product and confirm/record OPEN before starting any other case**, not merely before further joins. Verify no rejected request consumed a ticket number. If reopening/verification fails, stop the other mutating cases, record the actual state and mark them BLOCKED pending operator resolution. No direct SQL, reseed or status change is performed by publishing this case.
 
 ### DQ-UAT-05 — role and assignment enforcement
 
@@ -90,12 +90,14 @@ UI steps use the deployed product. Explicit API steps are supporting requests by
 
 ### DQ-UAT-11 — capacity, Seat and Release (F-05 AC-40..45)
 
+- Required fixture gate: the reviewed/merged #136 procedure has actually been run by the separately authorized operator on the target production database, and T1/T2 with expected capacities/occupancy have been verified. Otherwise this case is BLOCKED; do not substitute local seed evidence.
 - With a known CALLED party of 5, the UI offers fitting AVAILABLE tables. Supporting API Seat to the available 4-seat T1 rejects with 409 INSUFFICIENT_CAPACITY; occupied target gives 409 TABLE_OCCUPIED with no mutation. Use only owned occupancy fixtures for this test.
 - Seat at the fitting free table: same ticket becomes COMPLETED and the chosen table OCCUPIED by that ticket. Owner/event history retains the terminal result; legacy table-less Complete still works for its separate owned fixture.
 - Release only the table occupied by this attempt's entry: AVAILABLE; repeated Release is idempotent. Prior historical ticket/table link is retained. Do not release another group's table to arrange this case.
 
 ### DQ-UAT-12 — multiple queues and idempotent open/close (F-06 AC-46..51)
 
+- Required fixture gate: the reviewed/merged #136 procedure has actually been run by the separately authorized operator on the target production database, and Bar counter/its Host assignment have been verified. Otherwise this case is BLOCKED.
 - Verify two actual queues, their names/limits and separate H1/H3 assignments; H2 remains unassigned. Customer can hold one active ticket per queue; queue numbers/states do not affect the other queue.
 - Wrong-queue Host reads/mutations reject 403. Repeat a valid same-status open/close request: 200, no reset. Reuse 04C's real closed-Join/service-existing/read-back/restoration evidence when it belongs to this same release/attempt; do not fabricate a second run.
 
@@ -128,3 +130,4 @@ Use only legitimate actions on owned fixtures; no deletion, counter reset, mass-
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-04 | Proposed reuse/change map for eight reviewed Lab 6 cases plus seven Final cases; all NOT EXECUTED |
+| v0.2 | 2026-12-04 | PR #147 review: explicit quiet-window/restore-before-other-cases rule and required real demo-preparation gates for 11/12; all outcomes remain NOT EXECUTED |

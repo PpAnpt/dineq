@@ -1,0 +1,91 @@
+Command: playwright test --reporter=list,json (npm run test:e2e)
+Working directory: client
+Commit: f0ddaa38cf9015597183efc6692c4a9f3744a5e3
+Date: 2026-12-03T04:56:33.560Z
+Node: v24.14.0
+
+
+Running 22 tests using 1 worker
+
+(node:46964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\final-history.spec.js:33:1 › E2E-16 / F-07b AC-58: assigned Host opens queue history, filters, sees empty and error states, clears; others are refused (4.4s)
+  ok  2 [chromium] › e2e\final-history.spec.js:91:1 › E2E-17 / F-07b AC-59: owner and assigned Host open the event history disclosure with loading, empty and error states (2.3s)
+  x   3 [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Customer keyboard sign-in moves focus to the page heading with a visible indicator (7.5s)
+(node:34196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Host keyboard sign-in moves focus to the page heading with a visible indicator (7.7s)
+(node:24128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [chromium] › e2e\final-login-focus.spec.js:39:1 › E2E-20 / AC-74 K-01: a plain page load without signing in leaves focus alone (624ms)
+  ok  6 [chromium] › e2e\final-summary.spec.js:37:1 › E2E-18 / F-08 TEST-64 / AC-64: Host navigates by keyboard, reads six totals, applies/clears dates and sees server range errors (2.1s)
+  ok  7 [chromium] › e2e\final-summary.spec.js:79:1 › E2E-19 / F-08 TEST-64 / AC-64: zero/loading/error states and real unassigned-Host/Customer access rejection (1.5s)
+  ok  8 [chromium] › e2e\sprint-1.spec.js:43:1 › E2E-1 / DEMO-01: join, Host Call Next + Complete, customer sees persisted COMPLETED (1.6s)
+  ok  9 [chromium] › e2e\sprint-1.spec.js:74:1 › E2E-2 / DEMO-02 + DEMO-03: duplicate active join and invalid party size are rejected (922ms)
+  ok 10 [chromium] › e2e\sprint-1.spec.js:103:1 › E2E-3 / DEMO-04: a Customer cannot use the Host page or call-next API (433ms)
+  ok 11 [chromium] › e2e\sprint-1.spec.js:120:1 › E2E-4 / DEMO-05: after logout the old session cookie is rejected (567ms)
+  ok 12 [chromium] › e2e\sprint-1.spec.js:143:1 › E2E-5 / LAB5-C06: login page shows the Lab 5 release label (249ms)
+  ok 13 [chromium] › e2e\sprint-1.spec.js:148:1 › E2E-6 / LAB5: evidence helper sees the Customer 403 on the Host page without a Host API request (409ms)
+  ok 14 [chromium] › e2e\sprint-2-cancel.spec.js:31:1 › E2E-7 / F-04 AC-28 AC-33: cancel needs a confirmation, shows CANCELLED, and a new join gets a new ticket number (1.2s)
+  ok 15 [chromium] › e2e\sprint-2-cross-feature.spec.js:60:1 › E2E-12 / AC-28 AC-33 AC-15 AC-16: cancel and rejoin preserve FIFO behind another owner and the CALLED guard (2.1s)
+  ok 16 [chromium] › e2e\sprint-2-cross-feature.spec.js:89:1 › E2E-13 / AC-49 AC-15 AC-17: CLOSED queue rejects new Join without a number gap but drains both existing tickets (2.2s)
+  ok 17 [chromium] › e2e\sprint-2-cross-feature.spec.js:121:1 › E2E-14 / AC-48 AC-50 AC-38: Host A cannot read or mutate queue B while its assigned Host can serve it (2.0s)
+  ok 18 [chromium] › e2e\sprint-2-cross-feature.spec.js:153:1 › E2E-15 / AC-36 AC-40 AC-42 AC-43: No-show, rejoin, FIFO Seat at a fitting table, Release and owner read-back (2.3s)
+  ok 19 [chromium] › e2e\sprint-2-history.spec.js:32:1 › E2E-9 / F-07a AC-57: filter My queue by status and date range, clear it, empty state and error (1.3s)
+  ok 20 [chromium] › e2e\sprint-2-queues.spec.js:24:1 › E2E-8 / F-06 AC-46 AC-47 AC-49: Host closes the queue, Customer cannot join, Host reopens, Customer joins (1.3s)
+  ok 21 [chromium] › e2e\sprint-2-seating.spec.js:25:1 › E2E-10 / F-05 AC-36 AC-37 AC-38: keyboard No-show confirmation, owner refresh and rejoin retain old history (1.6s)
+  ok 22 [chromium] › e2e\sprint-2-seating.spec.js:54:1 › E2E-11 / F-05 AC-40 AC-42 AC-43: fit-only table choice, Seat, Release and retained owner completion (2.2s)
+
+
+  1) [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Customer keyboard sign-in moves focus to the page heading with a visible indicator 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "H1"
+    Received: "BODY"
+
+    Call Log:
+    - Timeout 7000ms exceeded while waiting on the predicate
+
+      30 |     await keyboardSignIn(page, email);
+      31 |     await expect(page.locator('h1').first()).toHaveText(heading);
+    > 32 |     await expect.poll(async () => (await focused(page)).tag).toBe('H1');
+         |                                                              ^
+      33 |     const state = await focused(page);
+      34 |     expect(state.text).toBe(heading);
+      35 |     expect(state.visible).toBe(true);
+        at C:\Users\Anapat\Downloads\dineq-skeleton\dineq-wt-focus\client\e2e\final-login-focus.spec.js:32:62
+
+    Error Context: ..\.local\e2e-results\final-login-focus-E2E-20-A-934ea-ng-with-a-visible-indicator-chromium\error-context.md
+
+    Error Context: ..\.local\e2e-results\final-login-focus-E2E-20-A-934ea-ng-with-a-visible-indicator-chromium\error-context.md
+
+  2) [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Host keyboard sign-in moves focus to the page heading with a visible indicator 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "H1"
+    Received: "BODY"
+
+    Call Log:
+    - Timeout 7000ms exceeded while waiting on the predicate
+
+      30 |     await keyboardSignIn(page, email);
+      31 |     await expect(page.locator('h1').first()).toHaveText(heading);
+    > 32 |     await expect.poll(async () => (await focused(page)).tag).toBe('H1');
+         |                                                              ^
+      33 |     const state = await focused(page);
+      34 |     expect(state.text).toBe(heading);
+      35 |     expect(state.visible).toBe(true);
+        at C:\Users\Anapat\Downloads\dineq-skeleton\dineq-wt-focus\client\e2e\final-login-focus.spec.js:32:62
+
+    Error Context: ..\.local\e2e-results\final-login-focus-E2E-20-A-b77d2-ng-with-a-visible-indicator-chromium\error-context.md
+
+    Error Context: ..\.local\e2e-results\final-login-focus-E2E-20-A-b77d2-ng-with-a-visible-indicator-chromium\error-context.md
+
+  2 failed
+    [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Customer keyboard sign-in moves focus to the page heading with a visible indicator 
+    [chromium] › e2e\final-login-focus.spec.js:29:3 › E2E-20 / AC-74 K-01: Host keyboard sign-in moves focus to the page heading with a visible indicator 
+  20 passed (57.6s)
+
+Exit code: 1

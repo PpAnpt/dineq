@@ -1,6 +1,6 @@
 # Final evidence register — drafting index
 
-Status: v0.1, 3 December 2026. Part of #139. This indexes real candidate evidence and explicitly missing final evidence; it does not certify the final product. Pair with the [report outline](report-outline.md) and [final matrix scaffold](final-verification-matrix.md).
+Status: v0.2, 4 December 2026. Part of #139. This indexes real candidate evidence and explicitly missing final evidence; it does not certify the final product. Pair with the [report outline](report-outline.md) and [final matrix scaffold](final-verification-matrix.md).
 
 ## Existing evidence candidates
 
@@ -12,7 +12,7 @@ Status: v0.1, 3 December 2026. Part of #139. This indexes real candidate evidenc
 | H-04 | F-07b/F-08 implementation and substantive reviews | [#141](https://github.com/PpAnpt/dineq/pull/141), [#142](https://github.com/PpAnpt/dineq/pull/142); merged into sprint-3-staging, not proof of Final deployment |
 | H-05 | Production Host deep-link defect and fix | [#144](https://github.com/PpAnpt/dineq/pull/144), [RED](../evidence/spa-fallback-red.txt), [GREEN](../evidence/spa-fallback-green.txt); production-mode Express/built-SPA checks, not Cloud Run traffic |
 | H-06 | UI image/state candidates from #143 | [screen-state matrix](ac75-screen-state-matrix.md), [visual direction](ui-direction.md); distinguish real seeded success from held/faked loading/errors; AC-75 not certified by this index |
-| W-01 | Pending integration of K-01 focus/outline fix | [#145](https://github.com/PpAnpt/dineq/pull/145); keep reported manual runs, automated runs and metadata gaps separate; inspect the final merged checklist before exporting it |
+| W-01 | K-01 focus/outline fix integrated through #145 at `9f82fd14af183f83f93ca6ab237b972fa757c5b8`; complete manual AC-74 gate still open | [#145](https://github.com/PpAnpt/dineq/pull/145), [merged checklist v0.7](../sprints/sprint-3/ac74-keyboard-checklist.md); preserve the distinct reported runs, automated results and remaining manual metadata gaps before PDF export |
 | M-01 | New Customer K-01 observation, Siwarak Chatvichai; 3 Dec 2026 13:15:16 Asia/Bangkok; Chromium 158.0.8127.18; local production source `73e2fce134cb83ee4836a865809bf5b6e968b87d` | [record](../evidence/ac74-customer-user-2026-12-03.json), [image](../evidence/ac74-customer-user-2026-12-03.png). Credentials prefilled; user submitted with keyboard and confirmed the brown heading outline. Covers that observation only, not manual credential entry, Host or all AC-74 rows. Source belongs to #145, not yet the final release |
 
 H/W/M IDs are registry IDs, not proof that a final gate has passed. Do not replace earlier source headers or screenshot dates with a later integration SHA.
@@ -53,3 +53,4 @@ Final replacement is a new source-qualified record, never editing a historical r
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-03 | Index actual historical/process candidates, two real test excerpts, assisted human K-01 observation and unexecuted final gates |
+| v0.2 | 2026-12-04 | Record actual #145 integration and link its qualified checklist; retain original evidence source identities and all final INCOMPLETE gates |

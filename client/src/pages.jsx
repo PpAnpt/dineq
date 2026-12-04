@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 import { ErrorMessage, EventHistory, ResourceState, Ticket, useResource } from './components.jsx';
 
+export const FOCUS_HEADING_KEY = 'dineq.focusHeading';
+
 export function LoginPage({ signedIn, initialError }) {
   const [error, setError] = useState(initialError);
   const [pending, setPending] = useState(false);
@@ -22,6 +24,8 @@ export function LoginPage({ signedIn, initialError }) {
         const assigned = queues.find(queue => queue.isAssigned);
         if (assigned) destination = `/host/queues/${assigned.id}`;
       }
+      // AC-74 / K-01: the next page is a full load, so ask it to put focus on its heading.
+      try { window.sessionStorage.setItem(FOCUS_HEADING_KEY, '1'); } catch { /* optional hint */ }
       window.location.assign(destination);
     } catch (failure) {
       setError(failure);

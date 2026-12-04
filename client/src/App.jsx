@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { ErrorMessage } from './components.jsx';
-import { LoginPage, QueuesPage, MyQueuePage, HostPage, HostHistoryPage, HostSummaryPage } from './pages.jsx';
+import { LoginPage, QueuesPage, MyQueuePage, HostPage, HostHistoryPage, HostSummaryPage,
+  FOCUS_HEADING_KEY } from './pages.jsx';
 
 // Fixed screens need no routing dependency. Links use normal browser
 // navigation; Vite's SPA fallback supports direct URLs, reload and Back/Forward.
@@ -19,6 +20,18 @@ export default function App() {
     });
     return () => controller.abort();
   }, []);
+
+  // AC-74 / K-01: after sign-in the full page load starts with focus on <body>; move it to the heading once.
+  useEffect(() => {
+    if (session.loading) return;
+    let requested = false;
+    try {
+      requested = window.sessionStorage.getItem(FOCUS_HEADING_KEY) === '1';
+      window.sessionStorage.removeItem(FOCUS_HEADING_KEY);
+    } catch { /* storage unavailable */ }
+    const heading = requested && document.querySelector('main h1');
+    if (heading) { heading.tabIndex = -1; heading.focus(); }
+  }, [session.loading]);
 
   async function logout() {
     setLoggingOut(true);

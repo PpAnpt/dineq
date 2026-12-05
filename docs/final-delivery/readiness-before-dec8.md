@@ -45,4 +45,4 @@ Record the actual blocker and tell the students before the next dependent activi
 
 ## Work boundaries
 
-Eight issues stay unchanged. PpAnpt owns #135/#136; BBINGOAL owns preparation under #138/#139. #137 is unclaimed until a student explicitly starts it. No extra feature work or UI redesign is added here. Scheduling a partner requires the students to actually contact them; creating this file is not notification.
+Eight issues stay unchanged. PpAnpt owns #135/#136; BBINGOAL owns preparation under #138/#139. #137 is claimed by BBINGOAL (see #149); preliminary checks are in progress and must be repeated on the assembled candidate. No extra feature work or UI redesign is added here. Scheduling a partner requires the students to actually contact them; creating this file is not notification.

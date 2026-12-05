@@ -58,6 +58,6 @@ jobs:
       - name: Browser journeys
         run: npm run test:e2e
       - name: Browser journeys against production build
-        run: npm exec --workspace=client -- playwright test --config=playwright.production.config.js
+        run: npm run test:e2e:production
       - name: Verify production image builds (no push)
         run: docker build -t dineq-lab5:ci .

@@ -26,7 +26,7 @@ npm run test:record -- final06-preflight-api-corrected-20261204
 npm run build:client
 node --test server/checks/production.test.js server/checks/deploy-workflow.test.js client/tests/live-evidence-lib.test.js
 # Production build, same existing browser cases, no Vite server:
-npm exec --workspace=client -- playwright test --config=playwright.production.config.js
+npm run test:e2e:production
 ```
 
 For production browser output use the JSON reporter plus full console log and exact config/source SHA. The standard E2E evidence wrapper currently invokes the default config; do not call that wrapper and label it production.
@@ -49,3 +49,16 @@ Sources 940486f, 789df7b and 1236abf have identical application/test-case code: 
 CI now runs these same existing journeys twice in sequence: default Vite and production Express after building. No assertions, test cases, retry policy or business behavior changed. Preliminary evidence is not final regression on the eventual assembled/released source. Preserve unsuccessful attempts and environment corrections. Do not set final-verification-matrix PASS from this preliminary run. Refresh regression after #135/#136 or subsequent feature changes; actual release/deploy, persistence, independent UAT/decision, reproduction on the eventual final source and cloud measurements (if required) remain separate gates.
 
 The fixture-only UI checks require a running built UI on localhost:5173 (their fixed origin); they do not start it. Start a separately scoped server before `npm run test:review --workspace=client`. These three checks are distinct from the 24 Node checks used by CI.
+
+## Mandatory final-candidate gate (PR #149 review)
+
+**These preliminary runs, including the native clone at 282e667, cannot be used as Final verification or to close #137.** After #135/#136 and required fixes are integrated, record fresh results from the exact assembled candidate: full API/DB suite, build/Node checks, production-browser journeys, native clean reproduction, AC-73 and required configuration/secrets checks. Retain failed attempts. The Final matrix stays INCOMPLETE until actual candidate evidence supports each row; later changes require the affected checks again.
+
+`npm run test:e2e:production` is the named production entry point at both repository root and client workspace; build first. It runs the unchanged journeys, without automatically writing evidence files. The default `test:e2e:record` wrapper still runs Vite and must not be labelled production. For the final run, save a full console log with command, full source SHA, ISO time, Node/environment and exit status, and set `PLAYWRIGHT_JSON_OUTPUT_NAME` to a **new** evidence path while passing `--reporter=list,json` to the production command. Inspect both artifacts; do not infer a PASS just because a file exists. The production application identity and independent UAT remain separate #138 gates.
+
+## Revision history
+
+| Version | Date | Change |
+| --- | --- | --- |
+| v0.1 | 2026-12-04 | Preliminary isolated local runs, retained environment failures, production config/CI and native clean-clone follow-up |
+| v0.2 | 2026-12-05 | Address #149 review: explicit final-candidate rerun gate and named production command; no new Final PASS |

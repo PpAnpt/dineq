@@ -8,7 +8,8 @@
     "build": "vite build",
     "test:review": "node --test tests/review-ui.test.js",
     "test:e2e": "playwright test",
-    "test:e2e:record": "node scripts/record-e2e-run.js"
+    "test:e2e:record": "node scripts/record-e2e-run.js",
+    "test:e2e:production": "playwright test --config=playwright.production.config.js"
   },
   "dependencies": {
     "react": "^19.3.1",

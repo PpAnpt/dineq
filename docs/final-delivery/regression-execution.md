@@ -2,6 +2,10 @@
 
 Version 0.1, 4 Dec 2026. Owner: BBINGOAL. Preliminary local verification only: #135/#136 remain open; the assembled final candidate and independent/deployed checks are not complete.
 
+## Integrated-candidate follow-up (5 Dec)
+
+#135 closed with disclosed limitations and #150 merged at a854d9e. The [candidate verification report](candidate-verification.md) records assembled-source regression, a retained failed dependency audit, compatible 7.1.2 correction and reruns on 9c6a89d. Earlier preliminary runs below remain historical and are not substituted for this candidate. Peer integration/CI, release operations and independent/manual gates remain distinct.
+
 ## Scope and safety
 
 - Baseline source: sprint-3-staging 940486f517217921db20d9463c3c7f1b5b24123b after #147. Record exact source in each output; do not present this as the future Final main/revision.
@@ -62,3 +66,4 @@ The fixture-only UI checks require a running built UI on localhost:5173 (their f
 | --- | --- | --- |
 | v0.1 | 2026-12-04 | Preliminary isolated local runs, retained environment failures, production config/CI and native clean-clone follow-up |
 | v0.2 | 2026-12-05 | Address #149 review: explicit final-candidate rerun gate and named production command; no new Final PASS |
+| v0.3 | 2026-12-05 | Link integrated candidate correction/regression with retained failed attempts; no deployed or independent acceptance promotion |

@@ -2,6 +2,8 @@
 
 Status: v0.1, 3 December 2026, part of #139. **INCOMPLETE means final-release verification is not yet recorded; it does not mean the corresponding feature is absent.** Preserve source-qualified prior results in [the evidence register](evidence-register.md) and [historical traceability](../traceability.md). No final release/tag has been selected by this drafting task.
 
+The [integrated candidate report](candidate-verification.md) now records source-qualified local automated checks and their retained failures. It does not fill pending main/revision/independent/manual identity fields or make every final row PASS.
+
 This carries all 16 FR, 12 BR and 7 NFR from the approved [scope inventory](scope-and-contract-audit.md). It does not amend requirements or AC. Before submission, replace each pending actual-verification field with the exact final file/test name or measurement and recorded source, and expand the relevant reviewed AC/STS mapping. Every PASS needs a real final-version record.
 
 | Requirement | Feature / responsibility | Reviewed target to verify | Actual final verification | Final result | Final identity |

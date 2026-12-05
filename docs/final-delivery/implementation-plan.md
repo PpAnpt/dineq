@@ -82,5 +82,4 @@ Source documents supplied by the student: `project_final_delivery_v1.md` and `pr
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-02 | Student-approved eight-issue plan, rotating ownership, separate integration/review workflow and bundled video checklist |
-
 | v0.2 | 2026-12-04 | Add student-requested pre-8-Dec readiness schedule; retain original target history, eight issues, peer review and independent/release gates |

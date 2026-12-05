@@ -1,0 +1,21 @@
+Command: npm run test:review --workspace=client
+Commit: 789df7b63bff2bf719e1cb12d7631c68a1850b6d
+Date: 2026-12-04T12:07:39.4512588Z
+Environment: Express production UI on localhost:5173; test API responses are mocked; not backend/independent UAT evidence.
+Initial attempt before this server started: 0 passed / 3 failed with ERR_CONNECTION_REFUSED; no assertion changed.
+
+> @dineq/client@0.1.0 test:review
+> node --test tests/review-ui.test.js
+
+✔ Host refreshes stale list after 409 UNRESOLVED_CALLED, preserving the server error (1279.0059ms)
+✔ Host refreshes stale list after 409 INVALID_TRANSITION, preserving the server error (634.5055ms)
+✔ Customer sees why CLOSED queue cannot be joined (371.7942ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3138.0652
+Exit code: 0

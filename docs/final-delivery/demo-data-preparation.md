@@ -1,6 +1,6 @@
 # DineQ Final — insert-only demo data preparation (FINAL-05 / #136)
 
-Status: **v0.3 (2026-12-03), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
+Status: **v0.4 (2026-12-05), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
 
 ## 1. Decision being proposed
 
@@ -45,7 +45,7 @@ Rows that already exist and **match** are reported as "present" and skipped; the
 
 ## 5. Verification (read-only, runs after `--apply` and on demand)
 
-Reports PASS/FAIL per check: Bar counter present and OPEN; host3 is an active HOST assigned only to Bar counter; T1 (4) and T2 (10) present on the main queue and AVAILABLE; and the **before/after counts** of users, queues, tickets and events unchanged except for the rows this procedure is expected to add.
+Reports PASS/FAIL per check: Bar counter present and OPEN; host3 is an active HOST assigned only to Bar counter; and T1 (4 seats) and T2 (10 seats) present on the main queue with the expected capacity. It checks existence and capacity only. It does **not** assert that a table is AVAILABLE, because a table may legitimately be occupied during the demonstration, and it does not compare before/after row counts: that is covered by TEST-DEMO-04 (unchanged main queue, users and tickets) on the local TEST database. Before a production `--apply`, read the dry-run plan and record the counts manually if they are needed as evidence.
 
 ## 6. Failure handling
 
@@ -120,3 +120,4 @@ Findings:
 | v0.1 | 2026-12-03 | Draft the insert-only procedure, conflict-stop conditions, verification and test design for FINAL-05; no production action |
 | v0.2 | 2026-12-03 | Record the implementation and local RED/GREEN results; production run still unauthorized |
 | v0.3 | 2026-12-03 | Record the clean-clone setup check, findings and what could not be verified (Docker) |
+| v0.4 | 2026-12-05 | Align section 5 with `verifyDemoPrep`: it checks existence and capacity, not AVAILABLE status or before/after counts (found in BBINGOAL's pre-PR review) |

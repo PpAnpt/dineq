@@ -1,0 +1,4 @@
+Baseline source: a854d9efef236a145855fa1e63aa0e5ec1ee00fb
+Command: npm audit --omit=dev --json
+Date: 2026-12-05T05:43:02.4058044Z
+Exit code: 1. Registry reports cross-spawn@7.0.6 (via argon2 -> cross-env), critical advisory on Windows batch spawning. This is an audit finding, not evidence of exploitation or a Linux Cloud Run exploit. Preserve baseline and update only the compatible 7.x transitive package before rerunning verification.

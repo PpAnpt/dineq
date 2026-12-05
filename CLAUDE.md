@@ -4,14 +4,14 @@ Reply to the user in **Thai**. Code, identifiers, commit messages and docs stay 
 
 ## Project
 CPE334 group project, Theme 9 "Queue and Service Management" (restaurant walk-in queue, name DineQ). Pair of two students.
-**Current target (28-29 Nov 2026): Project Deliverable 2 (Sprint 2 complete + Sprint 3 progress) and Lab 7 (one bounded change to Sprint 1 behavior), both due 29 Nov 23:59, on the deployed Lab 5/6 release (`main`)**. AI assists; the two students own correctness and must be able to explain everything.
+**Current target (2–13 Dec 2026): Final Project Delivery, due 13 Dec 2026 at 23:59 Asia/Bangkok.** Complete all approved Sprint 1–3 scope on an integrated, verified and independently accepted final deployed release. The student approved eight issues FINAL-01..08 with rotating ownership; see docs/final-delivery/implementation-plan.md and scope-and-contract-audit.md.
 Sprint 1 = F-01 Auth & roles, F-02 Customer joins queue, F-03 Host FIFO call-next + complete.
-Deliverable 2 scope (allocation in `docs/sprints/plan.md`): Sprint 2 = F-04 Customer cancel, F-05 Host no-show and table assignment, F-06 multiple queues and open/close; Sprint 3 = contracts for F-07, F-08, F-09 plus at least one implemented and tested workflow/rule (F-09a HTTP 413 PAYLOAD_TOO_LARGE; F-07a customer history filter). Lab 7 scope: exactly one change request to an already implemented Sprint 1 rule, defined in `docs/labs/lab-07/change-request.md` (per-queue party-size limit, replacing the fixed 1-8 of BR-09); the instructor's announcement says Lab 7 needs no instructor/TA approval, but the change must not be trivial. Earlier Lab 5/6 scope (Docker, CI, GCP delivery, UAT) is complete and its records are preserved. GCP setup/deployment, billing and IAM still require explicit user authorization; deployment happens only through the reviewed `sprint-2-staging` to `main` release PR and the existing pipeline. Features outside the Sprint 2/3 allocation above remain out of scope.
+Final remaining scope: F-07b Host history/ticket events (AC-58/59), F-08 summary reports (AC-60..64), bounded UI refresh, final keyboard/UX/performance/regression checks (AC-73..76), safe demo preparation, independent UAT/retests and a self-contained PDF plus required video. Earlier releases/lab evidence remain immutable history and do not automatically establish final PASS. GCP/production data, billing/IAM, tagging and release merges still require explicit authorization. Do not add business features outside the reviewed contracts or call unfinished required features technical debt.
 
 ## Source of truth (read before coding)
 - `docs/srs.md`, `docs/features.md`, `docs/traceability.md`, `docs/system-sds.md`, `docs/sprints/plan.md`
 - `docs/sprints/sprint-1/F-01-auth.md`, `F-02-join-queue.md`, `F-03-host-queue.md`, `test-spec.md`
-- `docs/sprints/sprint-2/*.md`, `docs/sprints/sprint-3/*.md` (feature contracts and STS) and `docs/labs/lab-07/*.md` (change request, impact analysis, metrics, readiness) once they exist
+- `docs/sprints/sprint-2/*.md`, `docs/sprints/sprint-3/*.md`, `docs/final-delivery/*.md`; earlier `docs/labs/lab-07/*.md` remain historical sources where applicable
 - `docs/reference/*.md` — course rules (read-only)
 Implement only what a contract says. If a contract is wrong or silent on something you need: **stop, propose the doc change, wait for my OK, commit the doc change first** (with a Revision History row), then implement. Never silently change specs or rewrite history.
 
@@ -31,7 +31,7 @@ database/{migrations/*.sql,migrate.js,seed/}     client/     docs/     docs/evid
 
 ## Git rules (course workflow — evidence depends on it)
 - Never commit or push to `main`. Never force-push. Never rewrite pushed history. Don't change git identity/config.
-- For Deliverable 2 and Lab 7 branch from `sprint-2-staging` (created from `main`); `sprint-1-staging`, `staging` and `lab6-staging` are preserved. The release is a reviewed PR `sprint-2-staging` to `main`; merging it deploys. Branch names: `feature/f-0X-name`, `docs/...`, `chore/...`. Small conventional commits (`feat(F-02): ...`, `test(F-02): ...`, `docs: ...`). You may push your feature branch; I open the PR and my teammate reviews. **You never approve or merge PRs.**
+- For Final Delivery, branch from `sprint-3-staging`; FINAL-01 bootstraps it from deployed `main` plus the reviewed Sprint 2 test/document history through its own PR. Preserve `sprint-1-staging`, `staging`, `lab6-staging` and `sprint-2-staging`. Each issue uses a separate feature/fix/docs branch and worktree, small conventional commits, a PR to `sprint-3-staging` and the other student as reviewer. No fixed ownership: claim an issue before editing shared files. The user authorized pushing these bounded branches, opening PRs and requesting review; never push to main, force-push or rewrite published history. Never approve or merge PRs yourself. The separately authorized release PR `sprint-3-staging` -> `main` deploys.
 - Spec/contract/test-design commits come **before** the implementation they describe. For Lab 7 the teammate-reviewed contract PR must be merged before the RED test branch exists; for each Sprint 2 feature the merged contract precedes its feature branch.
 
 ## TDD and test integrity
@@ -57,3 +57,5 @@ database/{migrations/*.sql,migrate.js,seed/}     client/     docs/     docs/evid
 | v0.4 | 2026-11-17 | Set Lab 5 infrastructure scope and staging baseline; retain explicit cloud authorization and Sprint 1 business contracts |
 
 | v0.5 | 2026-11-28 | Set Deliverable 2 and Lab 7 as the current target on the deployed `main`; branch from `sprint-2-staging`; record the Lab 7 no-approval announcement; keep Lab 5/6 history and the contract-first and TDD rules |
+
+| v0.6 | 2026-12-02 | Set the approved eight-issue Final target, rotating ownership, sprint-3-staging integration and remaining contract/QA/submission scope; keep release/cloud permissions and historical evidence boundaries |

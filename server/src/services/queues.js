@@ -27,7 +27,7 @@ const ISO_WITH_ZONE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(
 
 // F-07a (docs/sprints/sprint-3/F-07-history.md section 1): optional status, from, to. Anything
 // unexpected is a 400 VALIDATION_ERROR before any query; unknown parameters are ignored.
-function parseInstant(value, name) {
+export function parseInstant(value, name) {
   const bad = () => httpError(400, 'VALIDATION_ERROR', `${name} must be an ISO 8601 timestamp with a timezone`);
   if (typeof value !== 'string') throw bad();
   const m = ISO_WITH_ZONE.exec(value);

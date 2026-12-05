@@ -239,6 +239,18 @@ C.6.2 catalog additions: **409 TABLE_OCCUPIED** for an occupied target and **409
 
 AC-36..45 / TEST-36..45 have 68 passing local cases within the recorded 257-test suite; UI journeys 10/11 pass within the 10-test browser suite at `1a3d66dfa57e47df1999c215f24e26ef1577419f`. Implemented migrations 001..005 are integrated. Peer review, staging merge, final cross-feature release and deployment verification are not certified by these local results.
 
+## C.10 Final read APIs — contracts and local implementation (2026-12-03)
+
+The reviewed FINAL-01 contracts define these read APIs. F-07b is integrated through #141; F-08 is locally implemented/verified on FINAL-03 with review/integration/deployment pending. F-07a and earlier Sprint 1/2 behavior/results are unchanged. Normative details, STS and source-qualified execution records are in [F-07 v0.6](sprints/sprint-3/F-07-history.md) and [F-08 v0.4](sprints/sprint-3/F-08-reporting.md).
+
+| API | Permission and order | Success / behavior | Status |
+| --- | --- | --- | --- |
+| GET /api/queues/:queueId/history?status&from&to | Session -> HOST role -> UUID -> queue 404 -> active assignment 403 -> query validation | Existing eight-key Ticket array; same strict F-07a filters/order; OPEN/CLOSED readable; no personal identity | Local PASS, AC-58; F-07 section 6; integrated #141, deploy pending |
+| GET /api/entries/:entryId/events | Session -> allowed CUSTOMER/HOST -> UUID -> entry 404 -> owner/active assignment 403 | Only eventType/fromStatus/toStatus/occurredAt; occurred_at/id ascending; [] when no events; no actor identity | Local PASS, AC-59; F-07 section 6; integrated #141, deploy pending |
+| GET /api/queues/:queueId/summary?from&to | Session -> HOST role -> UUID -> queue 404 -> active assignment 403 -> query validation | queueId/from/to/totals; six integer counts on half-open created_at interval; no-data zeros; no Customer identity | Local PASS, AC-60..64; F-08 section 4; review/integration/deploy pending |
+
+All three are read-only and add no state transition or migration. Assignment/owner identity comes only from the verified session/resource. A UI link or hidden button never establishes access protection. The [Final scope audit](final-delivery/scope-and-contract-audit.md) distinguishes current behavior from final requirements; API/UI records are linked above; final manual/performance/independent-acceptance and deployed-release checks remain separate.
+
 ## Revision History
 
 | Version | Date | Change |
@@ -251,3 +263,5 @@ AC-36..45 / TEST-36..45 have 68 passing local cases within the recorded 257-test
 | v0.5 | 2026-11-28 | Add C.8 collecting the Sprint 2-3 planned additions (statuses, queue name, new endpoints, 413 error) without editing existing C.2-C.6 rows|
 | v0.6-f05 | 2026-11-28 | Consolidate implemented F-05 table/API/security/error details into C.2/C.4/C.6/C.9 and record real API/UI verification; retain legacy Complete and release/manual-audit limits |
 | v0.6 | 2026-11-28 | Lab 7 change request v0.2: note that data migration `006` raises the existing main queue limit from 8 to 10 (no schema change) |
+| v0.7-final | 2026-12-02 | FINAL-01: propose C.10 remaining read-API/check-order summary linked to F-07 v0.5 and F-08 v0.2; no implementation or PASS status change |
+| v0.8-final | 2026-12-03 | Consolidate implemented read API status in C.10: reviewed/integrated F-07b and locally verified F-08 with exact linked records; no new schema/business contract or deployed claim |

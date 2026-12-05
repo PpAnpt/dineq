@@ -1,0 +1,74 @@
+{
+  "source": "a854d9efef236a145855fa1e63aa0e5ec1ee00fb",
+  "recordedAt": "2026-12-05T05:41:03.446Z",
+  "environment": "Local Docker Compose, newly provisioned dedicated PostgreSQL volume; not Cloud Run/UAT",
+  "origin": "http://localhost:35514",
+  "imageId": "sha256:5c771b917c29386d31de4e08761901fd52b4dd8afc53a6ae43d09efb2106895e",
+  "restartedAt": "2026-12-05T05:41:02.064Z",
+  "operation": "docker compose --project-name dineq-final06-candidate-20261205 restart app",
+  "before": {
+    "ticket": {
+      "id": "7228cecf-ee1e-4162-a788-113196d962c5",
+      "queueId": "22222222-2222-4222-8222-222222222222",
+      "ticketNo": 1,
+      "partySize": 4,
+      "status": "COMPLETED",
+      "createdAt": "2026-12-05T05:41:01.790Z",
+      "calledAt": "2026-12-05T05:41:01.812Z",
+      "completedAt": "2026-12-05T05:41:01.821Z"
+    },
+    "events": [
+      {
+        "eventType": "JOINED",
+        "fromStatus": null,
+        "toStatus": "WAITING",
+        "occurredAt": "2026-12-05T05:41:01.790Z"
+      },
+      {
+        "eventType": "CALLED",
+        "fromStatus": "WAITING",
+        "toStatus": "CALLED",
+        "occurredAt": "2026-12-05T05:41:01.812Z"
+      },
+      {
+        "eventType": "COMPLETED",
+        "fromStatus": "CALLED",
+        "toStatus": "COMPLETED",
+        "occurredAt": "2026-12-05T05:41:01.821Z"
+      }
+    ]
+  },
+  "after": {
+    "ticket": {
+      "id": "7228cecf-ee1e-4162-a788-113196d962c5",
+      "queueId": "22222222-2222-4222-8222-222222222222",
+      "ticketNo": 1,
+      "partySize": 4,
+      "status": "COMPLETED",
+      "createdAt": "2026-12-05T05:41:01.790Z",
+      "calledAt": "2026-12-05T05:41:01.812Z",
+      "completedAt": "2026-12-05T05:41:01.821Z"
+    },
+    "events": [
+      {
+        "eventType": "JOINED",
+        "fromStatus": null,
+        "toStatus": "WAITING",
+        "occurredAt": "2026-12-05T05:41:01.790Z"
+      },
+      {
+        "eventType": "CALLED",
+        "fromStatus": "WAITING",
+        "toStatus": "CALLED",
+        "occurredAt": "2026-12-05T05:41:01.812Z"
+      },
+      {
+        "eventType": "COMPLETED",
+        "fromStatus": "CALLED",
+        "toStatus": "COMPLETED",
+        "occurredAt": "2026-12-05T05:41:01.821Z"
+      }
+    ]
+  },
+  "verdict": "PASS"
+}

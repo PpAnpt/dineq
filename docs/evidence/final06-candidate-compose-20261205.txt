@@ -1,0 +1,160 @@
+Command: docker compose --project-name dineq-final06-candidate-20261205 up --build -d --wait --wait-timeout 180
+Source: a854d9efef236a145855fa1e63aa0e5ec1ee00fb
+Date: 2026-12-05T05:39:34.8821099Z
+New isolated local Compose DB/volume, app loopback 35514. No production access.
+ Image dineq-lab5:local Building 
+ Image dineq-lab5:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.20kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B 0.0s
+#2 transferring dockerfile: 893B 0.1s done
+#2 DONE 0.2s
+
+#3 [app internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 3.0s
+
+#4 [migrate internal] load .dockerignore
+#4 transferring context: 256B 0.0s done
+#4 DONE 0.0s
+
+#5 [app internal] load build context
+#5 DONE 0.0s
+
+#6 [app build 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#6 DONE 0.1s
+
+#5 [migrate internal] load build context
+#5 transferring context: 340.49kB 0.3s done
+#5 DONE 0.3s
+
+#5 [app internal] load build context
+#5 DONE 0.3s
+
+#7 [app build 6/9] COPY client/package.json client/package.json
+#7 CACHED
+
+#8 [app runtime  7/10] COPY client/package.json client/package.json
+#8 CACHED
+
+#9 [app build 2/9] WORKDIR /app
+#9 CACHED
+
+#10 [app build 4/9] COPY server/package.json server/package.json
+#10 CACHED
+
+#11 [app build 5/9] COPY database/package.json database/package.json
+#11 CACHED
+
+#12 [app runtime  4/10] COPY package.json package-lock.json ./
+#12 CACHED
+
+#13 [app production-deps 1/1] RUN npm prune --omit=dev
+#13 CACHED
+
+#14 [app runtime  6/10] COPY database/package.json database/package.json
+#14 CACHED
+
+#15 [app runtime  5/10] COPY server/package.json server/package.json
+#15 CACHED
+
+#16 [app build 7/9] RUN npm ci
+#16 CACHED
+
+#17 [app runtime  9/10] COPY database/ database/
+#17 CACHED
+
+#18 [app runtime  3/10] COPY --from=production-deps /app/node_modules ./node_modules
+#18 CACHED
+
+#19 [app runtime  8/10] COPY server/src/ server/src/
+#19 CACHED
+
+#20 [app build 8/9] COPY client/ client/
+#20 CACHED
+
+#21 [app build 9/9] RUN npm run build:client
+#21 CACHED
+
+#22 [app build 3/9] COPY package.json package-lock.json ./
+#22 CACHED
+
+#23 [app runtime 10/10] COPY --from=build /app/client/dist/ client/dist/
+#23 CACHED
+
+#24 [migrate] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:d5e72817557bf3a0733f87b6116801cf7eb352d08fc65ac43ad01395faa6c157 0.0s done
+#24 exporting config sha256:41d83051d5158023bf6db5a7c1e392a10c035e90a4b83f56724dcecc43a18195 0.0s done
+#24 exporting attestation manifest sha256:fee47f152063200a88ca458e28c05ad8db18f566c074296c51e2af0bdbcb2223
+#24 exporting attestation manifest sha256:fee47f152063200a88ca458e28c05ad8db18f566c074296c51e2af0bdbcb2223 0.1s done
+#24 exporting manifest list sha256:7d5084f403bedf8838dcf7f7c1845cdcb6c66f0642ca2ae40575ada0eb9140ae 0.0s done
+#24 naming to docker.io/library/dineq-lab5:local
+#24 naming to docker.io/library/dineq-lab5:local done
+#24 unpacking to docker.io/library/dineq-lab5:local 0.0s done
+#24 DONE 0.3s
+
+#25 [app] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:509a664af5932136ee2ced8796c65460c9d963e96e92c848c14e2d1a6d9d20fc 0.0s done
+#25 exporting config sha256:4dc81e97c1752b43970ec10fe3edd32292593cccbf57b447cd4350a99c1dd79f 0.0s done
+#25 exporting attestation manifest sha256:17735a78e083a046d278de185148bf74a46f4aac2c1e9adb620e3bed77eea922 0.1s done
+#25 exporting manifest list sha256:5c771b917c29386d31de4e08761901fd52b4dd8afc53a6ae43d09efb2106895e 0.0s done
+#25 naming to docker.io/library/dineq-lab5:local done
+#25 unpacking to docker.io/library/dineq-lab5:local 0.0s done
+#25 DONE 0.3s
+
+#26 [migrate] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [app] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image dineq-lab5:local Built 
+ Image dineq-lab5:local Built 
+ Network dineq-final06-candidate-20261205_default Creating 
+ Network dineq-final06-candidate-20261205_default Created 
+ Volume dineq-final06-candidate-20261205_postgres_data Creating 
+ Volume dineq-final06-candidate-20261205_postgres_data Created 
+ Container dineq-final06-candidate-20261205-db-1 Creating 
+ Container dineq-final06-candidate-20261205-db-1 Created 
+ Container dineq-final06-candidate-20261205-migrate-1 Creating 
+ Container dineq-final06-candidate-20261205-migrate-1 Created 
+ Container dineq-final06-candidate-20261205-app-1 Creating 
+ Container dineq-final06-candidate-20261205-app-1 Created 
+ Container dineq-final06-candidate-20261205-db-1 Starting 
+ Container dineq-final06-candidate-20261205-db-1 Started 
+ Container dineq-final06-candidate-20261205-db-1 Waiting 
+ Container dineq-final06-candidate-20261205-db-1 Healthy 
+ Container dineq-final06-candidate-20261205-migrate-1 Starting 
+ Container dineq-final06-candidate-20261205-migrate-1 Started 
+ Container dineq-final06-candidate-20261205-migrate-1 Waiting 
+ Container dineq-final06-candidate-20261205-migrate-1 Exited 
+ Container dineq-final06-candidate-20261205-app-1 Starting 
+ Container dineq-final06-candidate-20261205-app-1 Started 
+ Container dineq-final06-candidate-20261205-migrate-1 Waiting 
+ Container dineq-final06-candidate-20261205-app-1 Waiting 
+ Container dineq-final06-candidate-20261205-db-1 Waiting 
+ Container dineq-final06-candidate-20261205-migrate-1 Exited 
+ Container dineq-final06-candidate-20261205-db-1 Healthy 
+ Container dineq-final06-candidate-20261205-app-1 Healthy 
+Command: docker compose run --rm seed (this isolated local database only)
+ Container dineq-final06-candidate-20261205-db-1 Running 
+ Container dineq-final06-candidate-20261205-db-1 Waiting 
+ Container dineq-final06-candidate-20261205-db-1 Healthy 
+ Container dineq-final06-candidate-20261205-migrate-1 Starting 
+ Container dineq-final06-candidate-20261205-migrate-1 Started 
+ Container dineq-final06-candidate-20261205-migrate-1 Waiting 
+ Container dineq-final06-candidate-20261205-migrate-1 Exited 
+ Container dineq-final06-candidate-20261205-seed-run-f025058219ee Creating 
+ Container dineq-final06-candidate-20261205-seed-run-f025058219ee Created 
+Seed ready: 30 customers, host1 (Main queue), host2 (unassigned), host3 (Bar counter), 1 restaurant, 2 queues, tables T1 and T2.
+Supplemental restart harness first attempt: ERR_MODULE_NOT_FOUND before any HTTP action; corrected local import from ./server/src/config.js to ../server/src/config.js. Product/test assertions unchanged.
+
+Real HTTP join/call/complete: 7228cecf-ee1e-4162-a788-113196d962c5 COMPLETED
+Actual app-container restart: 2026-12-05T05:41:02.064Z
+Same image ID: sha256:5c771b917c29386d31de4e08761901fd52b4dd8afc53a6ae43d09efb2106895e
+New-session owner read-back and all three events unchanged: PASS

@@ -1,0 +1,149 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "B:\\ProjectBingo\\CPE\\Year3\\term1\\CPE334_SoftEN\\dineq\\.local\\final06-candidate\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/sprint-2-cross-feature.spec.js",
+      "--grep",
+      "E2E-15",
+      "--reporter=list,json"
+    ],
+    "configFile": "B:\\ProjectBingo\\CPE\\Year3\\term1\\CPE334_SoftEN\\dineq\\.local\\final06-candidate\\client\\playwright.config.js",
+    "rootDir": "B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/final06-candidate/client/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/final06-candidate/.local/e2e-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/final06-candidate/client/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "B:\\ProjectBingo\\CPE\\Year3\\term1\\CPE334_SoftEN\\dineq\\.local\\final06-candidate\\.local\\e2e-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "B:\\ProjectBingo\\CPE\\Year3\\term1\\CPE334_SoftEN\\dineq\\.local\\final06-candidate\\client\\e2e",
+        "snapshotDir": "B:\\ProjectBingo\\CPE\\Year3\\term1\\CPE334_SoftEN\\dineq\\.local\\final06-candidate\\client\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:35511",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "trace": "off",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "sprint-2-cross-feature.spec.js",
+      "file": "sprint-2-cross-feature.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2E-15 / AC-36 AC-40 AC-42 AC-43: No-show, rejoin, FIFO Seat at a fitting table, Release and owner read-back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T05:47:49.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40ba2f475b3a4a2545bb-ca91e9c6b12e77d1f820",
+          "file": "sprint-2-cross-feature.spec.js",
+          "line": 153,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T05:47:46.678Z",
+    "duration": 6764.482999999999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

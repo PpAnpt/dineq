@@ -1,6 +1,6 @@
 # DineQ Final — insert-only demo data preparation (FINAL-05 / #136)
 
-Status: **v0.4 (2026-12-05), implemented and tested locally; not yet peer-reviewed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
+Status: **v0.5 (2026-12-05), code/docs peer-reviewed in #150 and integrated; production not executed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
 
 ## 1. Decision being proposed
 
@@ -43,7 +43,7 @@ The procedure stops **before writing anything** (exit code non-zero, reason prin
 
 Rows that already exist and **match** are reported as "present" and skipped; they are not an error.
 
-## 5. Verification (read-only, runs after `--apply` and on demand)
+## 5. Verification (read-only; run `--verify` explicitly after `--apply`)
 
 Reports PASS/FAIL per check: Bar counter present and OPEN; host3 is an active HOST assigned only to Bar counter; and T1 (4 seats) and T2 (10 seats) present on the main queue with the expected capacity. It checks existence and capacity only. It does **not** assert that a table is AVAILABLE, because a table may legitimately be occupied during the demonstration, and it does not compare before/after row counts: that is covered by TEST-DEMO-04 (unchanged main queue, users and tickets) on the local TEST database. Before a production `--apply`, read the dry-run plan and record the counts manually if they are needed as evidence.
 
@@ -121,3 +121,4 @@ Findings:
 | v0.2 | 2026-12-03 | Record the implementation and local RED/GREEN results; production run still unauthorized |
 | v0.3 | 2026-12-03 | Record the clean-clone setup check, findings and what could not be verified (Docker) |
 | v0.4 | 2026-12-05 | Align section 5 with `verifyDemoPrep`: it checks existence and capacity, not AVAILABLE status or before/after counts (found in BBINGOAL's pre-PR review) |
+| v0.5 | 2026-12-05 | Resolve non-blocking #150 wording: --verify is a separate explicit command, not called automatically by --apply; record peer integration only |

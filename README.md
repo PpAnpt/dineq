@@ -8,9 +8,13 @@ at `2d87368346ff18b5aabf06e5346c1142740c63a2` before the P2 implementation.
 P3 builds on the merged P2 infrastructure in [PR #2](https://github.com/PpAnpt/dineq/pull/2)
 at `8f4dc4e23bd06adecdca65beb40067d3137e5120`.
 
-## Final integration candidate (3 December 2026)
+## Final integration candidate (5 December 2026)
 
-New work targets `sprint-3-staging`; the deployed release below remains unchanged. F-07b Host/event history was merged in #141. FINAL-03 adds `GET /api/queues/:queueId/summary?from&to` and `/host/queues/:queueId/summary`, reached from the assigned Host queue page. Summary totals count tickets joined in the selected period and show their current statuses; unknown `status` queries are ignored. This is read-only and requires no migration or new environment variables. See [F-08 contract and actual local results](docs/sprints/sprint-3/F-08-reporting.md) and the [Final plan](docs/final-delivery/implementation-plan.md). Review/integration/deployment of FINAL-03 and final release acceptance are still pending.
+New work targets `sprint-3-staging`; the deployed Sprint 2 release below remains unchanged. F-07b Host/event history (#141), F-08 summary (#142), bounded UI/focus/deep-link fixes (#143–145), regression configuration (#149) and insert-only demo preparation (#150) are integrated. F-08 totals count tickets joined in the selected period and show their current statuses; unknown `status` queries are ignored.
+
+FINAL-06 found a Windows-specific advisory in the existing transitive cross-spawn 7.0.6. The proposed corrected candidate `9c6a89d648df8a0fd1cb0ea3162f961aa3048f10` updates only the lockfile to compatible 7.1.2 and has source-qualified local regression/reproduction results. It still needs peer integration/release review; it is not deployed or independently accepted. See [candidate verification and retained failures](docs/final-delivery/candidate-verification.md) and [remaining limitations](docs/known-limitations.md). Manual AC-74 metadata, AC-75 peer/deployed checks and independent Final UAT are not claimed complete.
+
+For existing journeys against the built Express production UI, run `npm run build:client` then `npm run test:e2e:production`; it uses the separate `TEST_DATABASE_URL` and does not automatically write evidence. Follow [the recording requirements](docs/final-delivery/regression-execution.md) for the assessed candidate.
 
 ## Current release: Sprint 2 and Lab 7 (29 November 2026)
 
@@ -438,3 +442,5 @@ To stop it after stopping the API:
 | v0.6 | 2026-11-07 | P8 fresh-clone check: fix the existing-label recording example and clarify baseline/evidence wording |
 | v0.7 | 2026-11-29 | Add the Current release section (versions, features, API, environment variables, migrations 001 to 006 in one transaction, seed accounts, Docker Compose, tests and measurement commands, deployment procedure); correct the Sprint 1 statements about the transaction, the seed accounts and the production build. The Sprint 1 setup text below it is kept as written |
 | v0.8 | 2026-12-03 | Document the insert-only demo preparation (FINAL-05), the private account handoff, and that test counts are as of the Sprint 2 candidate |
+
+| v0.9 | 2026-12-05 | Record actual Final integration and corrected candidate verification; keep deployed Sprint 2 identity and remaining manual/independent gates distinct |

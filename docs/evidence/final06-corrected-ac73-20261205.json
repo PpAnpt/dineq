@@ -1,0 +1,52 @@
+{
+  "label": "final06-corrected-ac73-20261205",
+  "measuredAt": "2026-12-05T05:50:17.215Z",
+  "measuredAtBangkok": "2026-12-05 12:50:17",
+  "acceptance": "AC-73 / TEST-73: p95 <= 1000 ms at 100 tickets and 20 concurrent requests, after warm-up",
+  "environment": {
+    "note": "local: the server and PostgreSQL run on the same machine; this is not a measurement of the deployed service",
+    "commit": "9c6a89d648df8a0fd1cb0ea3162f961aa3048f10",
+    "node": "v24.14.0",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics        ",
+    "cpuCount": 12,
+    "memoryGB": 15.32,
+    "postgres": "18.1",
+    "database": "final_candidate_test",
+    "serverMode": "as started by the caller (NODE_ENV recorded by the caller)"
+  },
+  "tool": "server/scripts/measure-latency.js (Node fetch, 1 session cookie, no external load tool)",
+  "setup": {
+    "ticketsOfMeasuredCustomer": 100,
+    "concurrentRequests": 20,
+    "warmupPerEndpoint": 40,
+    "measuredPerEndpoint": 500
+  },
+  "results": {
+    "/api/queues": {
+      "samples": 500,
+      "rowsReturned": 2,
+      "minMs": 2.48,
+      "meanMs": 7.71,
+      "p50Ms": 7.38,
+      "p95Ms": 11.93,
+      "p99Ms": 14.38,
+      "maxMs": 14.83,
+      "limitMs": 1000,
+      "passP95": true
+    },
+    "/api/me/entries": {
+      "samples": 500,
+      "rowsReturned": 100,
+      "minMs": 3.48,
+      "meanMs": 17.55,
+      "p50Ms": 17.19,
+      "p95Ms": 31.83,
+      "p99Ms": 35.18,
+      "maxMs": 38.17,
+      "limitMs": 1000,
+      "passP95": true
+    }
+  },
+  "verdict": "PASS"
+}

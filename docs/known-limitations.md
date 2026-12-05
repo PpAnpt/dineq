@@ -1,3 +1,18 @@
+# Final candidate limitations (5 December 2026)
+
+Candidate verification: [FINAL-06 report](final-delivery/candidate-verification.md). Corrected application source `9c6a89d648df8a0fd1cb0ea3162f961aa3048f10` contains integrated #150 plus the scoped cross-spawn 7.1.2 lockfile correction. Peer integration/CI and release/deployment are separate gates; the Sprint 2 service below is still the last recorded deployed version.
+
+- **Dependency finding retained:** baseline audit flagged cross-spawn 7.0.6 through argon2/cross-env. Compatible 7.1.2 correction has a clean production-dependency audit locally; it is not yet deployed. Advisory applicability is Windows command spawning; no observed exploit or Linux Cloud Run exploit is claimed.
+- **Windows worker exit retained:** one corrected Vite browser attempt was 23 passed / 1 failed due to worker process exit 3221226505 before E2E-15. The unchanged case passed alone and a full confirmation plus production-build run passed 24/24 each. Root cause of the native worker exit is unconfirmed; it was not concealed or called a fixed product assertion.
+- **Manual keyboard evidence incomplete:** #135 closure explicitly discloses missing tester/browser/build metadata for earlier K-02..13 and K-01 retests. The separate setup-assisted Customer K-01 observation is narrower. Automated 24/24 results do not turn AC-74 into manual PASS.
+- **AC-75 incomplete:** images exist but complete peer/deployed UX verification is not recorded. Simulated loading/error responses remain simulated.
+- **Production and independent acceptance pending:** actual Final pipeline/main/image/revision/traffic, authorized production demo-prep and fixture readiness, cloud smoke/persistence, HairRoot confirmation/tester/slot, real UAT/affected retests and explicit acceptance are still required. Local Docker success does not fill these gaps. The old deployed service still lacks verified Final demo provisioning.
+- **Scope/operations:** generalized restaurant-settings CRUD is not implemented; FR-12's broader wording needs the reviewed bounded interpretation. No self-registration/password recovery/account administration, automatic rollback/down-migration or browser coverage beyond recorded Chromium. Explicit Refresh and the other documented domain limits remain.
+
+The next section is the preserved Sprint 2 deployed-release record. Its Sprint 3 planned statements are historical for that deployment, not claims that the integrated Final features are absent. Do not silently promote candidate checks to full Final PASS.
+
+---
+
 # Known limitations: Sprint 2 and Lab 7 release candidate
 
 Updated 2026-11-29 (Asia/Bangkok). Release candidate: tag `v2.0-sprint2-rc1` = `f3e7c637457dd4f1f78e9bfabda513359fbcb538` on `main`, deployed as Cloud Run revision `s21271a0d-00008-g6r`. The list below is the current one; the Sprint 1 record that follows it is kept as written and marked historical.
@@ -101,3 +116,5 @@ Superseded by the [complete local F-05 candidate](evidence/f05-verification.md):
 | --- | --- | --- |
 | v0.1 | 2026-11-07 | Sprint 1 release candidate limitations (kept below as historical) |
 | v0.2 | 2026-11-29 | Replace the current list with the Sprint 2 and Lab 7 release candidate limitations; the Sprint 1 record is kept and marked historical. Old wording said the Sprint 1 candidate was the current one |
+
+| v0.3 | 2026-12-05 | Add source-qualified Final candidate limitations while preserving Sprint 2/deployed history and unfinished manual/independent gates |

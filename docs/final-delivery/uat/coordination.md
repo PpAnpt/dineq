@@ -1,6 +1,6 @@
 # Final UAT and release coordination — FINAL-07 / #138
 
-Status: preparation v0.3, 4 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. **No partner contacted, slot booked, production operation, final release or acceptance is claimed.** Initial report drafting under #139 continues separately while waiting for final evidence.
+Status: preparation v0.4, 5 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. **No partner contacted, slot booked, production operation, final release or acceptance is claimed.** Initial report drafting under #139 continues separately while waiting for final evidence.
 
 ## Partner and timing
 
@@ -47,9 +47,9 @@ Only the independent team gives the explicit final decision: Accepted / Accepted
 
 ## Current work split and integration order
 
-- PpAnpt owns active #135 and #136; BBINGOAL does not duplicate their UI/demo implementation.
+- #135 closed with disclosed manual/UX limitations; #136 code/docs merged through #150. Neither closure records a production run or full AC-74/75 PASS.
 - #145, #146 and #147 are merged into `sprint-3-staging`; latest observed integration is `940486f517217921db20d9463c3c7f1b5b24123b`. Their merged preparation/outline is not a main release, deployment or completed UAT.
-- BBINGOAL prepares #138 coordination/cases and keeps #139 draft evidence qualifications. #137 and final execution wait for their real gates; none of these issues is Done from this preparation.
+- BBINGOAL owns #137 candidate regression and #138/#139 preparation. [Integrated candidate report](../candidate-verification.md) records the scoped cross-spawn correction and local automated checks; peer integration/release/deployment and independent acceptance are still required. No HairRoot participation/slot is confirmed by this update.
 
 ## Accelerated student target
 
@@ -62,3 +62,4 @@ The student requested completion before recording on **8 Dec 2026**. Follow the 
 | v0.1 | 2026-12-04 | Initial scheduling/release/data/acceptance gates; no actual contact, booking, production operation or UAT result |
 | v0.2 | 2026-12-04 | PR #147 review: require actual reviewed/authorized demo preparation before cases 11/12 or BLOCKED, make quiet-window closure/restoration explicit, and record #145 staging integration; no execution or partner confirmation invented |
 | v0.3 | 2026-12-04 | Student moved recording to 8 Dec: propose UAT 5–6 Dec and fixes/retest by 7 Dec; record actual #146/#147 integration, keep contact/slot/execution unconfirmed |
+| v0.4 | 2026-12-05 | Record #135 disclosed closure and #150 integration; link corrected candidate regression while keeping real production/partner gates pending |

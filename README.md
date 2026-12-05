@@ -89,6 +89,20 @@ Configuration comes only from environment variables; `.env.example` lists them. 
 
 `npm run db:seed` (`docker compose run --rm seed`) creates synthetic data only: `customer01@dineq.test` to `customer30@dineq.test` (CUSTOMER), `host1@dineq.test` (HOST, assigned to Main queue), `host2@dineq.test` (HOST, no queue), `host3@dineq.test` (HOST, assigned to Bar counter); one restaurant; the queues Main queue (limit 10) and Bar counter (limit 8); tables T1 (4 seats) and T2 (10 seats) on Main queue. All accounts use the password in `SEED_DEMO_PASSWORD`. The seed rewrites the demo password hashes, so it must not be re-run on a shared service. The deployment pipeline does **not** run the seed.
 
+#### Insert-only demo preparation (FINAL-05)
+
+For a shared or deployed database use `database/seed/demo-prep.js` instead of the seed. It only inserts the missing demo rows (`host3`, the Bar counter queue and its assignment, tables T1 and T2 on Main queue); it never updates an existing account, password hash, queue, ticket or table. Procedure, conflict-stop conditions and local results: [demo-data-preparation.md](docs/final-delivery/demo-data-preparation.md).
+
+```powershell
+node database/seed/demo-prep.js            # dry-run (default): prints the plan, writes nothing
+node database/seed/demo-prep.js --apply    # inserts in one transaction; needs DEMO_HOST_PASSWORD only if host3 is missing
+node database/seed/demo-prep.js --verify   # read-only checks
+```
+
+It reads `DATABASE_URL` and prints neither it nor any password. Running it against production needs separate explicit authorization and an agreed test window; it has been run only on local test databases.
+
+Test-account handoff: demo and tester account passwords are shared privately outside Git, the README, the PDF and screenshots. The repository only contains the account names above.
+
 ### Run with Docker Compose (no local Node or PostgreSQL needed)
 
 Docker Desktop with Linux containers and Compose v2. In PowerShell at the repository root (privately fill `POSTGRES_PASSWORD` and `SEED_DEMO_PASSWORD` in `.env`; set `COMPOSE_PORT=18081` and `COMPOSE_APP_ORIGIN=http://localhost:18081`):
@@ -108,10 +122,10 @@ Never print the resolved configuration or use `down -v` to keep the database vol
 
 ```powershell
 npm ci
-npm test                          # API and database suite on TEST_DATABASE_URL (289 tests at the candidate)
+npm test                          # API and database suite on TEST_DATABASE_URL (289 tests at the Sprint 2 candidate; later counts are in docs/evidence)
 npm run build:client
 npm run test:review --workspace=client
-npm run test:e2e                  # Playwright Chromium, 15 tests; needs: npx playwright install chromium
+npm run test:e2e                  # Playwright Chromium (15 tests at the Sprint 2 candidate; later counts are in docs/evidence); needs: npx playwright install chromium
 npm run test:record -- <label>    # clean tree; writes docs/evidence/<label>.txt and .json
 npm run test:e2e:record -- <label>
 ```
@@ -423,3 +437,4 @@ To stop it after stopping the API:
 | v0.5 | 2026-11-07 | Integrate merged F-03, document 502/API/DB startup diagnosis and UI review regression command |
 | v0.6 | 2026-11-07 | P8 fresh-clone check: fix the existing-label recording example and clarify baseline/evidence wording |
 | v0.7 | 2026-11-29 | Add the Current release section (versions, features, API, environment variables, migrations 001 to 006 in one transaction, seed accounts, Docker Compose, tests and measurement commands, deployment procedure); correct the Sprint 1 statements about the transaction, the seed accounts and the production build. The Sprint 1 setup text below it is kept as written |
+| v0.8 | 2026-12-03 | Document the insert-only demo preparation (FINAL-05), the private account handoff, and that test counts are as of the Sprint 2 candidate |

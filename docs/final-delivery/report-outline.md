@@ -88,5 +88,4 @@ This is a proposed storyboard, not recorded footage or real timestamps. Replace 
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-03 | Initial A–E/appendix/video structure and evidence gates; no final PDF/result claim |
-
 | v0.2 | 2026-12-04 | Link accelerated pre-8-Dec readiness and a concrete <=4-minute recording run sheet; no final result or recording claim |

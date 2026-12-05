@@ -57,6 +57,8 @@ Use current [README](../../README.md) and [known limitations](../known-limitatio
 
 ## Part E — actual final product video (10 points)
 
+Student recording target: **8 Dec 2026**, following independent UAT/retests by 7 Dec if the release gates and partner slot are met. Use the [rehearsal/run sheet](video-run-sheet.md) and [accelerated readiness plan](readiness-before-dec8.md). No footage, acceptance or deployed Final identity is claimed by this schedule.
+
 The brief conflicts: section 2 says <=10 minutes, section 3.5 says maximum 4 minutes. Target **<=4 minutes** unless an official clarification changes that. Both students present together on screen; not separate video-call presentations. Show the actual final running product, not just slides.
 
 | Proposed time | Content |
@@ -86,3 +88,5 @@ This is a proposed storyboard, not recorded footage or real timestamps. Replace 
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-03 | Initial A–E/appendix/video structure and evidence gates; no final PDF/result claim |
+
+| v0.2 | 2026-12-04 | Link accelerated pre-8-Dec readiness and a concrete <=4-minute recording run sheet; no final result or recording claim |

@@ -4,6 +4,8 @@ Group TH-007_P9 · CPE334 Theme 9 · Siwarak Chatvichai (BBINGOAL) and Anapat Ba
 
 Agreed by the student on 2 December 2026. Final submission deadline: **13 December 2026, 23:59 Asia/Bangkok**. This plan is for the Final Project Delivery, not a replacement of the already assessed Sprint 1, Lab 5/6 or Deliverable 2/Lab 7 records.
 
+**Updated student working target (4 Dec):** complete the recording candidate and independent UAT/retests by 7 Dec, then record on 8 Dec. The [accelerated readiness plan](readiness-before-dec8.md) supersedes future working dates below; historical targets remain visible. The official 13 Dec deadline and completion gates are unchanged. Partner availability is not yet confirmed.
+
 ## 1. Eight issues and completion evidence
 
 | Issue | Scope | Required output | Working target |
@@ -80,3 +82,5 @@ Source documents supplied by the student: `project_final_delivery_v1.md` and `pr
 | Version | Date | Change |
 | --- | --- | --- |
 | v0.1 | 2026-12-02 | Student-approved eight-issue plan, rotating ownership, separate integration/review workflow and bundled video checklist |
+
+| v0.2 | 2026-12-04 | Add student-requested pre-8-Dec readiness schedule; retain original target history, eight issues, peer review and independent/release gates |

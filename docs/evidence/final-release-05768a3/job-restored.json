@@ -1,0 +1,13 @@
+{
+  "command": [
+    "sh"
+  ],
+  "args": [
+    "-c",
+    "node database/migrate.js"
+  ],
+  "envNames": [
+    "DATABASE_URL",
+    "ADMIN_PASSWORD"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "mainCommit": "05768a33b5b4d29cf0999229f934984845e00e00",
+  "reviewedCandidate": "70b8c246df0b12e2c2b113dfc1021415482e432f",
+  "gitTree": "e1490306fa09d028e1b8171e6e3398113f09ef23",
+  "releasePr": "https://github.com/PpAnpt/dineq/pull/152",
+  "pipeline": "https://github.com/PpAnpt/dineq/actions/runs/48199997014",
+  "pipelineResult": "success",
+  "revision": "s21271a0d-00009-6dt",
+  "imageDigest": "sha256:0ed807918ee9e80497997808a6278ca4a3697087c36396ac360c934b46f0b522",
+  "url": "https://s21271a0d-4d7hbszvwq-as.a.run.app",
+  "smokeLogTimestamp": "2026-12-09T01:10:47.725Z",
+  "smokeLogInsertId": "6b18aa97000b66a16dd49c62",
+  "internalSmoke": {
+    "passed": 24,
+    "failed": 0
+  },
+  "pipelineChecks": {
+    "api": 380,
+    "node": 24,
+    "viteBrowser": 24,
+    "productionBrowser": 24
+  },
+  "executions": {
+    "migration": "s21271a0d-migrate-4hjvk",
+    "dryRun": "s21271a0d-migrate-gttp2",
+    "apply": "s21271a0d-migrate-tcwsw",
+    "verify": "s21271a0d-migrate-bqnqg",
+    "readOnlyApiSmoke": "s21271a0d-migrate-zbjpz"
+  },
+  "scope": "Automation in BBINGOAL-authorized Cloud Shell; normal login/logout and read-only API checks; no ticket mutations, full seed, independent UAT, application restart, acceptance or tag."
+}

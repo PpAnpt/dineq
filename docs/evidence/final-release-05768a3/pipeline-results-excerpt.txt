@@ -1,0 +1,10 @@
+Source: https://github.com/PpAnpt/dineq/actions/runs/48199997014
+Full unmodified log retained locally; this is an excerpt, not a complete reporter.
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:54:35.0316375Z  Test Files  16 passed (16)
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:54:35.0335174Z       Tests  380 passed (380)
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:54:35.8160536Z ℹ pass 24
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:54:35.8160776Z ℹ fail 0
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:55:30.1644491Z   24 passed (33.5s)
+test / test-and-docker	UNKNOWN STEP	2026-12-09T00:55:57.7589001Z   24 passed (26.8s)
+deploy	Run database migration (optional)	2026-12-09T00:57:31.6369203Z Execution [s21271a0d-migrate-4hjvk] has successfully completed.
+deploy	Smoke test	2026-12-09T00:57:52.2910564Z Smoke test passed

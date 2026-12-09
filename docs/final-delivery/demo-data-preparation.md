@@ -1,6 +1,6 @@
 # DineQ Final — insert-only demo data preparation (FINAL-05 / #136)
 
-Status: **v0.5 (2026-12-05), code/docs peer-reviewed in #150 and integrated; production not executed.** Nothing in this document has been run against production. Sections 10 and 11 record the local results.
+Status: **v0.6 (2026-12-09), reviewed insert-only production preparation executed after explicit student authorization.** [Actual release/execution evidence](release-05768a3.md) records dry-run, five inserts, separate five-check verification and read-only API smoke on revision `s21271a0d-00009-6dt`. Sections 10 and 11 retain the earlier local results; they are not rewritten as production runs.
 
 ## 1. Decision being proposed
 
@@ -113,6 +113,12 @@ Findings:
 4. README test counts (289 API / 15 browser) are the Sprint 2 candidate numbers. Labelled as such instead of rewriting history; later counts are in `docs/evidence`.
 5. The Docker/Cloud Run image path is still unverified here and must be checked in the release rehearsal (FINAL-07) where Docker is available.
 
+## 12. Actual authorized production preparation — 9 December 2026
+
+After release #152 deployed main `05768a33b5b4d29cf0999229f934984845e00e00`, automation used the student's authorized Cloud Shell session and the reviewed scripts from that image. Dry-run found exactly the five missing rows in section 2 and no conflicts; apply inserted five; separately invoked `--verify` printed five PASS. The existing demo-password secret was temporarily referenced by the job, never printed; migration command and original bindings were restored afterwards. No full seed or ticket mutation was run. The internal read-only smoke subsequently verified table availability and zero active Main tickets separately from structural `--verify`.
+
+See [release evidence and scope limits](release-05768a3.md). This does not claim that HairRoot retested or accepted the new release.
+
 ## Revision History
 
 | Version | Date | Change |
@@ -122,3 +128,4 @@ Findings:
 | v0.3 | 2026-12-03 | Record the clean-clone setup check, findings and what could not be verified (Docker) |
 | v0.4 | 2026-12-05 | Align section 5 with `verifyDemoPrep`: it checks existence and capacity, not AVAILABLE status or before/after counts (found in BBINGOAL's pre-PR review) |
 | v0.5 | 2026-12-05 | Resolve non-blocking #150 wording: --verify is a separate explicit command, not called automatically by --apply; record peer integration only |
+| v0.6 | 2026-12-09 | Record authorized production dry-run/apply/verify and separate readiness smoke on the actual Final revision; preserve historical local results and independent acceptance limits |

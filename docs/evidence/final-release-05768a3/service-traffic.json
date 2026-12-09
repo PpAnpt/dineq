@@ -1,0 +1,13 @@
+{
+  "status": {
+    "latestReadyRevisionName": "s21271a0d-00009-6dt",
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100,
+        "revisionName": "s21271a0d-00009-6dt"
+      }
+    ],
+    "url": "https://s21271a0d-4d7hbszvwq-as.a.run.app"
+  }
+}

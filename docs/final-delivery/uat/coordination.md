@@ -1,19 +1,19 @@
 # Final UAT and release coordination — FINAL-07 / #138
 
-Status: preparation v0.4, 5 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. **No partner contacted, slot booked, production operation, final release or acceptance is claimed.** Initial report drafting under #139 continues separately while waiting for final evidence.
+Status: release-readiness v0.5, 9 December 2026. Owner: Siwarak Chatvichai / BBINGOAL. The partner's 7 December partial automated report was received; [Final release and authorized production fixture preparation are now recorded](../release-05768a3.md). **No independent retest/acceptance on the new release or booked new slot is claimed.** Report drafting under #139 continues while awaiting that evidence.
 
 ## Partner and timing
 
 | Item | State |
 | --- | --- |
-| Independent partner | PENDING user confirmation. HairRoot / TH-060_P1 is the historical Lab 6 partner, not an automatically confirmed Final partner |
-| Named testers and each person's role | PENDING; do not copy past participation into a new run |
+| Independent partner | HairRoot / TH-060_P1 supplied the 7 December live automated run; new-revision independent retest and final decision remain pending |
+| Named testers and each person's role | Tithinan Sobking requested the supplied automated run; that report explicitly does not confirm independent human execution. Record actual roles for the new retest, without copying past participation |
 | Contact channel / receipt | PENDING. Historical channel: Discord รอดไหมปี3; no message sent by preparing these documents |
-| Proposed first session | 5–6 Dec 2026, exact date/time Asia/Bangkok PENDING joint agreement |
-| Retest reserve | By 7 Dec 2026, exact time PENDING; reserve room for fixes/regression/redeploy |
+| Proposed first session | Historical 5–6 December proposal expired; received partial results from 7 December, approximately 22:15–22:23 ICT. New confirmed-revision slot remains pending |
+| Retest reserve | New time requires agreement before submission; no invented appointment or backdated 7 December completion |
 | Submission | 13 Dec 2026, 23:59 Asia/Bangkok; student target: accepted recording candidate by 7 Dec; record together on 8 Dec; PDF/access checks remain required |
-| Candidate URL / full SHA / revision / image | PENDING actual reviewed and authorized deployment |
-| Credentials | Private handoff only; receipt status PENDING. Never put passwords/cookies in Git, screenshots or chat |
+| Candidate URL / full SHA / revision / image | Deployed main `05768a33b5b4d29cf0999229f934984845e00e00`, revision `s21271a0d-00009-6dt`, 100% traffic; immutable image and URL in [release evidence](../release-05768a3.md) |
+| Credentials | Private handoff only. Prior report authenticated C1–C4/H1/H2; H3 login now verified internally using the existing demo secret. New partner receipt remains to be confirmed; never put passwords/cookies in Git, screenshots or chat |
 
 Use the [message draft](partner-message.md) for the user to send. Record the partner's actual acknowledgement and agreed window here later; drafting is not notification. If the proposed dates do not work, agree an earlier alternative rather than silently assuming availability.
 
@@ -63,3 +63,4 @@ The student requested completion before recording on **8 Dec 2026**. Follow the 
 | v0.2 | 2026-12-04 | PR #147 review: require actual reviewed/authorized demo preparation before cases 11/12 or BLOCKED, make quiet-window closure/restoration explicit, and record #145 staging integration; no execution or partner confirmation invented |
 | v0.3 | 2026-12-04 | Student moved recording to 8 Dec: propose UAT 5–6 Dec and fixes/retest by 7 Dec; record actual #146/#147 integration, keep contact/slot/execution unconfirmed |
 | v0.4 | 2026-12-05 | Record #135 disclosed closure and #150 integration; link corrected candidate regression while keeping real production/partner gates pending |
+| v0.5 | 2026-12-09 | Receive the prior partial HairRoot result; record explicitly authorized #152 release, actual image/revision/traffic, insert-only fixture prep and 24 internal read-only smoke checks; leave partner retest, restart and acceptance open |

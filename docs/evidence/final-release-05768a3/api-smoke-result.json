@@ -1,0 +1,163 @@
+{
+  "kind": "DineQ internal read-only release smoke; not independent UAT",
+  "results": [
+    {
+      "http": 200,
+      "name": "/api/health",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "/api/ready",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "/login",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "/host/queues/22222222-2222-4222-8222-222222222222/history",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "/host/queues/22222222-2222-4222-8222-222222222222/summary",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "C1 login",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H1 login",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H2 login",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H3 login",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "old ticket retained",
+      "result": "PASS",
+      "status": "COMPLETED",
+      "ticketId": "7c5f7bbd-e276-411e-9733-a1a3dd9205cb"
+    },
+    {
+      "count": 3,
+      "http": 200,
+      "name": "owner events",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H1 /api/queues/22222222-2222-4222-8222-222222222222/history",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H1 /api/queues/22222222-2222-4222-8222-222222222222/summary",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H1 /api/entries/7c5f7bbd-e276-411e-9733-a1a3dd9205cb/events",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "T1/T2 ready",
+      "result": "PASS",
+      "tables": [
+        {
+          "capacity": 4,
+          "id": "55555555-5555-4555-8555-555555555551",
+          "label": "T1",
+          "occupiedEntryId": null,
+          "occupiedTicketNo": null,
+          "queueId": "22222222-2222-4222-8222-222222222222",
+          "status": "AVAILABLE"
+        },
+        {
+          "capacity": 10,
+          "id": "55555555-5555-4555-8555-555555555552",
+          "label": "T2",
+          "occupiedEntryId": null,
+          "occupiedTicketNo": null,
+          "queueId": "22222222-2222-4222-8222-222222222222",
+          "status": "AVAILABLE"
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "http": 200,
+      "name": "Main no active tickets",
+      "result": "PASS"
+    },
+    {
+      "http": 403,
+      "name": "H2 denied",
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H3 Bar assigned",
+      "queues": [
+        {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "isAssigned": true,
+          "maxPartySize": 8,
+          "status": "OPEN"
+        },
+        {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "isAssigned": false,
+          "maxPartySize": 10,
+          "status": "OPEN"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "http": 200,
+      "name": "H3 Bar allowed",
+      "result": "PASS"
+    },
+    {
+      "http": 403,
+      "name": "H3 Main denied",
+      "result": "PASS"
+    },
+    {
+      "http": 204,
+      "name": "C1 logout",
+      "result": "PASS"
+    },
+    {
+      "http": 204,
+      "name": "H1 logout",
+      "result": "PASS"
+    },
+    {
+      "http": 204,
+      "name": "H2 logout",
+      "result": "PASS"
+    },
+    {
+      "http": 204,
+      "name": "H3 logout",
+      "result": "PASS"
+    }
+  ]
+}

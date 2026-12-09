@@ -1,0 +1,19 @@
+{"time": "2026-12-07T13:12:38.642583+00:00", "attempt": 1, "checks": [{"path": "/api/health", "status": 500}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:13:39.018019+00:00", "attempt": 2, "checks": [{"path": "/api/health", "error": "TimeoutError"}, {"path": "/api/ready", "error": "TimeoutError"}, {"path": "/login", "status": 429}]}
+{"time": "2026-12-07T13:14:17.500897+00:00", "attempt": 3, "checks": [{"path": "/api/health", "error": "TimeoutError"}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:14:49.281985+00:00", "attempt": 4, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:15:09.290052+00:00", "attempt": 5, "checks": [{"path": "/api/health", "error": "URLError"}, {"path": "/api/ready", "error": "URLError"}, {"path": "/login", "error": "URLError"}]}
+{"time": "2026-12-07T13:16:06.759631+00:00", "attempt": 6, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 503}, {"path": "/login", "status": 503}]}
+{"time": "2026-12-07T13:16:49.975701+00:00", "attempt": 7, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 503}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:17:21.921533+00:00", "attempt": 8, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:17:54.610889+00:00", "attempt": 9, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:18:27.386963+00:00", "attempt": 10, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:19:00.319760+00:00", "attempt": 11, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:19:58.294423+00:00", "attempt": 12, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 503}, {"path": "/login", "status": 503}]}
+{"time": "2026-12-07T13:20:41.782712+00:00", "attempt": 13, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 503}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:21:20.120026+00:00", "attempt": 14, "checks": [{"path": "/api/health", "error": "TimeoutError"}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:21:51.859605+00:00", "attempt": 15, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:22:19.007435+00:00", "attempt": 16, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 500}, {"path": "/login", "status": 500}]}
+{"time": "2026-12-07T13:22:45.984584+00:00", "attempt": 17, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 503}, {"path": "/login", "status": 503}]}
+{"time": "2026-12-07T13:23:22.256478+00:00", "attempt": 18, "checks": [{"path": "/api/health", "status": 503}, {"path": "/api/ready", "status": 200, "body": "{\"data\":{\"status\":\"ready\",\"db\":\"connected\"}}"}, {"path": "/login", "status": 200, "body": "HTML response"}]}
+{"time": "2026-12-07T13:23:42.941001+00:00", "attempt": 19, "checks": [{"path": "/api/health", "status": 200, "body": "{\"data\":{\"status\":\"ok\"}}"}, {"path": "/api/ready", "status": 200, "body": "{\"data\":{\"status\":\"ready\",\"db\":\"connected\"}}"}, {"path": "/login", "status": 200, "body": "HTML response"}]}

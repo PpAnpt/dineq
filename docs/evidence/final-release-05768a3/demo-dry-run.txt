@@ -1,0 +1,4 @@
+Dry-run: nothing was written.
+Would insert: user host3@dineq.test; queue 33333333-3333-4333-8333-333333333333; assignment host3@dineq.test:33333333-3333-4333-8333-333333333333; table T1; table T2
+Already present: none
+Container called exit(0).

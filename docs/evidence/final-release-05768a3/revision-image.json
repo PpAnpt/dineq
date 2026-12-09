@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "name": "s21271a0d-00009-6dt"
+  },
+  "spec": {
+    "containers": [
+      {
+        "image": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s21271a0d/s21271a0d@sha256:0ed807918ee9e80497997808a6278ca4a3697087c36396ac360c934b46f0b522"
+      }
+    ]
+  },
+  "status": {
+    "imageDigest": "asia-southeast1-docker.pkg.dev/cpe-se-course-2026/s21271a0d/s21271a0d@sha256:0ed807918ee9e80497997808a6278ca4a3697087c36396ac360c934b46f0b522"
+  }
+}

@@ -1,0 +1,6 @@
+PASS: Bar counter exists and is OPEN
+PASS: host3 is an active HOST
+PASS: host3 is assigned only to Bar counter
+PASS: T1 exists on the main queue with 4 seats
+PASS: T2 exists on the main queue with 10 seats
+Container called exit(0).

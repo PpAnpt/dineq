@@ -1,9 +1,9 @@
 name: CI & Docker Build
 on:
   push:
-    branches: [staging, main, sprint-2-staging]
+    branches: [staging, main, sprint-2-staging, sprint-3-staging]
   pull_request:
-    branches: [staging, main, sprint-1-staging, sprint-2-staging]
+    branches: [staging, main, sprint-1-staging, sprint-2-staging, sprint-3-staging]
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -57,5 +57,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Browser journeys
         run: npm run test:e2e
+      - name: Browser journeys against production build
+        run: npm run test:e2e:production
       - name: Verify production image builds (no push)
         run: docker build -t dineq-lab5:ci .

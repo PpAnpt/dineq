@@ -1,6 +1,6 @@
 # F-07 Queue History and Filters - Sprint 3 Contract
 
-> **Status:** Draft v0.4 (2026-11-28) · CPE334 Theme 9 · DineQ · เชื่อมโยง FR-04, FR-13, FR-16, BR-08, BR-12, NFR-01, NFR-04, NFR-06
+> **Status:** Final contract v0.5 (reviewed in PR #140), results v0.6 (2026-12-02). F-07a retains its recorded baseline implementation; F-07b AC-58/59 PASS locally on the feature branch (section 6), review/integration/deployment pending.
 
 เป้าหมาย: ผู้ใช้ดูประวัติของคิวที่ตนมีสิทธิ์เท่านั้น และกรองตามสถานะและช่วงเวลาได้ แบ่งเป็นสองส่วนตาม Checkpoint: **F-07a (วางแผน Implement ใน Deliverable 2)** คือตัวกรองประวัติตั๋วของ Customer และ **F-07b (PLANNED)** คือประวัติของ Host และประวัติการเปลี่ยนสถานะของตั๋ว
 
@@ -49,6 +49,15 @@ UI (`/my-queue`): ฟอร์มตัวกรอง (เลือกสถา
 
 ## 3. Definition of Done
 
+### Final implementation clarification (v0.5, PLANNED; review before F-07b tests)
+
+- Host history returns `200 { data: Ticket[] }` with the existing eight Ticket keys: `id`, `queueId`, `ticketNo`, `partySize`, `status`, `createdAt`, `calledAt`, `completedAt`. It never adds Customer identity/email, event actor identity or historical table fields. Ordering and all `status/from/to` validation, duplicate-query rejection, unknown-query handling and sub-millisecond instant comparison are the same as F-07a. `from` is inclusive, `to` exclusive on `created_at`; no matches return `[]` and there is no pagination in this scope.
+- Host-history checks run Session -> HOST role -> queue UUID -> queue existence (404) -> active HOST assignment (403) -> query validation -> SELECT. An unassigned Host must not learn query results; invalid filters cannot bypass a prior 401/403/404. OPEN and CLOSED queues are both readable by their assigned Host.
+- Ticket events permit an authenticated CUSTOMER or HOST, then validate UUID, resolve the entry (404), and check Customer ownership or active Host assignment (403) before reading events. Return only `eventType`, `fromStatus`, `toStatus`, `occurredAt`, ordered by `occurred_at ASC, id ASC`; null `fromStatus` is retained for JOINED. No events returns `[]`. This is read-only: no event/ticket changes or new migration.
+- UI entry points: assigned Host queue page links to `/host/queues/:queueId/history`; it uses the F-07a status/date controls and clear-filter semantics. Customer tickets on `/my-queue` and permitted Host-history tickets have a keyboard-operable event-history disclosure using the events API. Each view handles loading, empty and server-code/message errors; client-side links never replace backend permission checks. No new standalone Customer route is required.
+- TEST-58 covers every ticket status, combined/invalid/date-boundary filters, deterministic order, empty and CLOSED queues, exact response fields, auth/role/resource/assignment/query precedence and a Host-history browser journey. TEST-59 covers permitted Customer/Host and forbidden identities, missing/malformed resources, the actual legal transition event sequences (including NULL JOINED source), timestamp ties, exact fields/no actor leak, empty history and event-disclosure browser states. Both groups remain **PLANNED** until recorded execution; no old F-07a PASS is used as F-07b coverage.
+- Existing tests/fixtures: no existing assertion is planned to change. Add new route/service tests and isolated browser journeys. If new navigation requires a fixture response, document that impact before editing its test; preserve unrelated assertions. Contract review/merge precedes the F-07b test branch, followed by intended RED, separate evidence, implementation, GREEN and regression.
+
 - F-07a: เทส TEST-52..57 เขียนก่อน, RED แล้ว GREEN พร้อมบันทึกผลรัน, Regression ทั้งชุดผ่าน (รวมเทสของ `/api/me/entries` เดิม), Playwright หนึ่ง Journey
 - F-07b: Contract นี้ Review แล้ว สถานะ PLANNED ใน Traceability จนกว่าจะ Implement
 - ไม่มี Secret; แถวใหม่ใน `docs/ai-use-log.md`
@@ -75,6 +84,17 @@ Review fix (PR #109, P2, microsecond order of from and to): [f07a-fix-red](../..
 
 Not covered: F-07b (AC-58/59) stays PLANNED; no manual keyboard audit beyond the Enter-on-button step in E2E-9 (AC-74 stays PLANNED); no deployed-environment check. The one failing CI node check ('production image serves the built SPA') needs `client/dist`, i.e. `npm run build:client` first; it failed only when it ran before the first build in a fresh worktree and passes once the client is built (CI builds first). The suite was also re-run in a freshly recreated public schema (188 passed) because INFRA-03/04 read `table_schema = 'public'`, so earlier isolated-schema runs had inspected the shared public schema for those two tests.
 
+## 6. Execution Results: F-07b (2026-12-02)
+
+Recorded on branch `feature/f-07b-host-history` from `sprint-3-staging` `e30b3bc` (local Windows, PostgreSQL TEST database; not yet reviewed, merged or deployed). API RED: [f07b-red](../../evidence/f07b-red.txt), 39 failed / 292 passed / 0 skipped of 331 at `8440e14` (every F-07b failure is the missing endpoint; the 3 F-07b cases already passing are the anonymous-401 and no-write guards enforced globally). API GREEN: [f07b-green](../../evidence/f07b-green.txt), 331 passed / 0 failed / 0 skipped at `9405481`. Browser RED: [f07b-e2e-red](../../evidence/f07b-e2e-red.txt), 2 failed / 15 passed at `cef8b3d`. Browser GREEN: [f07b-e2e-green](../../evidence/f07b-e2e-green.txt), 17 passed at `ba6ac24`. No existing assertion changed.
+
+| AC / Test | Actual file | Result |
+| --- | --- | --- |
+| AC-58 / TEST-58 | `server/tests/f07b-history.test.js` (29 cases); `client/e2e/final-history.spec.js` (E2E-16) | PASS (local, `9405481` API / `ba6ac24` browser) |
+| AC-59 / TEST-59 | `server/tests/f07b-history.test.js` (13 cases); `client/e2e/final-history.spec.js` (E2E-17) | PASS (local, `9405481` API / `ba6ac24` browser) |
+
+Not covered: no peer review, staging integration or deployed-environment check yet; no manual keyboard/screen-reader audit beyond the Enter/aria-expanded steps in E2E-16/17 (AC-74 remains with FINAL-04). The browser error state of the event disclosure uses a routed 403 response; the real backend 403 is covered by the API tests and by E2E-16 for an unassigned Host.
+
 ## Revision History
 
 | Version | Date | Change |
@@ -83,3 +103,5 @@ Not covered: F-07b (AC-58/59) stays PLANNED; no manual keyboard audit beyond the
 | v0.2 | 2026-11-28 | Add execution results for F-07a (AC-52..57) from f07a-red, f07a-green and f07a-e2e-green at `d527981`; contract text unchanged, F-07b still planned |
 | v0.3 | 2026-11-28 | Correct the explanation of the failing CI node check (needs the built client) and note the clean-schema re-run of the suite |
 | v0.4 | 2026-11-28 | Record the review-fix runs (f07a-fix-red/green/e2e-green) at `d45a2be`: from/to ordered at nanosecond precision; AC-54 text unchanged |
+| v0.5 | 2026-12-02 | FINAL-01: propose implementation-ready F-07b response/filter/check-order/UI/STS detail; preserve all F-07a behavior/results and keep AC-58/59 PLANNED pending review, tests and implementation |
+| v0.6 | 2026-12-02 | Add F-07b execution results (f07b-red/green, f07b-e2e-red/green at `8440e14`/`9405481`/`cef8b3d`/`ba6ac24`); contract text unchanged |

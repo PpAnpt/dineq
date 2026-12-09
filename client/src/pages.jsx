@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { ErrorMessage, ResourceState, Ticket, useResource } from './components.jsx';
+import { ErrorMessage, EventHistory, ResourceState, Ticket, useResource } from './components.jsx';
+
+export const FOCUS_HEADING_KEY = 'dineq.focusHeading';
 
 export function LoginPage({ signedIn, initialError }) {
   const [error, setError] = useState(initialError);
@@ -22,6 +24,8 @@ export function LoginPage({ signedIn, initialError }) {
         const assigned = queues.find(queue => queue.isAssigned);
         if (assigned) destination = `/host/queues/${assigned.id}`;
       }
+      // AC-74 / K-01: the next page is a full load, so ask it to put focus on its heading.
+      try { window.sessionStorage.setItem(FOCUS_HEADING_KEY, '1'); } catch { /* optional hint */ }
       window.location.assign(destination);
     } catch (failure) {
       setError(failure);
@@ -88,11 +92,11 @@ export function QueuesPage({ user }) {
     <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-queues">Refresh</button>
     <ResourceState resource={resource} emptyMessage="No queues available." />
     {!resource.loading && !resource.error && user.role === 'HOST' && queues.length > 0 &&
-      !queues.some(queue => queue.isAssigned) && <p data-testid="unassigned-state">No queue is assigned to your Host account.</p>}
+      !queues.some(queue => queue.isAssigned) && <p className="state state-empty" data-testid="unassigned-state">No queue is assigned to your Host account.</p>}
     <div className="cards" data-testid="queue-list">
       {queues.map(queue => <article key={queue.id} className="queue" data-testid="queue" data-queue-id={queue.id}>
         <h2>{queue.restaurant.name}: <span data-testid="queue-name">{queue.name}</span></h2>
-        <p>Status: <strong data-testid="queue-status">{queue.status}</strong></p>
+        <p>Status: <strong className={`badge badge-${queue.status}`} data-testid="queue-status">{queue.status}</strong></p>
         {user.role === 'CUSTOMER' && queue.status === 'CLOSED' &&
           <p>This queue is closed. New tickets are unavailable.</p>}
         {user.role === 'CUSTOMER' ? <JoinForm queue={queue} /> :
@@ -139,7 +143,7 @@ function CancelTicket({ ticket, onChanged }) {
     <button type="button" ref={trigger} onClick={() => setConfirming(true)} disabled={pending || confirming}
       data-testid="cancel-ticket">Cancel queue</button>
     {confirming && <div role="alertdialog" aria-labelledby={`cancel-title-${ticket.id}`}
-      onKeyDown={event => { if (event.key === 'Escape') close(); }} data-testid="cancel-confirm">
+      onKeyDown={event => { if (event.key === 'Escape') close(); }} className="dialog" data-testid="cancel-confirm">
       <p id={`cancel-title-${ticket.id}`}>Cancel queue number {ticket.ticketNo}? You can join again later with a new number.</p>
       <button type="button" onClick={confirm} disabled={pending} data-testid="cancel-confirm-yes">
         {pending ? 'Cancelling…' : 'Yes, cancel my queue'}
@@ -168,8 +172,29 @@ function historyQuery(filter) {
   return text ? `?${text}` : '';
 }
 
-export function MyQueuePage() {
+// F-07a filter form, shared by F-07b Host history. Clear resets both the draft and the applied filter.
+function HistoryFilter({ label, onApply }) {
   const [draft, setDraft] = useState(NO_FILTER);
+  return <form className="filter" onSubmit={event => { event.preventDefault(); onApply(draft); }} aria-label={label}
+      data-testid="history-filter">
+      <div className="field"><label htmlFor="filter-status">Status</label>
+      <select id="filter-status" value={draft.status} onChange={event => setDraft({ ...draft, status: event.target.value })}>
+        <option value="">All</option>
+        {TICKET_STATUSES.map(status => <option key={status} value={status}>{status}</option>)}
+      </select></div>
+      <div className="field"><label htmlFor="filter-from">From</label>
+      <input id="filter-from" type="datetime-local" value={draft.from}
+        onChange={event => setDraft({ ...draft, from: event.target.value })} /></div>
+      <div className="field"><label htmlFor="filter-to">To</label>
+      <input id="filter-to" type="datetime-local" value={draft.to}
+        onChange={event => setDraft({ ...draft, to: event.target.value })} /></div>
+      <button type="submit" data-testid="apply-filter">Apply filter</button>
+      <button type="button" data-testid="clear-filter"
+        onClick={() => { setDraft(NO_FILTER); onApply(NO_FILTER); }}>Clear filter</button>
+    </form>;
+}
+
+export function MyQueuePage() {
   const [applied, setApplied] = useState(NO_FILTER);
   const filtered = Object.values(applied).some(Boolean);
   const resource = useResource(`/me/entries${historyQuery(applied)}`);
@@ -180,23 +205,7 @@ export function MyQueuePage() {
     <h1>My queue</h1>
     <p>Refresh to see the latest ticket status.</p>
     <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-my-queue">Refresh</button>
-    <form onSubmit={event => { event.preventDefault(); setApplied(draft); }} aria-label="Filter my tickets"
-      data-testid="history-filter">
-      <label htmlFor="filter-status">Status</label>
-      <select id="filter-status" value={draft.status} onChange={event => setDraft({ ...draft, status: event.target.value })}>
-        <option value="">All</option>
-        {TICKET_STATUSES.map(status => <option key={status} value={status}>{status}</option>)}
-      </select>
-      <label htmlFor="filter-from">From</label>
-      <input id="filter-from" type="datetime-local" value={draft.from}
-        onChange={event => setDraft({ ...draft, from: event.target.value })} />
-      <label htmlFor="filter-to">To</label>
-      <input id="filter-to" type="datetime-local" value={draft.to}
-        onChange={event => setDraft({ ...draft, to: event.target.value })} />
-      <button type="submit" data-testid="apply-filter">Apply filter</button>
-      <button type="button" data-testid="clear-filter"
-        onClick={() => { setDraft(NO_FILTER); setApplied(NO_FILTER); }}>Clear filter</button>
-    </form>
+    <HistoryFilter label="Filter my tickets" onApply={setApplied} />
     <ResourceState resource={resource}
       emptyMessage={filtered ? 'No tickets match the filter.' : 'You have no tickets yet. Join a restaurant queue to get started.'} />
     <div className="cards" data-testid="my-tickets">
@@ -207,8 +216,71 @@ export function MyQueuePage() {
         {ticket.status === 'NO_SHOW' && <p data-testid="ticket-no-show">
           The Host recorded a no-show. <a href="/queues">Join a queue again</a> to get a new number.</p>}
         {queueName(ticket.queueId) && <p>Queue: <span data-testid="ticket-queue-name">{queueName(ticket.queueId)}</span></p>}
+        <EventHistory entryId={ticket.id} />
       </Ticket>)}
     </div>
+  </>;
+}
+
+// F-07b AC-58: the assigned Host's history of every ticket in the queue. The backend decides
+// access (403 for an unassigned Host is shown as an error); no Customer identity is displayed.
+export function HostHistoryPage({ queueId }) {
+  const [applied, setApplied] = useState(NO_FILTER);
+  const filtered = Object.values(applied).some(Boolean);
+  const resource = useResource(`/queues/${encodeURIComponent(queueId)}/history${historyQuery(applied)}`);
+  return <>
+    <h1>Queue history</h1>
+    <p><a href={`/host/queues/${encodeURIComponent(queueId)}`} data-testid="back-to-host-queue">Back to Host queue</a></p>
+    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-history">Refresh</button>
+    <HistoryFilter label="Filter this queue's tickets" onApply={setApplied} />
+    <ResourceState resource={resource}
+      emptyMessage={filtered ? 'No tickets match the filter.' : 'This queue has no tickets yet.'} />
+    <div className="cards" data-testid="history-list">
+      {resource.data?.map(ticket => <Ticket key={ticket.id} ticket={ticket}>
+        <p>Joined: <time dateTime={ticket.createdAt}>{new Date(ticket.createdAt).toLocaleString()}</time></p>
+        <EventHistory entryId={ticket.id} />
+      </Ticket>)}
+    </div>
+  </>;
+}
+
+const NO_SUMMARY_FILTER = Object.freeze({ from: '', to: '' });
+const SUMMARY_LABELS = { joined: 'Joined', waiting: 'Waiting', called: 'Called',
+  completed: 'Completed', cancelled: 'Cancelled', noShow: 'No-show' };
+
+// F-08: the period selects tickets by join time; totals describe their current statuses.
+export function HostSummaryPage({ queueId }) {
+  const [draft, setDraft] = useState(NO_SUMMARY_FILTER);
+  const [applied, setApplied] = useState(NO_SUMMARY_FILTER);
+  const resource = useResource(`/queues/${encodeURIComponent(queueId)}/summary${historyQuery(applied)}`);
+  return <>
+    <h1>Queue summary</h1>
+    <p><a href={`/host/queues/${encodeURIComponent(queueId)}`} data-testid="back-to-host-queue">Back to Host queue</a></p>
+    <button onClick={resource.refresh} disabled={resource.loading} data-testid="refresh-summary">Refresh</button>
+    <form className="filter" aria-label="Summary period" onSubmit={event => { event.preventDefault(); setApplied(draft); }}>
+      <div className="field"><label htmlFor="summary-from">From</label>
+      <input id="summary-from" type="datetime-local" value={draft.from}
+        onChange={event => setDraft({ ...draft, from: event.target.value })} /></div>
+      <div className="field"><label htmlFor="summary-to">To</label>
+      <input id="summary-to" type="datetime-local" value={draft.to}
+        onChange={event => setDraft({ ...draft, to: event.target.value })} /></div>
+      <button type="submit" data-testid="apply-summary-filter">Apply period</button>
+      <button type="button" data-testid="clear-summary-filter"
+        onClick={() => { setDraft(NO_SUMMARY_FILTER); setApplied(NO_SUMMARY_FILTER); }}>Clear period</button>
+    </form>
+    {resource.loading && <p className="state" role="status" data-testid="summary-loading">Loading queue summary…</p>}
+    <ErrorMessage error={resource.error} />
+    {!resource.loading && !resource.error && resource.data && <section aria-labelledby="summary-period-title"
+      data-testid="summary-totals">
+      <h2 id="summary-period-title">Tickets joined in this period</h2>
+      <p>Current status of those tickets. The period uses join time, not completion or cancellation time.</p>
+      {resource.data.totals.joined === 0 && <p className="state state-empty" role="status" data-testid="summary-empty">No tickets joined in this period.</p>}
+      <dl className="cards totals">
+        {Object.entries(SUMMARY_LABELS).map(([key, label]) => <div className="queue" key={key}>
+          <dt>{label}</dt><dd data-testid={`summary-${key}`}>{resource.data.totals[key]}</dd>
+        </div>)}
+      </dl>
+    </section>}
   </>;
 }
 
@@ -245,18 +317,18 @@ function QueueStatus({ queueId }) {
       setPending(false);
     }
   }
-  if (queues.loading) return <p role="status" data-testid="loading">Loading queue…</p>;
+  if (queues.loading) return <p className="state" role="status" data-testid="loading">Loading queue…</p>;
   if (queues.error) return <ErrorMessage error={queues.error} />;
   if (!queue) return null;
   const closing = queue.status === 'OPEN';
   return <section data-testid="queue-status-panel">
     <p>Queue: <strong data-testid="host-queue-name">{queue.name}</strong> · Status:{' '}
-      <strong data-testid="host-queue-status">{queue.status}</strong></p>
+      <strong className={`badge badge-${queue.status}`} data-testid="host-queue-status">{queue.status}</strong></p>
     <button type="button" ref={trigger} disabled={pending || confirming} data-testid="toggle-queue-status"
       onClick={() => (closing ? setConfirming(true) : setStatus('OPEN'))}>
       {closing ? 'Close queue' : 'Open queue'}
     </button>
-    {confirming && <div role="alertdialog" aria-labelledby="close-title" data-testid="close-confirm"
+    {confirming && <div role="alertdialog" aria-labelledby="close-title" className="dialog" data-testid="close-confirm"
       onKeyDown={event => { if (event.key === 'Escape') dismiss(); }}>
       <p id="close-title">Close this queue? New tickets will be refused, but waiting tickets can still be called.</p>
       <button type="button" disabled={pending} onClick={() => setStatus('CLOSED')} data-testid="close-confirm-yes">
@@ -297,7 +369,7 @@ function NoShowAction({ disabled, onConfirm, onDone }) {
     <button type="button" ref={trigger} disabled={disabled || confirming} data-testid="no-show-ticket"
       onClick={() => setConfirming(true)}>Mark no-show</button>
     {confirming && <div role="alertdialog" aria-modal="true" aria-labelledby="no-show-title"
-      onKeyDown={keyboard} data-testid="no-show-confirm">
+      onKeyDown={keyboard} className="dialog" data-testid="no-show-confirm">
       <p id="no-show-title">Mark this called ticket as a no-show? This ends this ticket; the customer can join again.</p>
       <button type="button" disabled={disabled} data-testid="no-show-confirm-yes" onClick={confirm}>Yes, mark no-show</button>
       <button type="button" ref={keep} disabled={disabled} data-testid="no-show-confirm-no" onClick={dismiss}>Keep waiting</button>
@@ -342,15 +414,17 @@ export function HostPage({ queueId }) {
   return <>
     <h1>Host queue</h1>
     <QueueStatus queueId={queueId} />
-    <div className="actions">
+    <div className="actions toolbar">
       <button ref={refreshButton} onClick={() => { setError(null); setNotice(''); refresh(); }}
         disabled={pending || resource.loading} data-testid="refresh-host-queue">Refresh</button>
       <button onClick={() => act(`/queues/${encodeURIComponent(queueId)}/call-next`)}
         disabled={unavailable} data-testid="call-next">Call Next</button>
+      <a href={`/host/queues/${encodeURIComponent(queueId)}/history`} data-testid="open-history">Queue history</a>
+      <a href={`/host/queues/${encodeURIComponent(queueId)}/summary`} data-testid="open-summary">Queue summary</a>
     </div>
     <ErrorMessage error={error} />
     {pending && <p role="status">Saving…</p>}
-    <p role="status" data-testid="host-notice">{notice}</p>
+    <p className="state state-success" role="status" data-testid="host-notice">{notice}</p>
     <ResourceState resource={resource} emptyMessage="No active tickets in this queue." />
     {!resource.loading && !resource.error && <>
       <section data-testid="currently-called">
@@ -385,14 +459,14 @@ export function HostPage({ queueId }) {
     </>}
     <section data-testid="tables-panel" aria-busy={tables.loading || pending}>
       <h2>Tables</h2>
-      {tables.loading && <p role="status" data-testid="tables-loading">Loading tables…</p>}
+      {tables.loading && <p className="state" role="status" data-testid="tables-loading">Loading tables…</p>}
       <ErrorMessage error={tables.error} />
       {!tables.loading && !tables.error && tables.data?.length === 0 &&
-        <p data-testid="tables-empty">No tables are configured. Complete is still available.</p>}
+        <p className="state state-empty" data-testid="tables-empty">No tables are configured. Complete is still available.</p>}
       <div className="cards">{tables.data?.map(table => <article className="ticket" key={table.id}
         data-testid="service-table" data-table-id={table.id}>
         <h3>{table.label} · {table.capacity} seats</h3>
-        <p>Status: <strong data-testid="table-status">{table.status}</strong></p>
+        <p>Status: <strong className={`badge badge-${table.status}`} data-testid="table-status">{table.status}</strong></p>
         {table.status === 'OCCUPIED' && <>
           <p>Ticket #{table.occupiedTicketNo}</p>
           <button type="button" data-testid="release-table" disabled={unavailable || tables.loading}

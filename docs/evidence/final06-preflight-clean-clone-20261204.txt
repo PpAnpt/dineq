@@ -1,0 +1,121 @@
+Source: 282e66751ce1e588861eb253c9a04e2868b2fa61
+Date: 2026-12-04T12:11:44.0047579Z
+Fresh independent git clone (not worktree), dedicated local final06_clone_dev/final06_clone_test on loopback PostgreSQL port 35476. README native setup; placeholders filled privately, no prior node_modules or .env copied. Not Docker/Cloud Run.
+
+added 200 packages in 2s
+Command: npm run db:migrate
+
+> dineq@0.1.0 db:migrate
+> npm run db:migrate --workspace=database --
+
+
+> @dineq/database@0.1.0 db:migrate
+> node migrate.js
+
+DATABASE_URL: applied 001_init.sql, 002_per_queue_party_limit.sql, 003_cancel_and_no_show_status.sql, 004_no_show_seating.sql, 005_queue_names.sql, 006_main_queue_party_limit.sql
+Command: npm run db:migrate -- --test
+
+> dineq@0.1.0 db:migrate
+> npm run db:migrate --workspace=database -- --test
+
+
+> @dineq/database@0.1.0 db:migrate
+> node migrate.js --test
+
+TEST_DATABASE_URL: applied 001_init.sql, 002_per_queue_party_limit.sql, 003_cancel_and_no_show_status.sql, 004_no_show_seating.sql, 005_queue_names.sql, 006_main_queue_party_limit.sql
+Command: npm run db:seed
+
+> dineq@0.1.0 db:seed
+> npm run db:seed --workspace=database
+
+
+> @dineq/database@0.1.0 db:seed
+> node seed/seed.js
+
+Seed ready: 30 customers, host1 assigned, host2 unassigned, 1 restaurant and 1 queue.
+Command: npm run test:record -- final06-preflight-clean-clone-api-20261204
+
+> dineq@0.1.0 test:record
+> npm run test:record --workspace=server -- final06-preflight-clean-clone-api-20261204
+
+
+> @dineq/server@0.1.0 test:record
+> node scripts/record-test-run.js final06-preflight-clean-clone-api-20261204
+
+
+ RUN  v4.1.12 B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/final06-clean-clone/server
+
+ ✓ tests/f07b-history.test.js (42 tests) 8900ms
+     ✓ TEST-58 / AC-58: every status of this queue only, newest first, exact Ticket keys and no personal data  305ms
+     ✓ TEST-58 / AC-58: an unassigned Host and a Host of another queue are 403 FORBIDDEN, even with valid or invalid filters  420ms
+     ✓ TEST-59 / AC-59: another Customer, an unassigned Host and a Host of another queue are 403 with no event data  428ms
+     ✓ TEST-59 / AC-59: rejected requests change nothing  445ms
+ ✓ tests/f06-queues.test.js (16 tests) 6316ms
+     ✓ TEST-48 / AC-48: Customer 403, unassigned or other-queue Host 403, anonymous 401, foreign Origin 403; nothing changes  374ms
+     ✓ TEST-50 / AC-50: 20 Joins racing a close are each 201 (before the close) or 409 QUEUE_CLOSED (after); numbers stay contiguous and no ticket appears after the close  2049ms
+     ✓ TEST-50 / AC-50: 15 Customers joining both queues at once get unique contiguous numbers per queue  1435ms
+ ✓ tests/f04-cancel.test.js (18 tests) 5580ms
+     ✓ TEST-28 / AC-28: the owner cancels, reads it back, and body fields cannot change authority or the ticket  421ms
+     ✓ TEST-30 / AC-30: anonymous 401, Host 403 (even with a bad UUID), another Customer 403, foreign Origin 403; the ticket stays WAITING  360ms
+     ✓ TEST-34 / AC-34: cancel racing Call Next on ticket 1 gives exactly one consistent outcome (10 rounds)  2634ms
+ ✓ tests/f02-join.test.js (45 tests) 9520ms
+     ✓ TEST-09 / AC-09: ten simultaneous joins by the same Customer yield one 201 and nine 409 DUPLICATE_ACTIVE  321ms
+     ✓ TEST-10 / AC-10: 30 customers join at once with distinct ticket numbers 1..30  1947ms
+     ✓ TEST-11 / AC-11: Assigned Host may read the ticket, Unassigned Host gets 403  310ms
+ ✓ tests/f05-seating.test.js (37 tests) 7657ms
+   ✓ TEST-36 / AC-36: No-show records one event, keeps original fields, owner reads and rejoins without FIFO skip  452ms
+   ✓ TEST-38 / AC-38: seat Session, Role, UUID, resource and assignment precede body  365ms
+   ✓ TEST-45 / AC-45: No-show and seated history survive new app/pool with full migration chain  505ms
+ ✓ tests/f05-tables.test.js (31 tests) 4474ms
+     ✓ TEST-45 / AC-45: DB rejects duplicate label, invalid occupancy/state and cross-queue references  413ms
+ ✓ tests/l7-party-limit.test.js (26 tests) 4445ms
+     ✓ TEST-25 / AC-25: a queue with limit 4 accepts [ 1, 4 ] and rejects 5 naming the limit  473ms
+     ✓ TEST-25 / AC-25: a queue with limit 8 accepts [ 1, 8 ] and rejects 9 naming the limit  363ms
+     ✓ TEST-25 / AC-25: a queue with limit 10 accepts [ 9, 10 ] and rejects 11 naming the limit  339ms
+ ✓ tests/f01-auth.test.js (40 tests) 4636ms
+     ✓ TEST-01 / AC-01: 'CUSTOMER' logs in without a Cookie; identity, Argon2id and hashed session come from the server  372ms
+ ✓ tests/infra.test.js (11 tests) 454ms
+ ✓ tests/f03-host.test.js (21 tests) 3764ms
+ ✓ tests/f08-summary.test.js (29 tests) 6016ms
+     ✓ TEST-60 / AC-60: six exact integer totals match all five DB statuses, not event count or another queue  300ms
+     ✓ TEST-63 / AC-63: unassigned/cross-queue Hosts get 403 before filters; assigned bar Host sees only its totals  471ms
+ ✓ tests/f07a-history.test.js (22 tests) 3737ms
+     ✓ TEST-52 / AC-52: status=CANCELLED and status=COMPLETED return only that status of the caller; no parameter returns all  312ms
+     ✓ TEST-55 / AC-55: a Customer never sees another Customer ticket under any filter; Host 403 before the filters; anonymous 401  360ms
+ ✓ tests/l7-activation.test.js (10 tests) 1497ms
+ ✓ tests/f09-payload.test.js (11 tests) 1373ms
+ ✓ tests/controlled-fifo.test.js (1 test) 460ms
+   ✓ TEST-15-CE / AC-15: sequential joins call the oldest ticket and leave every later ticket WAITING  458ms
+
+ Test Files  15 passed (15)
+      Tests  360 passed (360)
+   Start at  19:11:53
+   Duration  77.78s (transform 370ms, setup 0ms, import 5.54s, tests 68.83s, environment 1ms)
+
+JSON report written to B:/ProjectBingo/CPE/Year3/term1/CPE334_SoftEN/dineq/.local/final06-clean-clone/docs/evidence/final06-preflight-clean-clone-api-20261204.json
+Command: npm run build:client
+
+> dineq@0.1.0 build:client
+> npm run build --workspace=client
+
+
+> @dineq/client@0.1.0 build
+> vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-BTeM_OW4.css    4.29 kB │ gzip:  1.56 kB
+dist/assets/index-Cxw3N2hm.js   244.64 kB │ gzip: 74.99 kB
+
+✓ built in 127ms
+
+Production start read-back /api/health: 200
+Production start read-back /api/ready: 200
+Production start read-back /login: 200
+Production start read-back /host/queues/22222222-2222-4222-8222-222222222222/history: 200
+Production start read-back /host/queues/22222222-2222-4222-8222-222222222222/summary: 200
+Production seeded host1 login: 200 (no credentials/cookie logged)

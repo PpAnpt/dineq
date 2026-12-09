@@ -17,7 +17,7 @@ async function main() {
   try {
     const client = await pool.connect();
     try { await seed(client, passwordHash); } finally { client.release(); }
-    console.log('Seed ready: 30 customers, host1 assigned, host2 unassigned, 1 restaurant and 1 queue.');
+    console.log('Seed ready: 30 customers, host1 (Main queue), host2 (unassigned), host3 (Bar counter), 1 restaurant, 2 queues, tables T1 and T2.');
   } finally {
     await pool.end();
   }

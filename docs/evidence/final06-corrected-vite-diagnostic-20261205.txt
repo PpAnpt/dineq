@@ -1,0 +1,15 @@
+Source: 9c6a89d648df8a0fd1cb0ea3162f961aa3048f10
+Date: 2026-12-05T05:47:44.2086098Z
+Command: npm exec --workspace=client -- playwright test e2e/sprint-2-cross-feature.spec.js --grep E2E-15 --reporter=list,json
+Reason: investigate the preserved full-run worker exit 3221226505; no assertion or retry policy modified.
+[WebServer] (node:14856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:24620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\sprint-2-cross-feature.spec.js:153:1 › E2E-15 / AC-36 AC-40 AC-42 AC-43: No-show, rejoin, FIFO Seat at a fitting table, Release and owner read-back (2.8s)
+
+  1 passed (6.8s)
+Exit code: 0

@@ -27,5 +27,27 @@
     "verify": "s21271a0d-migrate-bqnqg",
     "readOnlyApiSmoke": "s21271a0d-migrate-zbjpz"
   },
-  "scope": "Automation in BBINGOAL-authorized Cloud Shell; normal login/logout and read-only API checks; no ticket mutations, full seed, independent UAT, application restart, acceptance or tag."
+  "scope": "Siwarak Chatvichai (BBINGOAL) authorized the scope and manually authorized his Cloud Shell session; Codex submitted the GitHub operations and ran Cloud Shell commands. GitHub Actions deployed. Normal login/logout and read-only API smoke; no ticket mutations, full seed, independent UAT, application restart, acceptance or tag. No PpAnpt authorization is asserted.",
+  "operators": {
+    "studentAndSessionOwner": "Siwarak Chatvichai / BBINGOAL",
+    "cloudShellUnixUser": "siwarakbingo",
+    "cloudShellOpenedBy": "Codex through the browser UI in Siwarak's Google Cloud session on 2026-12-09",
+    "cloudShellAuthorizedBy": "Siwarak, by manually clicking Authorize and replying กดเเล้ว",
+    "commandsExecutedBy": "Codex through CUA-controlled Cloud Shell; GitHub Actions executed the deployment pipeline",
+    "githubReviewAndMergeSubmittedBy": "Codex using the BBINGOAL GitHub authentication; GitHub records merged_by=BBINGOAL",
+    "ppAnptParticipation": "No PpAnpt release authorization or presence during these operations is claimed; PpAnpt can confirm his own actions separately."
+  },
+  "authorization": {
+    "givenBy": "Siwarak Chatvichai / BBINGOAL in this Codex chat",
+    "dateICT": "2026-12-09",
+    "exactChatMessageTimestamp": "Not available; confirmation preceded the recorded merge time.",
+    "confirmationText": "ใช่ครับ เพราะเพื่อนต้องตรวจจากตัวที่ Release เเล้วในการ เทส ครับ",
+    "questionConfirmed": "Merge #152 into main to deploy; insert only missing Bar counter, Host3, T1/T2; smoke check; preserve existing accounts and history.",
+    "mergeTimestampUtc": "2026-12-09T00:53:02Z",
+    "mergeTimestampICT": "2026-12-09T07:53:02+07:00"
+  },
+  "executedSourceFormat": {
+    "file": "api-smoke.mjs",
+    "note": "Compact multi-statement lines are intentional in this exact executed-source record transferred through Cloud Shell. Original bytes are retained; it is not a formatted illustrative test excerpt."
+  }
 }

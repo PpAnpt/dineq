@@ -2,7 +2,7 @@
 
 ## Actual deployed identity
 
-- [Release PR #152](https://github.com/PpAnpt/dineq/pull/152) merged with a merge commit after the student's separate explicit authorization.
+- [Release PR #152](https://github.com/PpAnpt/dineq/pull/152) merged at **9 December 2026, 07:53:02 ICT** (`2026-12-09T00:53:02Z`), GitHub `merged_by=BBINGOAL`, after Siwarak Chatvichai / BBINGOAL separately confirmed the scope in this chat.
 - Main: `05768a33b5b4d29cf0999229f934984845e00e00`.
 - Main and reviewed staging candidate have identical Git tree `e1490306fa09d028e1b8171e6e3398113f09ef23`. No additional migrations over the prior main release.
 - [Deployment run 48199997014](https://github.com/PpAnpt/dineq/actions/runs/48199997014): **SUCCESS**, including tests, image push, migration, deploy and public smoke.
@@ -14,7 +14,15 @@ The old “Lab 5 release” login label is historical UI copy, not a build ident
 
 ## Recorded execution
 
-Operator: automation in the student's authorized Cloud Shell session. The student completed Cloud Shell authorization; this does not mean the student manually executed the automated checks. No independent HairRoot execution is attributed to this preparation.
+### Named roles and authorization
+
+- **Session owner and decision-maker:** Siwarak Chatvichai / BBINGOAL, the student in this Codex chat. The Cloud Shell prompt was `siwarakbingo`.
+- **Who opened Cloud Shell on 9 December:** Codex opened the Cloud Console Cloud Shell panel through the browser in Siwarak's signed-in Google Cloud session. Siwarak then manually clicked **Authorize** and replied “กดเเล้ว”. Siwarak was not recorded as manually typing the commands.
+- **Who executed the work:** Codex submitted the GitHub review/approval and merge using BBINGOAL authentication, and entered the Cloud Shell commands through CUA. **GitHub Actions** executed the main-source tests/build/migration/deployment pipeline. Cloud Run Jobs executed demo-prep and the internal smoke.
+- **Who authorized release and preparation:** Siwarak / BBINGOAL replied **“ใช่ครับ เพราะเพื่อนต้องตรวจจากตัวที่ Release เเล้วในการ เทส ครับ”** to the explicit question asking permission to merge **#152 into main**, deploy, insert only missing **Bar counter / Host3 / T1 / T2**, and smoke-check without overwriting existing accounts/history. This was on **9 December 2026 before the recorded 07:53:02 ICT merge**. The exact chat-message timestamp is unavailable; no precise consent time is invented.
+- **PpAnpt / Anapat:** no authorization from PpAnpt, nor his presence during these operations, is asserted. The authorization above is from **Siwarak**, not Anapat. PpAnpt can confirm his own actions separately.
+
+No independent HairRoot execution is attributed to this preparation. The same roles/scope are recorded in the [manifest](../evidence/final-release-05768a3/manifest.json) and AI-use log. This revision corrects the earlier ambiguous “student” / “BBINGOAL-authorized” phrasing without changing the recorded execution results.
 
 | Stage | Actual result |
 | --- | --- |
@@ -39,6 +47,14 @@ Existing demo password secret `s21271a0d-app-secret-1:latest` was temporarily bo
 - History/summary SPA deep links return 200. This does not establish a full manual UI/keyboard/UX review or correctness of all aggregate values.
 
 Evidence: [manifest](../evidence/final-release-05768a3/manifest.json), [pipeline excerpt](../evidence/final-release-05768a3/pipeline-results-excerpt.txt), [revision](../evidence/final-release-05768a3/revision-image.json), [traffic](../evidence/final-release-05768a3/service-traffic.json), [dry-run](../evidence/final-release-05768a3/demo-dry-run.txt), [apply](../evidence/final-release-05768a3/demo-apply.txt), [verify](../evidence/final-release-05768a3/demo-verify.txt), [executed smoke source](../evidence/final-release-05768a3/api-smoke.mjs), [smoke results](../evidence/final-release-05768a3/api-smoke-result.json), [job restoration](../evidence/final-release-05768a3/job-restored.json).
+
+## Infrastructure incident — 7 December 2026
+
+The old release was unavailable before the partner run. The reviewer reported Console errors around **17:40–18:53 ICT**; our retained HTTP probes independently reproduced 500/503 at **19:57 ICT**. Cloud Run logs showed Cloud SQL `409 invalidState` for `s21271a0d-pg`, socket `ECONNREFUSED`, process exit(1) and startup probe failure. Cloud SQL was **Stopped**, and the authenticated course portal said the database was **paused to save cost**. The actor, exact pause time and whether an automated policy caused the pause are **unknown**; do not attribute it to a TA or scheduler without an audit record.
+
+**Actual recovery:** Siwarak signed into the course portal in Chrome and authorized recovery in this chat. Codex clicked **Start the database again** through the portal; the Cloud SQL operation was observed starting **20:11:37 ICT**. This was a team-initiated portal resume, not a recorded TA intervention or spontaneous recovery. Health/readiness/login were all 200 by **20:23:42 ICT**, and `/`, `/login`, health and readiness were all reconfirmed 200 at **20:24:27 ICT**. The old revision `00008-g6r` remained in service; Final deployment happened separately on 9 December.
+
+This is an infrastructure availability incident for the Part D register, not a confirmed application-code defect. See the [incident record](incidents/INFRA-20261207-cloudsql.md) for source qualifications, recovery evidence and unknowns. Original Console screenshots offered by PpAnpt are not yet attached; current screenshots must not be substituted for the historical incident.
 
 ## Still required
 
